@@ -41,4 +41,5 @@ Captured in the Forge 1.20.1 client. Open any image for a larger view. Guide rep
 
 - [表紙 / Cover](images/cover.jpg) は実機の斜め写真に動画タイトルを重ねたものです。
 - [短いループ / GIF](images/jackpot.gif) は演出図鑑から取得した約3.2秒の無音映像です。点滅を含みます。Contains flashing effects.
-- 77秒の紹介動画と30秒のSNS版はローカル確認用です。Both videos are local previews and have no public URL.
+- [総合紹介 / Gameplay trailer（77秒・720p）](https://github.com/user-attachments/assets/1ffaedb2-bc19-4ce1-b1c3-dde2f8bca74f) · [ダイジェスト / Quick look（30秒・1080p）](https://github.com/user-attachments/assets/63eab600-de6e-4539-9421-a2a7ca9f4558)
+- [動画ページ / Video page](https://github.com/HisuiAlche/DeepVein/issues/1) で両方とも再生できます。音声と点滅を含みます。Both videos include sound and flashing effects.

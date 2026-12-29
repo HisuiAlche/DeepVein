@@ -1,6 +1,6 @@
 # Deep Vein / 鉱脈覚醒
 
-[日本語](README.md) · **English** · [Screenshots](docs/GALLERY.md) · [Releases](https://github.com/HisuiAlche/DeepVein/releases)
+[日本語](README.md) · **English** · [Videos](https://github.com/HisuiAlche/DeepVein/issues/1) · [Screenshots](docs/GALLERY.md) · [Releases](https://github.com/HisuiAlche/DeepVein/releases)
 
 ![Deep Vein and a row of cabinets framed by copper and ore](docs/images/cover.jpg)
 
@@ -25,11 +25,14 @@ The first public release is in preparation. Once available, choose the JAR match
 ## Watch the game
 
 <!-- online -->
-This short jackpot replay from the practice guide contains flashing effects.
+**[Watch the trailer (77 seconds, 720p)](https://github.com/user-attachments/assets/1ffaedb2-bc19-4ce1-b1c3-dde2f8bca74f)** · **[Watch the short cut (30 seconds, 1080p)](https://github.com/user-attachments/assets/63eab600-de6e-4539-9421-a2a7ca9f4558)**
+
+Both videos have Japanese and English captions, sound and flashing effects. You can also play them on the [video page](https://github.com/HisuiAlche/DeepVein/issues/1).
+
+The silent GIF below shows the crest drop and jackpot from the practice guide.
 
 ![The crest drops and the last seven lands in a short jackpot replay](docs/images/jackpot.gif)
 
-A 77-second trailer and a 30-second cut are awaiting publication.
 <!-- /online -->
 
 ### From the first ball to a jackpot
