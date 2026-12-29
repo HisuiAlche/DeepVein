@@ -15,8 +15,8 @@ neoForge {
     version = '21.1.269'
     mods { deepvein { sourceSet sourceSets.main } }
     runs {
-        client { client() }
-        server { server(); programArgument '--nogui' }
+        client { client(); gameDirectory = file('run/client') }
+        server { server(); gameDirectory = file('run/server'); programArgument '--nogui' }
         gameTestServer {
             type = 'gameTestServer'
             gameDirectory = file('build/test-world')
@@ -39,3 +39,7 @@ processResources {
 }
 
 apply from: '../gradle/resources.gradle'
+
+tasks.withType(JavaExec).configureEach {
+    if (name == 'runServer') standardInput = System.in
+}

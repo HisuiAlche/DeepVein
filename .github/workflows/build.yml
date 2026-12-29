@@ -9,7 +9,7 @@ on:
       target:
         description: Build target
         type: choice
-        options: [all, desktop, forge-1.20.1, neoforge-1.21.1]
+        options: [all, desktop, forge-1.20.1, neoforge-1.21.1, neoforge-26.1]
         default: all
 permissions:
   contents: read
@@ -26,7 +26,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, re
-          targets = {'desktop':17, 'forge-1.20.1':17, 'neoforge-1.21.1':21}
+          targets = {'desktop':17, 'forge-1.20.1':17, 'neoforge-1.21.1':21, 'neoforge-26.1':25}
           target = os.environ['TARGET']
           version = '0.0.0-dev.' + os.environ['GITHUB_SHA'][:10]
           if os.environ['GITHUB_REF'].startswith('refs/tags/'):
@@ -55,6 +55,11 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-java@v4
+        if: matrix.java == 25
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
@@ -75,7 +80,7 @@ jobs:
               ./gradlew clean build
               cp build/libs/*.jar package/
               ;;
-            neoforge-1.21.1)
+            neoforge-1.21.1|neoforge-26.1)
               "./$TARGET/gradlew" -p "$TARGET" -PhallTests runGameTestServer
               "./$TARGET/gradlew" -p "$TARGET" clean build
               cp "$TARGET"/build/libs/*.jar package/
