@@ -27,6 +27,11 @@ class RequiredResources(unittest.TestCase):
         lines.append(f'desktop {resources.digest(b"original")} {self.asset} vein/audio/mina0.pcm')
         self.manifest.write_text('\n'.join(lines), encoding='utf8')
 
+    def test_crlf(self):
+        (self.root / 'LICENSE').write_bytes(b'LICENSE\r\n')
+        with self.assertRaisesRegex(SystemExit, 'Use LF'):
+            resources.verify('desktop')
+
     def test_missing(self):
         with self.assertRaisesRegex(SystemExit, 'Missing required resource'):
             resources.verify('desktop')

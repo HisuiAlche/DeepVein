@@ -23,6 +23,13 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def resource_hash(path):
+    data = (ROOT / path).read_bytes()
+    if Path(path).suffix.lower() not in ('.pcm', '.png', '.otf', '.nbt') and b'\r\n' in data:
+        raise SystemExit(f'Use LF before hashing {path} to match Git checkout')
+    return digest(data)
+
+
 def entries(target):
     yield 'deepvein.example.ini', 'vein/deepvein.example.ini'
     for name in ('LICENSE', 'THIRD_PARTY.md'):
@@ -57,7 +64,7 @@ def verify(target, jar=None, tracked=False):
     for path, (checksum, entry) in manifest.items():
         if actual.get(path) != entry:
             raise SystemExit(f'Missing required resource: {path}')
-        if digest((ROOT / path).read_bytes()) != checksum:
+        if resource_hash(path) != checksum:
             raise SystemExit(f'Changed resource: {path}')
     extra = set(actual) - set(manifest)
     if extra:
@@ -97,7 +104,7 @@ if __name__ == '__main__':
     if args.write:
         if sorted(args.target) != sorted(TARGETS):
             parser.error('--write requires every target exactly once')
-        lines = [f'{t} {digest((ROOT / p).read_bytes())} {p} {e}\n'
+        lines = [f'{t} {resource_hash(p)} {p} {e}\n'
                  for t in args.target for p, e in entries(t)]
         MANIFEST.write_text(''.join(lines), encoding='utf8', newline='\n')
     for t in args.target:
