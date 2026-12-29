@@ -1,13 +1,13 @@
 """Desktop build. Use ForgeGradle for the full Forge release."""
 from pathlib import Path
-from resources import verify
+from resources import verify, version
 import argparse, subprocess, tempfile, os
 from zipfile import ZipFile, ZIP_DEFLATED
 root=Path(__file__).resolve().parents[1]
 source=root/'common/src/main/java/vein'
 desktop_src=root/'desktop/src/main/java/vein'
 res=root/'common/src/main/resources'
-v=os.environ.get('DEEPVEIN_VERSION','0.0.0-local.1')
+v=version()
 manifest=b'Manifest-Version: 1.0\r\nMain-Class: vein.Desktop\r\n\r\n'
 def write_jar(path,classes):
     with ZipFile(path,'w',ZIP_DEFLATED) as z:
@@ -38,7 +38,7 @@ def build(a,work):
         compile_java(tests,(root/'tests').glob('*.java'),'-cp',desktop)
         for name in 'SeatNotice CounterGap ChipTest PrizeTest DayTest HallTest CustomTest CustomRates KroonTest WatchBench Pacing Seven VoiceSafety VoiceRoutes Spoken AudioTest SoundCheck Flow Economy Promotion Guide Controls Bench WingTest Verify Audit Continuity DigitCheck'.split():
             result=subprocess.run(['java','-Xmx550m','-Djava.awt.headless=true','-cp',os.pathsep.join(map(str,[tests,desktop])),'vein.'+name],cwd=out,check=True,stdout=subprocess.PIPE)
-            print(result.stdout.decode(errors='replace'),end='')
+            print(result.stdout.decode(errors='replace').replace('\r\n','\n'),end='')
             if name in ('Continuity','Economy'):
                 expected=(root/'tests/baseline.txt').read_text().splitlines()
                 actual=result.stdout.decode(errors='replace').splitlines()
@@ -50,10 +50,13 @@ def build(a,work):
         with ZipFile(desktop.with_suffix('.zip'),'w',ZIP_DEFLATED) as z:
             z.write(desktop,desktop.name)
             z.writestr('Play.cmd',launcher.replace('\n','\r\n'))
-            for name in ['LICENSE','README.en.md','THIRD_PARTY.md','CHANGELOG.md']:
+            for name in ['LICENSE','THIRD_PARTY.md','CHANGELOG.md']:
                 z.write(root/name,name)
+            for name in ['README.md','README.en.md']:
+                text=(root/name).read_text(encoding='utf8')
+                z.writestr(name,text.replace('\n',f'\nDeep Vein {v}\n',1))
             z.writestr('VERSION.txt',v+'\n')
-            z.write(root/'README.md','README.md')
+            z.write(root/'docs/BUILD.md','docs/BUILD.md')
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--out',type=Path,default=root/'build/dist')

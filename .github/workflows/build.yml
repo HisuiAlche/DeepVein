@@ -72,6 +72,7 @@ jobs:
           mkdir -p package
           case "$TARGET" in
             desktop)
+              python3 tools/test_resources.py
               python3 tools/build.py --test --zip
               cp build/dist/*.zip package/
               ;;
@@ -88,7 +89,9 @@ jobs:
             *) exit 1 ;;
           esac
           python3 -m zipfile -t package/*
-          cp LICENSE README*.md THIRD_PARTY.md deepvein.example.ini CHANGELOG.md package/
+          cp LICENSE README*.md THIRD_PARTY.md deepvein.example.ini CHANGELOG.md docs/BUILD.md package/
+          sed -i "1a Deep Vein $DEEPVEIN_VERSION" package/README*.md
+          sed -i 's|docs/BUILD.md|BUILD.md|g' package/README*.md
           echo "$DEEPVEIN_VERSION" > package/VERSION.txt
           echo "Deep Vein $DEEPVEIN_VERSION ($TARGET)" > "package/$TARGET.txt"
           (cd package && sha256sum * > "../SHA256SUMS-$TARGET.txt")
