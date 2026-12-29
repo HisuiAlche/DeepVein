@@ -1,5 +1,6 @@
 """Desktop build. Use ForgeGradle for the full Forge release."""
 from pathlib import Path
+from resources import verify
 import argparse, subprocess, tempfile, os
 from zipfile import ZipFile, ZIP_DEFLATED
 root=Path(__file__).resolve().parents[1]
@@ -25,11 +26,13 @@ def write_jar(path,classes):
 def compile_java(dest,files,*flags):
     subprocess.run(['javac','--release','17','-encoding','UTF-8','-d',dest,*flags,*sorted(files)],check=True)
 def build(a,work):
+    verify('desktop')
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     classes=work/'classes'
     compile_java(classes,[*source.glob('*.java'),*desktop_src.glob('*.java')])
     desktop=out/f'DeepVein-Desktop-{v}.jar'
     write_jar(desktop,classes)
+    verify('desktop',desktop)
     if a.test:
         tests=work/'tests'
         compile_java(tests,(root/'tests').glob('*.java'),'-cp',desktop)

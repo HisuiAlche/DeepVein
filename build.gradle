@@ -21,6 +21,7 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 processResources {
+    filteringCharset = 'UTF-8'
     inputs.property 'modVersion', project.version
     filesMatching('META-INF/mods.toml') { expand(modVersion: project.version) }
     from(['LICENSE','THIRD_PARTY.md']) { into 'META-INF' }
@@ -52,3 +53,5 @@ if (project.hasProperty('hallTests')) {
         }
     }
 }
+
+apply from: 'gradle/resources.gradle'

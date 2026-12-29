@@ -1,0 +1,15 @@
+// All loaders use the same source and archive checks as Desktop.
+def target = project.name.startsWith('DeepVein-Forge-') ? 'forge-1.20.1' : projectDir.name
+def root = target == 'forge-1.20.1' ? projectDir : projectDir.parentFile
+def python = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
+def checker = new File(root, 'tools/resources.py')
+def verifyAssets = tasks.register('verifyAssets', Exec) {
+    commandLine python, checker, target
+}
+tasks.named('processResources') { dependsOn verifyAssets }
+def verifyPackage = tasks.register('verifyPackage', Exec) {
+    dependsOn tasks.named('jar')
+    if (target == 'forge-1.20.1') dependsOn 'reobfJar'
+    commandLine python, checker, target, '--jar', tasks.named('jar').get().archiveFile.get().asFile
+}
+tasks.named('build') { dependsOn verifyPackage }

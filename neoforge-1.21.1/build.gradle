@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.152'
+}
+group = 'vein'
+version = System.getenv('DEEPVEIN_VERSION') ?: '0.0.0-local.1'
+base { archivesName = 'DeepVein-NeoForge-1.21.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+sourceSets.main {
+    java.srcDir('../common/src/main/java')
+    resources.srcDirs += ['../common/src/main/resources','../src/main/resources']
+}
+neoForge {
+    version = '21.1.269'
+    mods { deepvein { sourceSet sourceSets.main } }
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('build/test-world')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'deepvein'
+        }
+    }
+}
+if (project.hasProperty('hallTests')) {
+    sourceSets.main.java.srcDir('gametest/java')
+    sourceSets.main.resources.srcDir('gametest/resources')
+    jar.doFirst { throw new GradleException('Remove -PhallTests to package') }
+}
+processResources {
+    filteringCharset = 'UTF-8'
+    eachFile { f -> f.path = f.path.replace('loot_tables', 'loot_table') }
+    inputs.property 'modVersion', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand(modVersion: project.version) }
+    from(['../LICENSE','../THIRD_PARTY.md']) { into 'META-INF' }
+    from('../deepvein.example.ini') { into 'vein' }
+}
+
+apply from: '../gradle/resources.gradle'
