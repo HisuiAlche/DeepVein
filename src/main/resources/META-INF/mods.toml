@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="MIT"
+[[mods]]
+modId="deepvein"
+authors="HisuiAlche"
+version="0.0.0-local.1"
+displayName="鉱脈覚醒 / Deep Vein"
+displayTest="MATCH_VERSION"
+description='''鉱山ガイドのミナと星脈RUSHに挑戦。設置型パチンコ台、データカウンター、景品交換所、無料試遊を収録。'''
+[[dependencies.deepvein]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.20,48)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.deepvein]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"

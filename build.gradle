@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+group = 'vein'
+base { archivesName = 'DeepVein-Forge-1.20.1' }
+version = '0.0.0-local.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.20'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+processResources {
+    from(['LICENSE','THIRD_PARTY.md']) { into 'META-INF' }
+    from('deepvein.example.ini') { into 'vein' }
+}
+jar {
+    if (project.hasProperty('hallTests')) {
+        doFirst { throw new GradleException("Build production jars without -PhallTests") }
+    }
+    manifest { attributes('Main-Class': 'vein.Desktop') }
+    finalizedBy 'reobfJar'
+}
+sourceSets.test.java.srcDirs=['tests']
+tasks.register('verifyMachine',JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'vein.Verify'
+    systemProperty 'java.awt.headless', 'true'
+}
+if (project.hasProperty('hallTests')) {
+    sourceSets.main.java.srcDir('gametest/java')
+    sourceSets.main.resources.srcDir('gametest/resources')
+    minecraft.runs {
+        gameTestServer {
+            workingDirectory project.file("build/test-world")
+            property "forge.enabledGameTestNamespaces", "deepvein"
+            property "java.awt.headless", "true"
+            mods { deepvein { source sourceSets.main } }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+    }
+}
+rootProject.name = 'DeepVein-Forge-1.20.1'
