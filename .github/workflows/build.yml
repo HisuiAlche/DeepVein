@@ -1,0 +1,111 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Build target
+        type: choice
+        options: [all, desktop, forge-1.20.1]
+        default: all
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      targets: ${{ steps.plan.outputs.targets }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - id: plan
+        env:
+          TARGET: ${{ inputs.target || 'all' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          targets = {'desktop':17, 'forge-1.20.1':17}
+          target = os.environ['TARGET']
+          version = '0.0.0-dev.' + os.environ['GITHUB_SHA'][:10]
+          if os.environ['GITHUB_REF'].startswith('refs/tags/'):
+              tag = os.environ['GITHUB_REF_NAME']
+              if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag):
+                  raise SystemExit('Expected vX.Y.Z')
+              version = tag[1:]
+          matrix = [dict(name=k,java=v) for k,v in targets.items() if target in ('all',k)]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              print('targets='+json.dumps(matrix), file=output)
+              print('version='+version, file=output)
+          PY
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.targets) }}
+    env:
+      DEEPVEIN_VERSION: ${{ needs.plan.outputs.version }}
+      TARGET: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+      - name: Test and package
+        run: |
+          mkdir -p package
+          case "$TARGET" in
+            desktop)
+              python3 tools/build.py --test --zip
+              cp build/dist/*.zip package/
+              ;;
+            forge-1.20.1)
+              ./gradlew -PhallTests runGameTestServer
+              ./gradlew clean build
+              cp build/libs/*.jar package/
+              ;;
+            *) exit 1 ;;
+          esac
+          python3 -m zipfile -t package/*
+          cp LICENSE README*.md THIRD_PARTY.md deepvein.example.ini CHANGELOG.md package/
+          echo "Deep Vein $DEEPVEIN_VERSION ($TARGET)" > "package/$TARGET.txt"
+          (cd package && sha256sum * > "../SHA256SUMS-$TARGET.txt")
+          mv "SHA256SUMS-$TARGET.txt" package/
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: DeepVein-${{ matrix.name }}-${{ needs.plan.outputs.version }}
+          path: package/
+          if-no-files-found: error
+  draft:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [plan, build]
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    concurrency: draft-${{ github.ref }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: package
+          merge-multiple: true
+      - working-directory: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in SHA256SUMS-*.txt; do sha256sum -c "$f"; done
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name' > ../tags
+          if grep -Fxq "$GITHUB_REF_NAME" ../tags; then exit 0; fi
+          printf 'Deep Vein %s\n\n' "$GITHUB_REF_NAME" > ../notes
+          cat CHANGELOG.md README.md >> ../notes
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Deep Vein $GITHUB_REF_NAME" --notes-file ../notes *
