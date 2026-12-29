@@ -4,7 +4,12 @@ plugins {
 }
 group = 'vein'
 base { archivesName = 'DeepVein-Forge-1.20.1' }
-version = '0.0.0-local.1'
+version = System.getenv('DEEPVEIN_VERSION') ?: '0.0.0-local.1'
+sourceSets.main {
+    java.srcDirs = ['common/src/main/java','forge-1.20.1/src/main/java']
+    resources.srcDirs = ['common/src/main/resources','src/main/resources','forge-1.20.1/src/main/resources']
+}
+sourceSets.test.java.srcDir('desktop/src/main/java')
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 minecraft {
     mappings channel: 'official', version: '1.20.1'
@@ -16,6 +21,8 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 processResources {
+    inputs.property 'modVersion', project.version
+    filesMatching('META-INF/mods.toml') { expand(modVersion: project.version) }
     from(['LICENSE','THIRD_PARTY.md']) { into 'META-INF' }
     from('deepvein.example.ini') { into 'vein' }
 }
@@ -23,10 +30,10 @@ jar {
     if (project.hasProperty('hallTests')) {
         doFirst { throw new GradleException("Build production jars without -PhallTests") }
     }
-    manifest { attributes('Main-Class': 'vein.Desktop') }
+    manifest { attributes('Implementation-Version': project.version) }
     finalizedBy 'reobfJar'
 }
-sourceSets.test.java.srcDirs=['tests']
+sourceSets.test.java.srcDir('tests')
 tasks.register('verifyMachine',JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
@@ -34,8 +41,8 @@ tasks.register('verifyMachine',JavaExec) {
     systemProperty 'java.awt.headless', 'true'
 }
 if (project.hasProperty('hallTests')) {
-    sourceSets.main.java.srcDir('gametest/java')
-    sourceSets.main.resources.srcDir('gametest/resources')
+    sourceSets.main.java.srcDir('forge-1.20.1/gametest/java')
+    sourceSets.main.resources.srcDir('forge-1.20.1/gametest/resources')
     minecraft.runs {
         gameTestServer {
             workingDirectory project.file("build/test-world")

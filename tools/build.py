@@ -3,14 +3,14 @@ from pathlib import Path
 import argparse, subprocess, tempfile, os
 from zipfile import ZipFile, ZIP_DEFLATED
 root=Path(__file__).resolve().parents[1]
-source=root/'src/main/java/vein'
-res=root/'src/main/resources'
-v='0.0.0-local.1'
-adapters={'House','Tables','Relay','Decor','Exchange','Wallet','ShopScreen','DeepVein','Console'}
+source=root/'common/src/main/java/vein'
+desktop_src=root/'desktop/src/main/java/vein'
+res=root/'common/src/main/resources'
+v=os.environ.get('DEEPVEIN_VERSION','0.0.0-local.1')
 manifest=b'Manifest-Version: 1.0\r\nMain-Class: vein.Desktop\r\n\r\n'
 def write_jar(path,classes):
     with ZipFile(path,'w',ZIP_DEFLATED) as z:
-        z.writestr('META-INF/MANIFEST.MF',manifest)
+        z.writestr('META-INF/MANIFEST.MF',manifest[:-2]+f'Implementation-Version: {v}\r\n\r\n'.encode())
         for p in sorted(classes.rglob('*.class')):
             assert p.read_bytes()[6:8]==bytes([0,61]), p
             z.write(p,p.relative_to(classes).as_posix())
@@ -27,20 +27,29 @@ def compile_java(dest,files,*flags):
 def build(a,work):
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     classes=work/'classes'
-    compile_java(classes,[p for p in source.glob('*.java') if p.stem not in adapters])
+    compile_java(classes,[*source.glob('*.java'),*desktop_src.glob('*.java')])
     desktop=out/f'DeepVein-Desktop-{v}.jar'
     write_jar(desktop,classes)
     if a.test:
         tests=work/'tests'
         compile_java(tests,(root/'tests').glob('*.java'),'-cp',desktop)
         for name in 'SeatNotice CounterGap ChipTest PrizeTest DayTest HallTest CustomTest CustomRates KroonTest WatchBench Pacing Seven VoiceSafety VoiceRoutes Spoken AudioTest SoundCheck Flow Economy Promotion Guide Controls Bench WingTest Verify Audit Continuity DigitCheck'.split():
-            subprocess.run(['java','-Xmx550m','-Djava.awt.headless=true','-cp',os.pathsep.join(map(str,[tests,desktop])),'vein.'+name],cwd=out,check=True)
+            result=subprocess.run(['java','-Xmx550m','-Djava.awt.headless=true','-cp',os.pathsep.join(map(str,[tests,desktop])),'vein.'+name],cwd=out,check=True,stdout=subprocess.PIPE)
+            print(result.stdout.decode(errors='replace'),end='')
+            if name in ('Continuity','Economy'):
+                expected=(root/'tests/baseline.txt').read_text().splitlines()
+                actual=result.stdout.decode(errors='replace').splitlines()
+                if name=='Economy':actual=[line for line in actual if '16000 closes' in line]
+                if actual!=(expected[:1] if name=='Economy' else expected[1:]):
+                    raise RuntimeError(name+' diverged from fixed-seed baseline')
     if a.zip:
-        if ('java -jar "'+desktop.name+'"') not in (root/'tools/Play.cmd').read_text(encoding='utf-8'):
-            raise ValueError('Launcher and Desktop jar names differ')
+        launcher=(root/'tools/Play.cmd').read_text(encoding='utf-8').replace('@VERSION@',v)
         with ZipFile(desktop.with_suffix('.zip'),'w',ZIP_DEFLATED) as z:
             z.write(desktop,desktop.name)
-            z.write(root/'tools/Play.cmd','Play.cmd')
+            z.writestr('Play.cmd',launcher.replace('\n','\r\n'))
+            for name in ['LICENSE','README.en.md','THIRD_PARTY.md','CHANGELOG.md']:
+                z.write(root/name,name)
+            z.writestr('VERSION.txt',v+'\n')
             z.write(root/'README.md','README.md')
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

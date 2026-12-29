@@ -4,7 +4,7 @@ license="MIT"
 [[mods]]
 modId="deepvein"
 authors="HisuiAlche"
-version="0.0.0-local.1"
+version="${modVersion}"
 displayName="鉱脈覚醒 / Deep Vein"
 displayTest="MATCH_VERSION"
 description='''鉱山ガイドのミナと星脈RUSHに挑戦。設置型パチンコ台、データカウンター、景品交換所、無料試遊を収録。'''

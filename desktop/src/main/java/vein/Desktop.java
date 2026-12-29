@@ -65,7 +65,7 @@ public final class Desktop extends JPanel {
     }
     public static void main(String[] args){
         SwingUtilities.invokeLater(()->{
-            JFrame f=new JFrame("鉱脈覚醒 / Deep Vein   v0.0.0-local.1");
+            JFrame f=new JFrame("鉱脈覚醒 / Deep Vein   v"+java.util.Objects.toString(Desktop.class.getPackage().getImplementationVersion(),"dev"));
             f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);Desktop d=new Desktop();f.setContentPane(d);f.pack();
             Rectangle a=GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
             if(a.width<f.getWidth()||a.height<f.getHeight())f.setSize(Math.min(f.getWidth(),a.width),Math.min(f.getHeight(),a.height));

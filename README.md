@@ -92,11 +92,11 @@ python tools/build.py --test --zip
 - 2行目はForge用のJARを `build/libs` に出力します。本番用ビルドにはテスト用プロパティを付けません。`clean` はビルド出力を削除します。
 - 3行目はDesktop用のコンパイルと回帰試験を実行し、JARと試遊用ZIPを `build/dist` に出力します。WindowsでPythonランチャーを使う場合は `python` を `py -3` に置き換えます。
 
-ゲーム本体は `src/main`、通常試験は `tests`、Forgeの統合試験は `gametest` にあります。初回生成する設定の原本は `deepvein.example.ini` です。両ビルドがこれを直接収録します。
+共通処理は `common`、試遊版は `desktop`、Minecraft 共通素材は `src/main/resources`、通常試験は `tests`、Forgeの統合試験は `forge-1.20.1/gametest` にあります。初回生成する設定の原本は `deepvein.example.ini` です。両ビルドがこれを直接収録します。
 
 ## フォント
 
-日本語表示に Noto Sans CJK JP Bold をサブセット化・改名した Deep Vein JP Bold を使用しています。著作権表示と SIL Open Font License 1.1 の全文は、ソースの `src/main/resources/vein/font/OFL.txt` および各JAR内の `vein/font/OFL.txt` に収録しています。
+日本語表示に Noto Sans CJK JP Bold をサブセット化・改名した Deep Vein JP Bold を使用しています。著作権表示と SIL Open Font License 1.1 の全文は、ソースの `common/src/main/resources/vein/font/OFL.txt` および各JAR内の `vein/font/OFL.txt` に収録しています。
 
 ## 開発と利用条件
 
