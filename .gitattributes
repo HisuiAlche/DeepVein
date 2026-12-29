@@ -3,6 +3,8 @@
 *.pcm binary
 *.otf binary
 *.png binary
+*.jpg binary
+*.gif binary
 *.nbt binary
 *.jar binary
 *.bat text eol=crlf

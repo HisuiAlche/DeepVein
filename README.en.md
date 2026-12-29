@@ -1,29 +1,100 @@
 # Deep Vein / 鉱脈覚醒
 
-[日本語](README.md) · [Contributing](CONTRIBUTING.md) · [Credits](THIRD_PARTY.md)
+[日本語](README.md) · **English** · [Screenshots](docs/GALLERY.md) · [Releases](https://github.com/HisuiAlche/DeepVein/releases)
 
-Join Mina and Pikke in a mining-themed pachinko game. Play a free practice round or set up a row of machines in a Minecraft world.
+![Deep Vein and a row of cabinets framed by copper and ore](docs/images/cover.jpg)
 
-## Minecraft
+**Watch the last ball land with a friend beside you.**
 
-Tested development environments include Minecraft 1.20.1 with Forge 47.4.20 (Java 17), 1.21.1 with NeoForge 21.1.269 (Java 21) and 26.1.2 with NeoForge 26.1.2.130 (Java 25). The two NeoForge ports are experimental. Client startup, server startup and GameTests have been checked. Two-player sessions remain unverified. Install the same matching DeepVein JAR in `mods` on the server and every client. Press **J** to practice. For world play, take a machine and tokens from the Deep Vein creative tab. Leave two blocks of vertical space and right-click with an empty hand.
+Follow Mina, a mine guide, and her companion Pikke into Star Vein RUSH in this pachinko mod for Minecraft Java Edition. Press **J** to try it for free, then place cabinets in your world to build your own hall.
 
-Accept the seat notice. Toggle firing with the lower right button, adjust power with the slider, and click PUSH when prompted. Press Esc to review and confirm settlement. Unstarted spins are refunded. Unused ST rounds expire. Use `/deepveinclaim` after freeing inventory slots and leaving your seat. Check the last ten transactions with `/deepveinhistory`.
+## Download and install
 
-The owner can use a setting key at an empty machine. Place a counter above it to track results. The exchange handles prizes and first-time rewards. Edit `config/deepvein.ini` with the server stopped. Settle balances, clear pending claims and back up the world and configuration before changing currency.
+The first public release is in preparation. Once available, choose the JAR matching **both** your Minecraft version and loader under **Assets** on [GitHub Releases](https://github.com/HisuiAlche/DeepVein/releases). The source ZIP cannot be loaded as a mod.
 
-## Desktop
+| Minecraft | Loader version tested | Java |
+| --- | --- | --- |
+| 1.20.1 | Forge 47.4.20 | 17 |
+| 1.21.1 | NeoForge 21.1.269 (experimental) | 21 |
+| 26.1.2 | NeoForge 26.1.2.130 (experimental) | 25 |
 
-Extract the entire Desktop ZIP and launch Play.cmd on Windows or run `java -jar <Desktop JAR>` with Java 17. Desktop uses a practice balance. F toggles zoom, L opens volume, C opens customization, D opens the guide and G opens the album.
+1. Install the matching loader, launch it once and quit the game.
+2. Put one matching JAR in that instance’s `mods` folder. Use the same build on the server and on every client. No extra currency mod is required.
+3. Look for `deepvein` in the Mods list. Enter a world and press **J**. If another mod uses that key, rebind it under Deep Vein in Controls.
 
-## Development
+## Watch the game
 
-All required assets are tracked. Each build verifies resource paths and SHA-256 hashes before and after packaging. See [full build instructions](docs/BUILD.md). For either NeoForge target, use its own wrapper from its directory with the corresponding JDK. Set JAVA21_HOME as well for the 26.1.2 asset download task.
+<!-- online -->
+This short jackpot replay from the practice guide contains flashing effects.
 
-Run `./gradlew -PhallTests runGameTestServer`, then `./gradlew clean build` and `python tools/build.py --test --zip` with JDK 17 and Python 3.10+.
+![The crest drops and the last seven lands in a short jackpot replay](docs/images/jackpot.gif)
 
-Forks are welcome. PRs are generally limited to bug fixes. Discuss new features in an issue first. Acceptance and releases are at the maintainer's discretion. [MIT](LICENSE) © 2026 HisuiAlche, subject to the listed exceptions.
+A 77-second trailer and a 30-second cut are awaiting publication.
+<!-- /online -->
 
-## Production credits
+### From the first ball to a jackpot
 
-ChatGPT and Codex assisted with code. Artwork, CG, music and sound effects were generated with ChatGPT. Mina's voice was generated with [Irodori-TTS v5 Small](https://huggingface.co/Aratako/Irodori-TTS-v5-Small) without reference audio. To the extent of the author's rights, assets may also be reused and redistributed individually under MIT. Retain the copyright and license notice.
+Toggle the launcher at the bottom right and adjust the power slider. When the outer reels match, you have a **reach**. The symbols may spin up again or Mina might call you into a challenge. Click **PUSH** when prompted. During a jackpot, the machine fires to the right automatically.
+
+![The live playfield with firing power and balance on the right](docs/images/play.jpg)
+
+A three-round bonus can grow into ten rounds. Follow the ball around the draw bowl to see where it lands. You can revisit individual sequences in the practice guide.
+
+![The ball approaches a V pocket in the draw bowl during a practice replay](docs/images/bowl.jpg)
+
+### Build a hall
+
+Get a cabinet and Vein Tokens from the Deep Vein creative tab. Leave two blocks of vertical space, or three with a counter on top. Keep the tokens in your regular inventory, right-click the cabinet with an empty hand and accept the seat notice with **OK** when shown.
+
+![Three cabinets with overhead counters in a hall built from copper and ore](docs/images/hall.jpg)
+
+### Watch a friend play
+
+Each cabinet seats one player. Play on adjacent machines or stand in front of a cabinet to watch. Spectators see a status display on one nearby machine and hear selected effects. The player’s balance, controls, Mina’s voice and music stay private.
+
+![Simultaneous capture of a reach, with the player’s reels on the left and spectator’s view on the right](docs/images/sync.jpg)
+
+### Cash out, trade tokens and collect rewards
+
+Press **Esc** to review your return and confirm settlement. A spin costs 75 balls by default. Launching balls is free. A charge becomes final when the draw starts. Unstarted draws are refunded on settlement and unused ST spins expire.
+
+- If your inventory fills up, leave the seat, free some space and use `/deepveinclaim`. Use `/deepveinhistory` to see your last ten transactions.
+- Trade tokens for items at the prize exchange. Streaks of 3, 7 and 10 wins each unlock a one-time reward. Offers and available features depend on the server.
+
+![Streak achievements above gold ingot, emerald and diamond offers at the exchange](docs/images/exchange.jpg)
+
+## Controls and configuration
+
+| Control | Action |
+| --- | --- |
+| J | Open free practice from the world |
+| F | Toggle the enlarged display |
+| L / C | Audio levels / customize effects |
+| D / G | Practice replay guide / album |
+| I / P | Practice counter example / prize demo |
+| Esc | Close a menu or review settlement from the playfield |
+
+**Cabinet owners** can right-click an empty machine with the setting key in their main hand to select setting 1–6 and adjust the stake. The default currency supports stakes of 1, 2, 5 or 10 tokens. Right-click the overhead counter for daily and lifetime records.
+
+**Server operators** can shut down after the first launch, edit `config/deepvein.ini` in UTF-8 and restart. Quit the game first in single player. Before changing currencies, settle all cabinets, clear pending claims and back up the world and configuration together. [Example configuration](deepvein.example.ini) · [Operator guide](docs/SERVER.en.md)
+
+**Desktop practice** runs separately on Java 17. Extract the entire ZIP and open `Play.cmd` on Windows or run `java -jar <included JAR name>` elsewhere. Practice leaves your Minecraft inventory untouched. Keep the Desktop JAR out of `mods`.
+
+## Test coverage and limitations
+
+- The game interface and voices are primarily in Japanese. Footage was captured on Forge 1.20.1. Replays do not represent the frequency of winning in normal play.
+- Three clients connected locally on each target. Two active cabinets, spectating and settlement were tested on Forge 1.20.1. Equivalent gameplay on NeoForge and large groups over the internet remain unverified.
+- During capture, two clients timed out when all three launched together on one PC. Staggering startup worked. [Playtest notes](docs/PLAYTEST.md)
+
+## Issues and contributions
+
+When [reporting a bug](https://github.com/HisuiAlche/DeepVein/issues), include the mod, Minecraft and loader versions, play environment, reproduction steps, expected and actual results. Remove private information from logs. Forks are welcome. Pull requests generally cover bug fixes. Discuss features in an issue first.
+
+[Contributing](CONTRIBUTING.md) · [Build and tests](docs/BUILD.md)
+
+## License and credits
+
+© 2026 HisuiAlche. Code, documentation and original assets are available under [MIT](LICENSE) to the extent of the author’s rights. Keep the copyright and full license notice when reusing or redistributing individual assets.
+
+- Code was developed with ChatGPT / Codex. Illustrations, CG, music and sound effects were generated with ChatGPT. Mina’s voice was synthesized with [Irodori-TTS v5 Small](https://huggingface.co/Aratako/Irodori-TTS-v5-Small) without reference audio.
+- Deep Vein JP Bold is a renamed subset of Noto Sans CJK JP Bold. The [SIL Open Font License 1.1 and copyright notices](common/src/main/resources/vein/font/OFL.txt) are also included in every JAR at `vein/font/OFL.txt`. Minecraft and other third-party content remain the property of their respective owners. [Third-party credits](THIRD_PARTY.md)
