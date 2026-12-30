@@ -7,6 +7,17 @@ public class LanguageTest {
     static void check(boolean valid){if(!valid)throw new AssertionError();}
     public static void main(String[] args)throws Exception{
         var home=Files.createTempDirectory("deepvein-language");
+        try{
+            verify(home);
+        }finally{
+            // AWT may create extra font caches under the temporary home on Linux.
+            try(var entries=Files.walk(home)){
+                for(var entry:entries.sorted(java.util.Comparator.reverseOrder()).toList())
+                    Files.deleteIfExists(entry);
+            }
+        }
+    }
+    static void verify(java.nio.file.Path home)throws Exception{
         System.setProperty("user.home",home.toString());
         Locale.setDefault(Locale.JAPAN);
         check(Desktop.preference().equals("ja_jp"));
@@ -38,9 +49,7 @@ public class LanguageTest {
         ui.key(m,27);check(ui.shop==null);
         ui.key(m,27);ui.render(m);check(m.checking);
         ui.down(m,560,735);check(!m.checking);
-        Files.delete(Desktop.preferenceFile());
-        Files.delete(home.resolve(".deepvein"));
-        Files.delete(home);
+
         System.out.println("Language, captions and live screen switching OK");
     }
 }
