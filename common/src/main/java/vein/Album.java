@@ -78,20 +78,20 @@ final class Album extends Art {
                 glow(x,y,32,GOLD);shine(x,y,r,i%2==0?GOLD:MINT);
             }
             box(0,655,W,2,GOLD);
-            text("星祭りの晴れ着",171,687,27,GOLD);
-            text("♪ 星灯りの輪舞曲",458,687,23,WHITE);
-            text("クリックで戻る",717,688,19,GRAY);
-            button(855,664,278,46,song?"曲を止める   B":"曲を聴く   B",MINT);
+            text(Lang.get("album.festival_dress"),171,687,27,GOLD);
+            text(Lang.get("album.starlight_waltz"),458,687,23,WHITE);
+            text(Lang.get("album.click_to_return"),717,688,19,GRAY);
+            button(855,664,278,46,song?Lang.get("album.stop_b"):Lang.get("album.listen_b"),MINT);
             return;
         }
         int n=NUMBER[index];boolean ok=unlocked(m,index);
         if(full&&ok&&CG[index]>=0){
             box(0,0,W,H,INK);scene.cg(CG[index],64,0,1024,682);
-            text(Chapters.NAME[n]+"   ／   クリックで戻る",576,700,19,GOLD);return;
+            text(Lang.local(Chapters.NAME[n])+Lang.get("album.click_to_return_5"),576,700,19,GOLD);return;
         }
         veil(0,0,W,H,INK,202);plate(67,56,1018,636,0x5181a1,0x09182b);
-        button(95,77,166,44,"‹ 演出図鑑  D",MINT);
-        text("星脈コレクション",550,97,32,GOLD);
+        button(95,77,166,44,Lang.get("album.scenes_d"),MINT);
+        text(Lang.get("album.starlight_collection"),550,97,32,GOLD);
         int unlocked=0;for(int i=0;i<9;i++)if(unlocked(m,i))unlocked++;
         text(unlocked+" / 9",890,98,24,MINT);text("×",1020,96,37,WHITE);
         for(int i=0;i<9;i++){
@@ -99,13 +99,13 @@ final class Album extends Art {
             boolean on=unlocked(m,i);
             int color=i==index?GOLD:on?MINT:0x8399b4;
             plate(x,y,309,56,color,i==index?0x534122:0x102743);
-            gem(x+25,y+27,13,on?color:0x243447);label(NUMBER[i]+"連",x+47,y+28,20,color,false);
-            label(on?Chapters.NAME[NUMBER[i]]:"？？？",x+107,y+28,18,on?WHITE:GRAY,false);
+            gem(x+25,y+27,13,on?color:0x243447);label(NUMBER[i]+Lang.get("album.wins"),x+47,y+28,20,color,false);
+            label(on?Lang.local(Chapters.NAME[NUMBER[i]]):"？？？",x+107,y+28,18,on?WHITE:GRAY,false);
         }
         plate(99,342,949,194,0x385777,0x071321);
         if(ok&&CG[index]>=0){
             scene.cg(CG[index],111,351,301,174);
-            veil(111,492,301,33,INK,195);text("画像を拡大   Enter",260,508,17,WHITE);
+            veil(111,492,301,33,INK,195);text(Lang.get("album.zoom_enter"),260,508,17,WHITE);
         }else if(ok){
             bot(252,503,3.0,time,false);glow(260,401,69,MINT);
         }else{
@@ -113,18 +113,18 @@ final class Album extends Art {
             box(218,424,84,76,INK);box(192,382,136,70,INK);box(213,357,93,46,INK);box(182,383,157,12,INK);
             text("？",260,432,45,GRAY);
         }
-        label(ok?Chapters.NAME[n]:n+"連で解放",442,387,30,ok?GOLD:GRAY,false);
-        String info=ok?(index==3?"衣装と楽曲  ♪ 星灯りの輪舞曲":"ボイス "+VOICES[index].length+" 種"+(CG[index]>=0?"   ／   記念イラスト":"")):"本番の大当たりを "+n+" 回つなげよう";
+        label(ok?Lang.local(Chapters.NAME[n]):n+Lang.get("album.wins_to_unlock"),442,387,30,ok?GOLD:GRAY,false);
+        String info=ok?(index==3?Lang.get("album.outfit_music_starlight_waltz"):Lang.get("album.voices")+VOICES[index].length+Lang.get("album.clips")+(CG[index]>=0?Lang.get("album.artwork"):"")):Lang.get("album.chain")+n+Lang.get("album.wins_in_live_play");
         label(info,442,436,23,WHITE,false);
         if(ok){
-            button(442,469,246,47,"声を聴く  P   "+(take+1)+"/"+VOICES[index].length,MINT);
-            if(index==3)button(706,469,306,47,song?"曲を止める  B":"曲を聴く  B",GOLD);
-        }else label("試演では解放されません",442,493,20,GRAY,false);
-        text("すぐに試演   ／   記録・払出なし",576,557,18,GRAY);
-        String[] demo={"♪ 星祭り  F","7連成功  Y","6連で終了  H","10連到達  K"};
+            button(442,469,246,47,Lang.get("album.listen_p")+(take+1)+"/"+VOICES[index].length,MINT);
+            if(index==3)button(706,469,306,47,song?Lang.get("album.stop_b_18"):Lang.get("album.play_b"),GOLD);
+        }else label(Lang.get("album.demos_do_not_unlock_rewards"),442,493,20,GRAY,false);
+        text(Lang.get("album.preview_no_records_or_payouts"),576,557,18,GRAY);
+        String[] demo={Lang.get("album.festival_f"),Lang.get("album.7_wins_y"),Lang.get("album.end_at_6_h"),Lang.get("album.10_wins_k")};
         for(int i=0;i<4;i++)button(99+i*240,570,229,43,demo[i],i==0?MINT:i==2?BLUE:GOLD);
-        String[] bowls={"直行V  Z","縁からV  Q","惜敗→ST  W","失敗→通常  E"};
+        String[] bowls={Lang.get("album.direct_v_z"),Lang.get("album.rim_to_v_q"),Lang.get("album.miss_to_st_w"),Lang.get("album.miss_to_base_e")};
         for(int i=0;i<4;i++)button(99+i*240,619,229,43,bowls[i],i<2?GOLD:BLUE);
-        text(m.journal.failed?"保存できません。保存先をご確認ください":"下段は鉱脈クルーン   ／   Esc で閉じる",576,680,16,m.journal.failed?RED:GRAY);
+        text(m.journal.failed?Lang.get("album.save_failed_check_folder_access"):Lang.get("album.bottom_row_v_bowl_esc"),576,680,16,m.journal.failed?RED:GRAY);
     }
 }

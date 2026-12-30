@@ -1,4 +1,4 @@
-desktop fa39c7c24c1b2d29424b4a5449499d13d4edba552c9a810256840a4fc36bf571 deepvein.example.ini vein/deepvein.example.ini
+desktop 40a760c16a350d5d3092d2fe5f9a6e254d7fb43fcd784a52cfd987f59611ab01 deepvein.example.ini vein/deepvein.example.ini
 desktop be32bc51eb299b6727c6ff0c51fcf43814ed8ddbdc402d48f0e2d42b1769de31 LICENSE META-INF/LICENSE
 desktop b0a6496478a4bcbc6e62d6f4571476a3e766f1a0bd53b4e1d86ffb93d1b2c5e5 THIRD_PARTY.md META-INF/THIRD_PARTY.md
 desktop 1b24a927e6b2df63592ee16187c74386ed72464e955331dc5c1259953d05ec5b common/src/main/resources/vein/audio/battle.pcm vein/audio/battle.pcm
@@ -89,10 +89,12 @@ desktop b781ede63458d580c3d91dfc0e5dd0f74954812ae4d3260e628a6181a1485ea6 common/
 desktop 488236e4e4ddd6e9b2b9ffb6456406fd11e796599b3d0007936f105b7bfd116d common/src/main/resources/vein/gift1.png vein/gift1.png
 desktop 4065179ece898be3dc7175f96d1a4a586ecb0ff4bf40d5868f70e5300ad2325c common/src/main/resources/vein/gift2.png vein/gift2.png
 desktop 90b66ca1a667b2df7c48df28bc4f5c31421d337f755717810e22fd6339917ccc common/src/main/resources/vein/gift3.png vein/gift3.png
+desktop 5fcee881af92a45173103b4853537928b2d08f53465468b7bdd676c0e2dceec5 common/src/main/resources/vein/lang/en_us.tsv vein/lang/en_us.tsv
+desktop 9459919adaaf9fa087c0e3bf6b282b38334f0446d6ebaf22b67525f89bae94bb common/src/main/resources/vein/lang/ja_jp.tsv vein/lang/ja_jp.tsv
 desktop 0323e3d27953184432ee124c8f0614abd24d4f8f021eb18c8fa3375c17f5cc5a common/src/main/resources/vein/lines.tsv vein/lines.tsv
 desktop 59f2b6b7c64d2e3f2416da0c8743558438e5aa13a542e0aaf5f7c19cd0eaec86 common/src/main/resources/vein/mina.png vein/mina.png
 desktop d8a04978e53dafb9a8a2a7fe0a72caf08fb24a3d4746a9d6fbfd722875920bcb common/src/main/resources/vein/seven.png vein/seven.png
-forge-1.20.1 fa39c7c24c1b2d29424b4a5449499d13d4edba552c9a810256840a4fc36bf571 deepvein.example.ini vein/deepvein.example.ini
+forge-1.20.1 40a760c16a350d5d3092d2fe5f9a6e254d7fb43fcd784a52cfd987f59611ab01 deepvein.example.ini vein/deepvein.example.ini
 forge-1.20.1 be32bc51eb299b6727c6ff0c51fcf43814ed8ddbdc402d48f0e2d42b1769de31 LICENSE META-INF/LICENSE
 forge-1.20.1 b0a6496478a4bcbc6e62d6f4571476a3e766f1a0bd53b4e1d86ffb93d1b2c5e5 THIRD_PARTY.md META-INF/THIRD_PARTY.md
 forge-1.20.1 1b24a927e6b2df63592ee16187c74386ed72464e955331dc5c1259953d05ec5b common/src/main/resources/vein/audio/battle.pcm vein/audio/battle.pcm
@@ -183,6 +185,8 @@ forge-1.20.1 b781ede63458d580c3d91dfc0e5dd0f74954812ae4d3260e628a6181a1485ea6 co
 forge-1.20.1 488236e4e4ddd6e9b2b9ffb6456406fd11e796599b3d0007936f105b7bfd116d common/src/main/resources/vein/gift1.png vein/gift1.png
 forge-1.20.1 4065179ece898be3dc7175f96d1a4a586ecb0ff4bf40d5868f70e5300ad2325c common/src/main/resources/vein/gift2.png vein/gift2.png
 forge-1.20.1 90b66ca1a667b2df7c48df28bc4f5c31421d337f755717810e22fd6339917ccc common/src/main/resources/vein/gift3.png vein/gift3.png
+forge-1.20.1 5fcee881af92a45173103b4853537928b2d08f53465468b7bdd676c0e2dceec5 common/src/main/resources/vein/lang/en_us.tsv vein/lang/en_us.tsv
+forge-1.20.1 9459919adaaf9fa087c0e3bf6b282b38334f0446d6ebaf22b67525f89bae94bb common/src/main/resources/vein/lang/ja_jp.tsv vein/lang/ja_jp.tsv
 forge-1.20.1 0323e3d27953184432ee124c8f0614abd24d4f8f021eb18c8fa3375c17f5cc5a common/src/main/resources/vein/lines.tsv vein/lines.tsv
 forge-1.20.1 59f2b6b7c64d2e3f2416da0c8743558438e5aa13a542e0aaf5f7c19cd0eaec86 common/src/main/resources/vein/mina.png vein/mina.png
 forge-1.20.1 d8a04978e53dafb9a8a2a7fe0a72caf08fb24a3d4746a9d6fbfd722875920bcb common/src/main/resources/vein/seven.png vein/seven.png
@@ -193,8 +197,8 @@ forge-1.20.1 75f3bf3daa8c3b74146a23fc423266c92cb3d216bea03b6f7a98037550d2fb1b sr
 forge-1.20.1 9879a7bd2c1ef2b81e3202eef43bac5debac0ae3dd8fbd2ceeea732d45b3592d src/main/resources/assets/deepvein/blockstates/mina_poster.json assets/deepvein/blockstates/mina_poster.json
 forge-1.20.1 5e8fc642ce039870f33a8f1bae253506d5c230088abd05c43cc826a880530108 src/main/resources/assets/deepvein/blockstates/mini_machine.json assets/deepvein/blockstates/mini_machine.json
 forge-1.20.1 c30edb3940e795679baf7e9b936872c9bf296dff7c4d8c9537966995b12f49da src/main/resources/assets/deepvein/blockstates/pikke_plush.json assets/deepvein/blockstates/pikke_plush.json
-forge-1.20.1 54f61b7d2c43a219d7f6a4debdf031cce8cb08100f4972a4c8aa12d3e111cff0 src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
-forge-1.20.1 511b0a9c3f1fae5bcd7e20a0d6e63719412731867faa538ee9c9a2edf9dd5967 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
+forge-1.20.1 c68dc1afca76d2bf8c1d8ed22768d8c7ba9a75551ae39a9cfb3e53f9533ded3b src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
+forge-1.20.1 dcaf08533b939adb662038c91c68d8e8d938504ae3069ce20cf5eaab286dd053 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
 forge-1.20.1 5c9f13373b81e5bdea9428bd246281f4bae7b34fd561701bafc3527ef3f8146e src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
 forge-1.20.1 8c60267fea09b4818076c61d7071199a28f0882e90ca7703d8a725aff3a25a51 src/main/resources/assets/deepvein/models/block/exchange.json assets/deepvein/models/block/exchange.json
 forge-1.20.1 b4e1ede57379a709bc297f8ad403b88e90e760f055b00d4e5d499363d0175a89 src/main/resources/assets/deepvein/models/block/machine.json assets/deepvein/models/block/machine.json
@@ -251,7 +255,7 @@ forge-1.20.1 258ee4e3fa357ba56d20538e83d4689fe594511a2a03f300e2092cfd91ae7102 sr
 forge-1.20.1 e36f1ffb62427f17d2f3ffcb1cd45e25001f9c0b2753b1b51ac616cf1ea07ebb src/main/resources/data/deepvein/loot_tables/blocks/pikke_plush.json data/deepvein/loot_tables/blocks/pikke_plush.json
 forge-1.20.1 0d9ea9464c6d3dbb043865887db8ec27476d049dfe38b5772b77307f169711dc forge-1.20.1/src/main/resources/META-INF/mods.toml META-INF/mods.toml
 forge-1.20.1 4d72f0e219bd3ebb884002c9bf51bf0bf5a1d9e7d66d0eb7fc7b2f3236c5057e forge-1.20.1/src/main/resources/pack.mcmeta pack.mcmeta
-neoforge-1.21.1 fa39c7c24c1b2d29424b4a5449499d13d4edba552c9a810256840a4fc36bf571 deepvein.example.ini vein/deepvein.example.ini
+neoforge-1.21.1 40a760c16a350d5d3092d2fe5f9a6e254d7fb43fcd784a52cfd987f59611ab01 deepvein.example.ini vein/deepvein.example.ini
 neoforge-1.21.1 be32bc51eb299b6727c6ff0c51fcf43814ed8ddbdc402d48f0e2d42b1769de31 LICENSE META-INF/LICENSE
 neoforge-1.21.1 b0a6496478a4bcbc6e62d6f4571476a3e766f1a0bd53b4e1d86ffb93d1b2c5e5 THIRD_PARTY.md META-INF/THIRD_PARTY.md
 neoforge-1.21.1 1b24a927e6b2df63592ee16187c74386ed72464e955331dc5c1259953d05ec5b common/src/main/resources/vein/audio/battle.pcm vein/audio/battle.pcm
@@ -342,6 +346,8 @@ neoforge-1.21.1 b781ede63458d580c3d91dfc0e5dd0f74954812ae4d3260e628a6181a1485ea6
 neoforge-1.21.1 488236e4e4ddd6e9b2b9ffb6456406fd11e796599b3d0007936f105b7bfd116d common/src/main/resources/vein/gift1.png vein/gift1.png
 neoforge-1.21.1 4065179ece898be3dc7175f96d1a4a586ecb0ff4bf40d5868f70e5300ad2325c common/src/main/resources/vein/gift2.png vein/gift2.png
 neoforge-1.21.1 90b66ca1a667b2df7c48df28bc4f5c31421d337f755717810e22fd6339917ccc common/src/main/resources/vein/gift3.png vein/gift3.png
+neoforge-1.21.1 5fcee881af92a45173103b4853537928b2d08f53465468b7bdd676c0e2dceec5 common/src/main/resources/vein/lang/en_us.tsv vein/lang/en_us.tsv
+neoforge-1.21.1 9459919adaaf9fa087c0e3bf6b282b38334f0446d6ebaf22b67525f89bae94bb common/src/main/resources/vein/lang/ja_jp.tsv vein/lang/ja_jp.tsv
 neoforge-1.21.1 0323e3d27953184432ee124c8f0614abd24d4f8f021eb18c8fa3375c17f5cc5a common/src/main/resources/vein/lines.tsv vein/lines.tsv
 neoforge-1.21.1 59f2b6b7c64d2e3f2416da0c8743558438e5aa13a542e0aaf5f7c19cd0eaec86 common/src/main/resources/vein/mina.png vein/mina.png
 neoforge-1.21.1 d8a04978e53dafb9a8a2a7fe0a72caf08fb24a3d4746a9d6fbfd722875920bcb common/src/main/resources/vein/seven.png vein/seven.png
@@ -352,8 +358,8 @@ neoforge-1.21.1 75f3bf3daa8c3b74146a23fc423266c92cb3d216bea03b6f7a98037550d2fb1b
 neoforge-1.21.1 9879a7bd2c1ef2b81e3202eef43bac5debac0ae3dd8fbd2ceeea732d45b3592d src/main/resources/assets/deepvein/blockstates/mina_poster.json assets/deepvein/blockstates/mina_poster.json
 neoforge-1.21.1 5e8fc642ce039870f33a8f1bae253506d5c230088abd05c43cc826a880530108 src/main/resources/assets/deepvein/blockstates/mini_machine.json assets/deepvein/blockstates/mini_machine.json
 neoforge-1.21.1 c30edb3940e795679baf7e9b936872c9bf296dff7c4d8c9537966995b12f49da src/main/resources/assets/deepvein/blockstates/pikke_plush.json assets/deepvein/blockstates/pikke_plush.json
-neoforge-1.21.1 54f61b7d2c43a219d7f6a4debdf031cce8cb08100f4972a4c8aa12d3e111cff0 src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
-neoforge-1.21.1 511b0a9c3f1fae5bcd7e20a0d6e63719412731867faa538ee9c9a2edf9dd5967 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
+neoforge-1.21.1 c68dc1afca76d2bf8c1d8ed22768d8c7ba9a75551ae39a9cfb3e53f9533ded3b src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
+neoforge-1.21.1 dcaf08533b939adb662038c91c68d8e8d938504ae3069ce20cf5eaab286dd053 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
 neoforge-1.21.1 5c9f13373b81e5bdea9428bd246281f4bae7b34fd561701bafc3527ef3f8146e src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
 neoforge-1.21.1 8c60267fea09b4818076c61d7071199a28f0882e90ca7703d8a725aff3a25a51 src/main/resources/assets/deepvein/models/block/exchange.json assets/deepvein/models/block/exchange.json
 neoforge-1.21.1 b4e1ede57379a709bc297f8ad403b88e90e760f055b00d4e5d499363d0175a89 src/main/resources/assets/deepvein/models/block/machine.json assets/deepvein/models/block/machine.json
@@ -410,7 +416,7 @@ neoforge-1.21.1 258ee4e3fa357ba56d20538e83d4689fe594511a2a03f300e2092cfd91ae7102
 neoforge-1.21.1 e36f1ffb62427f17d2f3ffcb1cd45e25001f9c0b2753b1b51ac616cf1ea07ebb src/main/resources/data/deepvein/loot_tables/blocks/pikke_plush.json data/deepvein/loot_table/blocks/pikke_plush.json
 neoforge-1.21.1 be678d141a4cf88638b63a861b65136b5320e3a5d445541fc93a3ea519bd6bd8 neoforge-1.21.1/src/main/resources/META-INF/neoforge.mods.toml META-INF/neoforge.mods.toml
 neoforge-1.21.1 50d0a11cfbc93b954db2ab047dab6902767388ea608f046f48739e071fe82e8d neoforge-1.21.1/src/main/resources/pack.mcmeta pack.mcmeta
-neoforge-26.1 fa39c7c24c1b2d29424b4a5449499d13d4edba552c9a810256840a4fc36bf571 deepvein.example.ini vein/deepvein.example.ini
+neoforge-26.1 40a760c16a350d5d3092d2fe5f9a6e254d7fb43fcd784a52cfd987f59611ab01 deepvein.example.ini vein/deepvein.example.ini
 neoforge-26.1 be32bc51eb299b6727c6ff0c51fcf43814ed8ddbdc402d48f0e2d42b1769de31 LICENSE META-INF/LICENSE
 neoforge-26.1 b0a6496478a4bcbc6e62d6f4571476a3e766f1a0bd53b4e1d86ffb93d1b2c5e5 THIRD_PARTY.md META-INF/THIRD_PARTY.md
 neoforge-26.1 1b24a927e6b2df63592ee16187c74386ed72464e955331dc5c1259953d05ec5b common/src/main/resources/vein/audio/battle.pcm vein/audio/battle.pcm
@@ -501,6 +507,8 @@ neoforge-26.1 b781ede63458d580c3d91dfc0e5dd0f74954812ae4d3260e628a6181a1485ea6 c
 neoforge-26.1 488236e4e4ddd6e9b2b9ffb6456406fd11e796599b3d0007936f105b7bfd116d common/src/main/resources/vein/gift1.png vein/gift1.png
 neoforge-26.1 4065179ece898be3dc7175f96d1a4a586ecb0ff4bf40d5868f70e5300ad2325c common/src/main/resources/vein/gift2.png vein/gift2.png
 neoforge-26.1 90b66ca1a667b2df7c48df28bc4f5c31421d337f755717810e22fd6339917ccc common/src/main/resources/vein/gift3.png vein/gift3.png
+neoforge-26.1 5fcee881af92a45173103b4853537928b2d08f53465468b7bdd676c0e2dceec5 common/src/main/resources/vein/lang/en_us.tsv vein/lang/en_us.tsv
+neoforge-26.1 9459919adaaf9fa087c0e3bf6b282b38334f0446d6ebaf22b67525f89bae94bb common/src/main/resources/vein/lang/ja_jp.tsv vein/lang/ja_jp.tsv
 neoforge-26.1 0323e3d27953184432ee124c8f0614abd24d4f8f021eb18c8fa3375c17f5cc5a common/src/main/resources/vein/lines.tsv vein/lines.tsv
 neoforge-26.1 59f2b6b7c64d2e3f2416da0c8743558438e5aa13a542e0aaf5f7c19cd0eaec86 common/src/main/resources/vein/mina.png vein/mina.png
 neoforge-26.1 d8a04978e53dafb9a8a2a7fe0a72caf08fb24a3d4746a9d6fbfd722875920bcb common/src/main/resources/vein/seven.png vein/seven.png
@@ -511,8 +519,8 @@ neoforge-26.1 75f3bf3daa8c3b74146a23fc423266c92cb3d216bea03b6f7a98037550d2fb1b s
 neoforge-26.1 9879a7bd2c1ef2b81e3202eef43bac5debac0ae3dd8fbd2ceeea732d45b3592d src/main/resources/assets/deepvein/blockstates/mina_poster.json assets/deepvein/blockstates/mina_poster.json
 neoforge-26.1 5e8fc642ce039870f33a8f1bae253506d5c230088abd05c43cc826a880530108 src/main/resources/assets/deepvein/blockstates/mini_machine.json assets/deepvein/blockstates/mini_machine.json
 neoforge-26.1 c30edb3940e795679baf7e9b936872c9bf296dff7c4d8c9537966995b12f49da src/main/resources/assets/deepvein/blockstates/pikke_plush.json assets/deepvein/blockstates/pikke_plush.json
-neoforge-26.1 54f61b7d2c43a219d7f6a4debdf031cce8cb08100f4972a4c8aa12d3e111cff0 src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
-neoforge-26.1 511b0a9c3f1fae5bcd7e20a0d6e63719412731867faa538ee9c9a2edf9dd5967 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
+neoforge-26.1 c68dc1afca76d2bf8c1d8ed22768d8c7ba9a75551ae39a9cfb3e53f9533ded3b src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
+neoforge-26.1 dcaf08533b939adb662038c91c68d8e8d938504ae3069ce20cf5eaab286dd053 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
 neoforge-26.1 5c9f13373b81e5bdea9428bd246281f4bae7b34fd561701bafc3527ef3f8146e src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
 neoforge-26.1 8c60267fea09b4818076c61d7071199a28f0882e90ca7703d8a725aff3a25a51 src/main/resources/assets/deepvein/models/block/exchange.json assets/deepvein/models/block/exchange.json
 neoforge-26.1 b4e1ede57379a709bc297f8ad403b88e90e760f055b00d4e5d499363d0175a89 src/main/resources/assets/deepvein/models/block/machine.json assets/deepvein/models/block/machine.json

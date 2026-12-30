@@ -18,7 +18,7 @@ final class Wallet {
             String id=c.ids[i];Item item=Exchange.resolve(id);
             if(item==Items.AIR||item==Tables.KEY.get()||item==Tables.CABINET.get()
                 ||Arrays.asList(Prizes.ID).contains(id)||new ItemStack(item).getMaxStackSize()<2||types.put(item,i)!=null)
-                throw new IllegalArgumentException((c.multi?"[currency]"+c.value[i]:"[economy]token")+" 未登録・重複・スタック不可・予約済み: "+id);
+                throw new IllegalArgumentException((c.multi?"[currency]"+c.value[i]:"[economy]token")+" invalid, duplicate, unstackable or reserved / 未登録・重複・スタック不可・予約済み: "+id);
             coins[i]=item;
         }
     }
@@ -144,8 +144,8 @@ final class Wallet {
     }
     static void history(ServerPlayer p){
         var list=data(p).getList("history",net.minecraft.nbt.Tag.TAG_STRING);
-        p.sendSystemMessage(Component.literal("鉱脈覚醒 ｜ 取引履歴 "+list.size()+"件（新しい順・金額は取引時点）"));
-        for(int i=list.size()-1;i>=0;i--)p.sendSystemMessage(Component.literal(list.getString(i)));
+        p.sendSystemMessage(Messages.render("鉱脈覚醒 ｜ 取引履歴 "+list.size()+"件（新しい順・金額は取引時点）"));
+        for(int i=list.size()-1;i>=0;i--)p.sendSystemMessage(Messages.render(list.getString(i)));
     }
     static void retry(ServerPlayer p,boolean verbose){
         if(House.seated(p)){if(verbose)House.tell(p,"精算後に受け取れます");return;}
@@ -155,7 +155,7 @@ final class Wallet {
         long got=w.collect(p),left=w.pending(p);
         boolean other=data(p).getAllKeys().stream().anyMatch(k->!k.equals("history")&&!k.equals(w.c.identity)&&!data(p).getCompound(k).isEmpty());
         if(got>0){p.inventoryMenu.broadcastChanges();receipt(p,w.c.name+" ｜ 未受取から受取 "+got+" ／ 残り "+left);}
-        if(verbose||got>0||left>0||other)p.sendSystemMessage(Component.literal("鉱脈覚醒 ｜ "+w.c.name+"  受取 "+got+" ／ 未受取 "+left+
+        if(verbose||got>0||left>0||other)p.sendSystemMessage(Messages.render("鉱脈覚醒 ｜ "+w.c.name+"  受取 "+got+" ／ 未受取 "+left+
             (left>0?"  空きを作って /deepveinclaim":"")+(other?"  別通貨の未受取あり（元の通貨設定で受取）":"")));
     }
 }

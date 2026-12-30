@@ -63,10 +63,37 @@ public final class Desktop extends JPanel {
         ((Graphics2D)g).setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         g.drawImage(show.render(model),(getWidth()-w)/2,(getHeight()-h)/2,w,h,null);
     }
+    static String title(){return Lang.get("title.deep_vein_v")+java.util.Objects.toString(Desktop.class.getPackage().getImplementationVersion(),"dev");}
+    static java.nio.file.Path preferenceFile(){
+        return java.nio.file.Path.of(System.getProperty("user.home"),".deepvein","language.txt");
+    }
+    static String preference(){
+        try{return java.nio.file.Files.readString(preferenceFile()).strip();}
+        catch(java.io.IOException ex){return java.util.Locale.getDefault().getLanguage().equals("ja")?"ja_jp":"en_us";}
+    }
+    static void choose(String code){
+        Lang.select(code);
+        try{
+            java.nio.file.Files.createDirectories(preferenceFile().getParent());
+            java.nio.file.Files.writeString(preferenceFile(),code);
+        }catch(java.io.IOException ex){System.err.println("Deep Vein: could not save language");}
+    }
     public static void main(String[] args){
         SwingUtilities.invokeLater(()->{
-            JFrame f=new JFrame("鉱脈覚醒 / Deep Vein   v"+java.util.Objects.toString(Desktop.class.getPackage().getImplementationVersion(),"dev"));
-            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);Desktop d=new Desktop();f.setContentPane(d);f.pack();
+            Lang.select(preference());
+            JFrame f=new JFrame(title());
+            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);Desktop d=new Desktop();f.setContentPane(d);
+            JMenuBar bar=new JMenuBar();
+            for(String code:new String[]{"ja_jp","en_us"}){
+                JButton b=new JButton(code.equals("ja_jp")?"日本語":"English");
+                b.setFont(Art.face(b.getText(),14));b.setFocusable(false);
+                b.addActionListener(e->{
+                    choose(code);
+                    f.setTitle(title());d.repaint();d.requestFocusInWindow();
+                });
+                bar.add(b);
+            }
+            f.setJMenuBar(bar);f.pack();
             Rectangle a=GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
             if(a.width<f.getWidth()||a.height<f.getHeight())f.setSize(Math.min(f.getWidth(),a.width),Math.min(f.getHeight(),a.height));
             f.setMinimumSize(new Dimension(576,390));f.setLocationRelativeTo(null);f.setVisible(true);d.requestFocusInWindow();

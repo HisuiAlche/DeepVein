@@ -169,7 +169,7 @@ final class Show extends Art {
             for(int k=0;k<17;k++)gem(64+64*k,87+(int)(6*sin(k*.5+time*8)),8,k%2==0?c:WHITE);
         }
         if(i>=14&&i<=17&&m.phase==REACH)return;
-        String words=Mina.SUB[i];
+        String words=Lang.voice(i);
         int y=switch(m.phase){
             case PUSH,CHANCE,DUEL,SWING,PROMOTE,REVIVE,ENTER->m.bowlScene()?106:136;
             case ACTION,CUT->435;
@@ -177,10 +177,10 @@ final class Show extends Art {
             case SPIN->i>=14&&i<=17?132:491;
             default->494;
         };
-        int w=211+words.length()*31,x=(W-w)/2;
+        int w=211+(Lang.ja()?words.length()*31:g.getFontMetrics(face(words,29)).stringWidth(words)),x=(W-w)/2;
         plate(x,y-30,w,60,c,0x081527);
         plate(x+9,y-22,93,44,c,blend(INK,c,.23));
-        text(robot?"ピッケ":"ミナ",x+55,y,22,c);
+        text(robot?Lang.get("story.pikke"):Lang.get("story.mina"),x+55,y,22,c);
         for(int k=0;k<4;k++){
             int h=5+(int)(11*abs(sin(time*14+k*1.26)));
             box(x+118+k*8,y-h,5,h*2,c);
@@ -191,19 +191,19 @@ final class Show extends Art {
         fade(0,0,W,65,0x233958,0x0d1a30);
         box(0,63,W,3,0x42708c);box(0,66,W,3,INK);
         tool(35,35,1.06,.78,MINT);tool(36,35,1.06,-.78,GOLD);
-        label("鉱脈覚醒",72,29,30,GOLD,false);label("D E E P   V E I N",76,52,11,MINT,false);
+        label(Lang.get("board.deep_vein"),72,29,30,GOLD,false);label("D E E P   V E I N",76,52,11,MINT,false);
         box(231,12,2,42,0x46647e);
         int a=m.high()||m.stage==6?GOLD:MINT;
         if((m.phase==SPIN||m.phase==REPEAT)&&!t.rush())a=tierColor(1+m.repeat,.3);
-        String mode=m.demo?"試 演":m.high()?"ST "+m.left:"通 常";
+        String mode=m.demo?Lang.get("screen.demo"):m.high()?"ST "+m.left:Lang.get("screen.base");
         plate(255,13,87,38,a,0x122637);text(mode,298,31,19,a);
         int location=m.busy()&&t.route()>=0&&m.phase.ordinal()>=TITLE.ordinal()&&m.phase.ordinal()<=DECIDE.ordinal()?MAP[t.route()]:m.stage;
         if(m.collecting()&&m.page()==9)location=6;
         if(m.collecting()&&m.page()>=1&&m.page()<=7)location=m.page()-1;
-        label(STAGES[location],361,30,23,WHITE,false);
+        label(Lang.local(STAGES[location]),361,30,Lang.ja()?23:18,WHITE,false);
         if(m.chain>0){
             box(351,2,280,58,INK);
-            text(m.chain+"連",392,32,23,GOLD);
+            text(Lang.units(m.chain,"unit.win","album.wins"),392,32,Lang.ja()?23:17,GOLD);
             for(int i=0;i<7;i++){
                 int k=new int[]{0,1,2,6,5,4,3}[i],x=444+i*28;
                 boolean lit=Journal.lit(m)>k;
@@ -211,7 +211,7 @@ final class Show extends Art {
                 gem(x,32,12,lit?Chapters.ORE[k]:0x374056);
             }
         }else for(int i=0;i<7;i++)box(530+13*i,29,9,9,i==location?a:0x49617a);
-        String[] score={root.gapText(),""+root.wins,""+root.balls};String[] names={"回転","大当り","総払出"};
+        String[] score={root.gapText(),""+root.wins,""+root.balls};String[] names={Lang.get("screen.spins"),Lang.get("screen.wins"),Lang.get("screen.paid")};
         for(int i=0;i<3;i++){
             int x=654+144*i;box(x-15,14,2,38,0x46647e);label(names[i],x,32,16,GRAY,false);
             int sz=23;
@@ -228,7 +228,7 @@ final class Show extends Art {
             g.setTransform(old);
         }
         veil(0,540,W,66,INK,237);box(0,540,W,3,0x496081);
-        label("保留",27,573,20,GRAY,false);
+        label(Lang.get("screen.queue"),27,573,20,GRAY,false);
         for(int i=0;i<4;i++){plate(84+i*56,553,48,41,0x374b64,0x091525);}
         Machine holds=m.custom.sample>=0?m:root;
         int j=0;for(Ticket q:holds.stock){
@@ -236,68 +236,68 @@ final class Show extends Art {
             int x=108+j++*56,o=level==5?Color.HSBtoRGB((float)time%1,.7f,1f):ORBS[level];
             if(level>=3)glow(x,574,31,o);gem(x,574,17,o);
         }
-        if(!holds.parked.isEmpty()){text("通常保留 "+holds.parked.size(),217,527,15,GOLD);}
+        if(!holds.parked.isEmpty()){text(Lang.get("screen.base_queue")+holds.parked.size(),217,527,15,GOLD);}
         box(319,556,2,35,0x334b65);
-        String line=m.demo?"演出試演中   /   Esc で本編に復帰":m.busy()?switch(m.phase){
-            case PRE->m.custom.quiet?"変動中":CUES[t.cue()];case SHIFT->"ステージチェンジ";case SPIN->m.repeat>0?"再始動 ×"+(1+m.repeat):"変動中";
-            case REPEAT->"疑似連続予告";case REACH->"リーチ！";case BRANCH->"役物作動！";case REVIVE->"復活！";
-            case WIN->"大当り！  ラウンド判定中";case MISS->t.revive()?"図柄停止  •  …？":m.last;
-            case BONUS,ENTER,EXIT->m.last;default->t.route()<0?"変動中":QUEST[t.route()];}:m.last;
+        String line=m.demo?Lang.get("screen.demo_esc_to_resume"):m.busy()?switch(m.phase){
+            case PRE->m.custom.quiet?Lang.get("screen.spinning"):Lang.local(CUES[t.cue()]);case SHIFT->Lang.get("screen.stage_change");case SPIN->m.repeat>0?Lang.get("screen.respin")+(1+m.repeat):Lang.get("screen.spinning");
+            case REPEAT->Lang.get("screen.respin_sequence");case REACH->Lang.get("screen.reach");case BRANCH->Lang.get("screen.crest_drop");case REVIVE->Lang.get("screen.comeback");
+            case WIN->Lang.get("screen.win_counting_rounds");case MISS->t.revive()?Lang.get("screen.reels_stopped"):Lang.summary(m.last);
+            case BONUS,ENTER,EXIT->Lang.summary(m.last);default->t.route()<0?Lang.get("screen.spinning"):Lang.local(QUEST[t.route()]);}:Lang.summary(m.last);
         if(m.busy()&&t!=null){
-            if((m.phase==SPIN||m.phase==REPEAT)&&!t.rush())line=m.repeat==3?"虹の疑似連 ×4   /   大当り確定！":m.repeat==0?"変動中":"再始動  ×"+(1+m.repeat);
-            if(m.phase==DECIDE)line=p<.4?"勝負の一撃！":m.failed()?FAIL[t.route()]:SUCCESS[t.route()];
-            if(m.phase==SETTLE)line=t.route()==-2?"中央図柄が停止します":"中央図柄が減速中";
-            if(m.phase==MISS)line=t.revive()?"中央図柄に異変…":(t.route()>=0?FAIL[t.route()]+"   /   ":"")+"ハズレ";
-            if(m.phase==RETURN)line=m.demo?"試演終了   /   本編に戻ります":m.last;
-            if(m.phase==WIN)line="大当り！  "+t.digit()+" 図柄揃い";
-            if(m.phase==REVIVE)line="再始動！  中央の図柄に注目";
-            if(m.phase==ACTION)line=QUEST[t.route()];
-            if(m.phase==PUSH)line=m.pressed?"ボタン作動！":"ボタンで決着！";
-            if(m.phase==CUT)line=TITLES[t.route()]+"   /   カットイン";
-            if(m.phase==REACH)line="左右が "+t.digit()+" で揃った！   中央に注目";
-            if(m.phase==EXIT)line="星脈RUSH 終了   /   通常モードへ";
-            if(m.phase==ENTER)line="星脈RUSH   /   ST 12回";
+            if((m.phase==SPIN||m.phase==REPEAT)&&!t.rush())line=m.repeat==3?Lang.get("screen.rainbow_4_guaranteed_win"):m.repeat==0?Lang.get("screen.spinning"):Lang.get("screen.respin_417")+(1+m.repeat);
+            if(m.phase==DECIDE)line=p<.4?Lang.get("screen.final_strike"):m.failed()?Lang.local(FAIL[t.route()]):Lang.local(SUCCESS[t.route()]);
+            if(m.phase==SETTLE)line=t.route()==-2?Lang.get("screen.center_reel_stopping"):Lang.get("screen.center_reel_slowing_down");
+            if(m.phase==MISS)line=t.revive()?Lang.get("screen.watch_the_middle"):(t.route()>=0?Lang.local(FAIL[t.route()])+"   /   ":"")+Lang.get("spin.miss");
+            if(m.phase==RETURN)line=m.demo?Lang.get("screen.demo_over_returning_to_play"):Lang.summary(m.last);
+            if(m.phase==WIN)line=Lang.get("screen.win_423")+t.digit()+Lang.get("screen.match");
+            if(m.phase==REVIVE)line=Lang.get("screen.respin_watch_the_center");
+            if(m.phase==ACTION)line=Lang.local(QUEST[t.route()]);
+            if(m.phase==PUSH)line=m.pressed?Lang.get("screen.button_triggered"):Lang.get("screen.push_for_the_result");
+            if(m.phase==CUT)line=Lang.local(TITLES[t.route()])+Lang.get("screen.cut_in");
+            if(m.phase==REACH)line=Lang.get("screen.both_sides_show")+t.digit()+Lang.get("screen.watch_the_middle_430");
+            if(m.phase==EXIT)line=Lang.get("screen.rush_over_back_to_base");
+            if(m.phase==ENTER)line=Lang.get("screen.star_vein_rush_12_st");
         }
-        if(m.alert>0&&!m.demo)line="保留変化！  次の鉱石に注目";
+        if(m.alert>0&&!m.demo)line=Lang.get("screen.gem_changed_watch_the_queue");
 
         if(m.phase==PAUSE)line="…";
-        if(m.phase==STRIKE)line="鉱脈覚醒";
-        if(m.phase==ANNOUNCE)line=CALL[m.grade()]+"！";
-        if(m.phase==AIM)line="自動右打ち   /   ハンドル操作は不要です";
+        if(m.phase==STRIKE)line=Lang.get("board.deep_vein");
+        if(m.phase==ANNOUNCE)line=Lang.local(CALL[m.grade()])+"！";
+        if(m.phase==AIM)line=Lang.get("screen.aim_right_automatic_no_input");
         if(m.contest())line=switch(m.phase){
-            case PROMOTE->"10R昇格！  4Rから自動で再開します";
-            case DEFEAT->m.big?"3R終了  /  星脈RUSHへ":"3R終了  /  通常へ";
-            case CHANCE->"PUSHで決着！";
-            default->"3R終了  /  10R昇格チャレンジ";};
+            case PROMOTE->Lang.get("screen.10_rounds_play_resumes_at");
+            case DEFEAT->m.big?Lang.get("screen.3_rounds_rush_starts"):Lang.get("screen.3_rounds_back_to_base");
+            case CHANCE->Lang.get("screen.push_for_the_result_438");
+            default->Lang.get("screen.3_rounds_done_chance_for");};
         if(m.bowlScene())line=switch(m.phase){
-            case DUEL->"3R終了   ／   原石がVに入れば＋7R";
-            case CHANCE->"PUSHで放出   ／   時間切れで自動放出";
-            case IMPACT->"450玉 獲得済み   ／   金のVを狙え！";
+            case DUEL->Lang.get("screen.land_in_v_for_7");
+            case CHANCE->Lang.get("screen.push_to_drop_auto_drop");
+            case IMPACT->Lang.get("screen.450_balls_secured_go_for");
             default->line;};
-        if(m.chain==6&&m.high()&&!m.paying()&&(m.phase==SPIN||m.phase==IDLE))line="あと１石   ／   湯気の向こうへ";
-        if(m.phase==ROUND)line="右打ち中   /   右の大入賞口で ＋15 玉";
-        if(m.phase==BONUS)line="払出完了   ＋"+m.bonusPaid+" 玉";
-        if(m.phase==WIN&&m.earlySeven()&&m.age>=2150)line="７図柄へ昇格！";
-        if(m.phase==IDLE&&root.board!=null&&root.spins==0)line="クリックで発射・停止   /   中央を狙おう";
-        if(root.stake>0&&!m.demo&&m.phase==BONUS)line="今回の払出   ＋"+m.bonusPaid+" 玉";
-        if(root.stake>0&&m.phase==IDLE&&root.setting!=0&&!root.funded())line=root.exactOnly?"指定額面のチップが不足しています":"残高不足   /   通貨を補充してください";
-        if(m.custom.sample>=0&&!m.paying())line=Custom.NAME[m.custom.sample]+"   ／   "+Custom.POINT[m.custom.sample];
+        if(m.chain==6&&m.high()&&!m.paying()&&(m.phase==SPIN||m.phase==IDLE))line=Lang.get("screen.one_more_stone_beyond_the");
+        if(m.phase==ROUND)line=Lang.get("screen.auto_aim_right_15_balls");
+        if(m.phase==BONUS)line=Lang.get("screen.payout")+m.bonusPaid+Lang.get("story.balls");
+        if(m.phase==WIN&&m.earlySeven()&&m.age>=2150)line=Lang.get("screen.upgraded_to_7");
+        if(m.phase==IDLE&&root.board!=null&&root.spins==0)line=Lang.get("screen.click_to_fire_or_stop");
+        if(root.stake>0&&!m.demo&&m.phase==BONUS)line=Lang.get("screen.paid_448")+m.bonusPaid+Lang.get("story.balls");
+        if(root.stake>0&&m.phase==IDLE&&root.setting!=0&&!root.funded())line=root.exactOnly?Lang.get("screen.exact_chip_value_required"):Lang.get("screen.low_balance_restock_currency");
+        if(m.custom.sample>=0&&!m.paying())line=Lang.local(Custom.NAME[m.custom.sample])+"   ／   "+Lang.local(Custom.POINT[m.custom.sample]);
         label(line,344,572,18,m.demo?GOLD:WHITE,false);
-        if(m.demo)text("試演中  /  Esc で戻る",1007,572,16,GOLD);else if(m.high())text(m.chain+" 連   残り "+m.left+" 回",1008,572,22,GOLD);
+        if(m.demo)text(Lang.get("screen.demo_esc_to_return"),1007,572,16,GOLD);else if(m.high())text(m.chain+Lang.get("screen.wins_left")+m.left+Lang.get("screen.spins_453"),1008,572,22,GOLD);
         else if(m.busy()&&t!=null&&t.route()>=0&&m.phase.ordinal()>=TITLE.ordinal()&&m.phase.ordinal()<=DECIDE.ordinal())
             text("★".repeat(RANK[t.route()])+"☆".repeat(5-RANK[t.route()]),1019,572,24,GOLD);
-        else if(!m.demo)text(root.custom.on(Custom.WARN)?"先バレ ON":"●  "+(root.auto?"AUTO":"MANUAL"),1026,572,16,MINT);
+        else if(!m.demo)text(root.custom.on(Custom.WARN)?Lang.get("screen.flash_on"):"●  "+(root.auto?"AUTO":"MANUAL"),1026,572,16,MINT);
     }
     void buttons(){
         fade(0,606,W,114,0x243752,0x0c1321);box(0,605,W,3,0x58718e);
-        String main=m.collecting()?"右打ち中":m.pushable()?"PUSH !":m.demo?"試演中":root.board!=null?(root.auto?"停 止":"発 射"):m.busy()?root.stock.size()>=root.capacity()?"入賞待機":"保留追加":"発 射";
-        String[] names={"演出図鑑","台設定",m.demo?"試演終了":root.auto?"発射中":"停止中","× "+SPEEDS[m.speed],Sfx.broken?"音声 ×":root.audio.muted?"消音中":"音量",main};
+        String main=m.collecting()?Lang.get("play.auto_right"):m.pushable()?"PUSH !":m.demo?Lang.get("screen.demo_455"):root.board!=null?(root.auto?Lang.get("screen.stop"):Lang.get("screen.fire")):m.busy()?root.stock.size()>=root.capacity()?Lang.get("screen.ready"):Lang.get("screen.queue_459"):Lang.get("screen.fire");
+        String[] names={Lang.get("screen.scenes"),Lang.get("screen.level"),m.demo?Lang.get("screen.end_demo"):root.auto?Lang.get("screen.firing"):Lang.get("screen.stopped"),"× "+SPEEDS[m.speed],Sfx.broken?Lang.get("screen.no_audio"):root.audio.muted?Lang.get("screen.muted"):Lang.get("screen.sound"),main};
         String[] hints={"D","S",m.demo?"Esc":"A","X","L","SPACE"};
         if(root.remote!=null||root.setting==0){
-            names[0]=root.setting==0?(root.spins==0&&!root.playing()?"空 席":"遊技中"):root.multi?"×"+root.stake+"  "+root.balance/root.stake+"回":"所持 "+root.balance+" 枚";hints[0]="TOKEN";
-            names[1]=root.multi?"×"+root.stake+" 1枚":"掛金 "+root.stake+" 枚";hints[1]="1 回転";
-            names[3]=root.setting==0?"観戦":m.sealed()?"閉鎖中":root.heldBalls>=root.unit?"持ち玉":root.funded()?"トークン":"不足";hints[3]="次の入賞";
-            if(!root.funded()&&root.setting!=0&&!m.busy())names[5]="残高不足";
+            names[0]=root.setting==0?(root.spins==0&&!root.playing()?Lang.get("screen.free"):Lang.get("screen.busy")):root.multi?"×"+root.stake+"  "+Lang.units(root.balance/root.stake,"screen.spin","screen.spins_470"):Lang.get("screen.have")+Lang.tokens(root.balance);hints[0]="TOKEN";
+            names[1]=root.multi?"×"+root.stake+Lang.get("screen.x1"):Lang.get("screen.cost")+Lang.tokens(root.stake);hints[1]=Lang.get("screen.1_spin");
+            names[3]=root.setting==0?Lang.get("screen.watch"):m.sealed()?Lang.get("play.closed"):root.heldBalls>=root.unit?Lang.get("play.balls"):root.funded()?Lang.get("screen.tokens"):Lang.get("screen.low");hints[3]=Lang.get("screen.next_spin");
+            if(!root.funded()&&root.setting!=0&&!m.busy())names[5]=Lang.get("play.low_balance");
         }
         for(int i=0;i<6;i++){
             int x=BX[i],w=BW[i];boolean hover=inside(x,622,w,75)&&root.menu==0;
@@ -305,11 +305,11 @@ final class Show extends Art {
             if((root.remote!=null||root.setting==0)&&(i==0||i==1||i==3))col=i==0?0x0c5957:0x152c43;else if(hover)col=blend(col,WHITE,.20);
             plate(x,628,w,72,INK,blend(col,INK,.45));plate(x,621,w,70,blend(col,WHITE,.43),col);
             box(x+8,624,w-16,3,i==5?0xffee9f:blend(col,WHITE,.28));
-            if(i==5&&m.paying()&&!m.pushable()){text(m.collecting()?"右打ち  AUTO":m.phase==AIM?"自動で右打ち":m.contest()?"昇格判定":"大当り",x+w/2,655,28,WHITE);}
+            if(i==5&&m.paying()&&!m.pushable()){text(m.collecting()?Lang.get("screen.auto_right"):m.phase==AIM?Lang.get("screen.auto_aim_right"):m.contest()?Lang.get("screen.upgrade"):Lang.get("screen.wins"),x+w/2,655,28,WHITE);}
             else if(i==5){
                 int mid=x+w/2-35;g.setFont(face(names[i],28));g.setColor(World.c(0x33190b));
                 g.drawString(names[i],mid-g.getFontMetrics().stringWidth(names[i])/2,666);
-                plate(x+w-85,641,69,30,0xfcd264,0x703918);text("クリック",x+w-51,655,15,WHITE);
+                plate(x+w-85,641,69,30,0xfcd264,0x703918);text(Lang.get("board.click"),x+w-51,655,15,WHITE);
             }else{
                 text(names[i],x+w/2,648,i<2&&root.multi?Math.min(20,210/Math.max(1,names[i].length())):i==4?18:21,WHITE);text(hints[i],x+w/2,675,13,0xc6def5);
             }
@@ -319,14 +319,14 @@ final class Show extends Art {
         if(root.menu==3){root.album.render(this);return;}
         veil(0,0,W,H,INK,191);plate(69,67,1014,620,0x558ba9,0x101f35);
         boolean d=root.menu==1;
-        if(d){plate(99,84,174,48,MINT,0x154153);text("星祭り・図鑑 G",186,107,19,MINT);}else label("台設定",102,110,30,GOLD,false);
+        if(d){plate(99,84,174,48,MINT,0x154153);text(Lang.get("screen.album_g"),186,107,19,MINT);}else label(Lang.get("screen.level"),102,110,30,GOLD,false);
         if(d){
             for(int i=0;i<4;i++){
                 int x=284+i*168;boolean on=root.galleryMode==i;
                 plate(x,84,160,48,on?GOLD:0x446488,on?0x694518:0x1c304b);
-                text(new String[]{"通常試演","成功を見る","失敗を見る","声と違和感  N"}[i],x+80,107,19,on?GOLD:WHITE);
+                text(new String[]{Lang.get("screen.preview"),Lang.get("screen.see_win"),Lang.get("screen.see_loss"),Lang.get("screen.voices_n")}[i],x+80,107,19,on?GOLD:WHITE);
             }
-        }else label("通常時の待機中に背景を変更できます",285,111,18,WHITE,false);
+        }else label(Lang.get("screen.change_scenery_while_idle_in"),285,111,18,WHITE,false);
         text("×",1016,107,36,GRAY);
         int hover=item(root.menu);
         if(d&&root.galleryMode==3){
@@ -336,17 +336,17 @@ final class Show extends Art {
                 int col=i==0?BLUE:i==1?MINT:i==7?GOLD:i==8?RED:0xffb565;
                 plate(x,y,310,53,on?WHITE:blend(col,INK,.47),on?0x35536e:0x192940);
                 plate(x+10,y+8,39,37,col,0x0a1523);text(""+(i+1),x+29,y+26,22,col);
-                label(Mina.DEMOS[i],x+60,y+26,20,WHITE,false);
+                label(Lang.local(Mina.DEMOS[i]),x+60,y+26,20,WHITE,false);
             }
             plate(99,354,954,251,0x37607a,0x09182b);
             bot(233,558,3.9,time,false);
             glow(245,417,70,MINT);
             for(int k=0;k<3;k++)gem(158+74*k,572,14,k==(int)(time*3)%3?GOLD:MINT);
-            label("聴き比べ　／　返事のない坑道",366,410,32,MINT,false);
-            label("まず 1 で、右の図柄が止まる瞬間を覚えよう。",366,469,23,WHITE,false);
-            label("次は 2 。ピッケのランプが照らした先に注目！",366,509,23,WHITE,false);
-            label("2 ～ 7 は当選限定。8 と 9 はハズレもあります。",366,557,21,GOLD,false);
-            text("数字キーで試演   /   C でタブ切替   /   Esc で戻る",576,643,20,GRAY);
+            label(Lang.get("screen.sound_cues_silent_tunnel"),366,410,32,MINT,false);
+            label(Lang.get("screen.try_1_first_watch_when"),366,469,23,WHITE,false);
+            label(Lang.get("screen.now_try_2_follow_pikke"),366,509,23,WHITE,false);
+            label(Lang.get("screen.2_7_only_appear_on"),366,557,21,GOLD,false);
+            text(Lang.get("screen.number_keys_preview_c_tabs"),576,643,20,GRAY);
             return;
         }
         boolean cmp=d&&root.galleryMode>0;for(int i=0;i<(d?(cmp?15:21):9);i++){
@@ -355,20 +355,20 @@ final class Show extends Art {
             int col=d?i>=12?GOLD:i>=8?RED:i>=4?MINT:BLUE:i==root.stage?MINT:GRAY;
             plate(x,y,310,d?53:60,on?WHITE:blend(col,INK,.54),on?0x345877:0x1c304b);
             if(d){
-                String type=cmp&&i>=12?"ST":i>=18||i==16?"ST":i>=12?"特別":i>=8?"SPSP":i>=4?"SP":"弱SP";
-                text(type,x+41,y+29,15,col);label(i<12||cmp?TITLES[i]:EXTRAS[i-12],x+84,y+29,20,WHITE,false);
+                String type=cmp&&i>=12?"ST":i>=18||i==16?"ST":i>=12?Lang.get("screen.special"):i>=8?"SPSP":i>=4?"SP":Lang.get("screen.low_sp");
+                text(type,x+41,y+29,15,col);label(i<12||cmp?Lang.local(TITLES[i]):Lang.local(EXTRAS[i-12]),x+84,y+29,20,WHITE,false);
                 if((i<12||cmp)&&root.seen[i]>0)gem(x+290,y+30,10,MINT);
             }else{
-                String l=i<6?STAGES[i]:i==6?"演出カスタム  C":i==7?"全音声  "+(root.audio.muted?"OFF":"ON"):"戻る";
+                String l=i<6?Lang.local(STAGES[i]):i==6?Lang.get("screen.cue_settings_c"):i==7?Lang.get("screen.all_sounds")+(root.audio.muted?"OFF":"ON"):Lang.get("trade.back");
                 if(i<6)gem(x+34,y+30,15,World.tint[i][8]);text(l,x+160,y+29,21,col);
             }
         }
         if(cmp){
-            text("決着比較   /   同じ５図柄で、リーチから停止までを再生",576,492,22,WHITE);
-            text("比較用の演出です。通常の抽選では星核覚醒は成功確定です。",576,535,17,GRAY);
-            text("C でタブ切替    /    矢印で選択    /    Enter で再生    /    Esc で戻る",576,602,18,MINT);
+            text(Lang.get("screen.compare_outcomes_follow_the_same"),576,492,22,WHITE);
+            text(Lang.get("screen.demo_only_star_core_always"),576,535,17,GRAY);
+            text(Lang.get("screen.c_tabs_arrows_select_enter"),576,602,18,MINT);
         }else if(d){
-            String[] demos={"虹×4 ＋ プチュン  [ R ]","3R ＋ 右打ち  [ T ]","昇格成功  [ U ]","昇格失敗・通常へ  [ I ]","昇格失敗・RUSHへ  [ O ]","ビッグボーナス  [ B ]"};
+            String[] demos={Lang.get("screen.rainbow_4_blackout_r"),Lang.get("screen.3r_auto_aim_t"),Lang.get("screen.upgrade_win_u"),Lang.get("screen.miss_to_base_i"),Lang.get("screen.miss_to_rush_o"),Lang.get("screen.big_bonus_b")};
             for(int i=0;i<6;i++){
                 int x=99+322*(i%3),y=i<3?576:633,w=310;
                 plate(x,y,w,46,i==2?GOLD:MINT,inside(x,y,w,46)?0x355282:0x192846);
@@ -377,9 +377,9 @@ final class Show extends Art {
         }
         else{
             plate(108,379,935,56,0x56889b,inside(108,379,935,56)?0x345877:0x192e47);
-            text("音量設定   [ L ]        ボイス  "+root.audio.get(0)+"%      効果音  "+root.audio.get(1)+"%      BGM  "+root.audio.get(2)+"%",575,406,22,MINT);
+            text(Lang.get("screen.audio_l_voice")+root.audio.get(0)+Lang.get("screen.effects")+root.audio.get(1)+"%      BGM  "+root.audio.get(2)+"%",575,406,22,MINT);
             if(root.freePlay){
-                label("試遊設定",125,479,23,MINT,false);
+                label(Lang.get("screen.practice_settings"),125,479,23,MINT,false);
                 for(int k=1;k<=6;k++){
                     int x=267+70*(k-1);
                     boolean on=root.setting==k;
@@ -387,17 +387,17 @@ final class Show extends Art {
                     text(""+k,x+31,478,25,on?GOLD:root.canSet()?WHITE:GRAY);
                 }
                 plate(705,450,339,57,MINT,inside(705,450,339,57)?0x345877:0x192e47);
-                String cue=root.audio.muted||root.audio.get(SoundLevels.VOICE)==0?"消音中":root.voiceTest<0?"ミナの声を試聴":root.voiceTest<10?STORY[root.voiceTest]:Mina.SUB[root.voiceTest];
+                String cue=root.audio.muted||root.audio.get(SoundLevels.VOICE)==0?Lang.get("screen.muted"):root.voiceTest<0?Lang.get("screen.preview_mina_s_voice"):root.voiceTest<10?Lang.local(STORY[root.voiceTest]):Lang.voice(root.voiceTest);
                 text("▶  "+cue,875,467,Math.min(20,306/(cue.length()+2)),WHITE);
-                text("P  次の声    "+(root.voiceTest+1)+" / 56",875,494,15,MINT);
-                text("通常 1/"+Rules.ODDS[root.setting-1]+"     ST 1/"+HIGH+" ・ "+ST+"回      /      "+
-                        (root.canSet()?"数字キーでも設定を選択できます":"通常時に発射を止め、盤面と保留が空になると変更できます"),576,550,18,GRAY);
+                text(Lang.get("screen.p_next_line")+(root.voiceTest+1)+" / 56",875,494,15,MINT);
+                text(Lang.get("screen.base_1")+Rules.ODDS[root.setting-1]+"     ST 1/"+HIGH+Lang.get("screen._512")+ST+Lang.get("screen.spins_513")+
+                        (root.canSet()?Lang.get("screen.number_keys_also_select_a"):Lang.get("screen.stop_firing_in_base_mode")),576,550,18,GRAY);
             }else{
-                text("発射・停止はクリック。右のバーをドラッグして調整。最大４保留。",576,470,19,WHITE);
-                text("７揃いはRUSH突入。RUSH中の大当りで残り回数が12に戻ります。",576,507,19,WHITE);
-                text("PUSHは演出用です。押さなくても結果は変わりません。",576,544,19,WHITE);
+                text(Lang.get("screen.click_to_fire_or_stop_516"),576,470,19,WHITE);
+                text(Lang.get("screen.triple_7_starts_rush_each"),576,507,19,WHITE);
+                text(Lang.get("screen.push_is_optional_it_never"),576,544,19,WHITE);
             }
-            text("Esc で戻る    /    D 演出図鑑    /    A 自動    /    X 速度    /    M 消音",576,606,18,GRAY);
+            text(Lang.get("screen.esc_back_d_scenes_a"),576,606,18,GRAY);
         }
     }
     void chest(int x,int y,double k,boolean open){
@@ -471,7 +471,7 @@ final class Show extends Art {
             int x=576+j*155;
             poly(GOLD,x,310,x+18*j,292,x+18*j,328);
         }
-        plate(424,476,304,50,GOLD,INK);text("中央に  "+n+"  が止まれば大当り",576,500,18,WHITE);
+        plate(424,476,304,50,GOLD,INK);text(Lang.get("screen.match_520")+n+Lang.get("screen.in_the_center_to_win"),576,500,18,WHITE);
     }
     void settle(int n){
         int right=m.right();boolean reach=t.route()!=-2;
@@ -487,7 +487,7 @@ final class Show extends Art {
         drum(576,310,n,d,.94);
         if(reach){
             plate(381,81,390,52,GOLD,INK);
-            text("中央に  "+n+"  が止まれば大当り",576,106,22,WHITE);
+            text(Lang.get("screen.match_520")+n+Lang.get("screen.in_the_center_to_win"),576,106,22,WHITE);
             for(int j:new int[]{-1,1}){
                 int x=576+j*146;
                 poly(GOLD,x,310,x+19*j,293,x+19*j,327);
@@ -507,10 +507,10 @@ final class Show extends Art {
                 line(x,y-45,x,y+45,7,cool);line(x,y-45,x-19*j,y-45,7,cool);line(x,y+45,x-19*j,y+45,7,cool);
             }
             String l=m.digits[0]+"   "+m.digits[1]+"   "+m.digits[2];
-            if(reach){plate(385,83,382,52,cool,INK);text("狙い  "+n+"     /     停止  "+m.digits[1],576,108,22,WHITE);}
+            if(reach){plate(385,83,382,52,cool,INK);text(Lang.get("screen.target")+n+Lang.get("screen.stop_523")+m.digits[1],576,108,22,WHITE);}
             plate(371,447,410,74,cool,0x102039);
             if(t.revive()){text("？",419,482,37,GOLD);}else mark(418,483,false,cool);
-            text(t.revive()?"図柄停止":"ハズレ",522,482,31,WHITE);text(l,687,482,25,cool);
+            text(t.revive()?Lang.get("screen.reels_stop"):Lang.get("spin.miss"),522,482,31,WHITE);text(l,687,482,25,cool);
         }
         if(t.revive()&&p>.66){glow(576,307,(int)(390*(p-.66)),GOLD);shine(576,310,(int)(97*(p-.66)),WHITE);}
     }
@@ -519,8 +519,8 @@ final class Show extends Art {
         symbol(n,272,310,.94,time);symbol(n,880,310,.94,time);
         double u=smooth((p-.17)/.44);
         drum(576+(int)((1-u)*sin(time*54)*6),310,n,-1+u,.94);
-        if(p<.61){glow(576,310,(int)(68+u*75),GOLD);splash("再始動！",576,134,54,GOLD);}
-        else {rays(576,299,GOLD,time);sparks(576,319,GOLD,96,.91);splash("復 活 ！",576,449,83,GOLD);}
+        if(p<.61){glow(576,310,(int)(68+u*75),GOLD);splash(Lang.get("screen.respin_525"),576,134,54,GOLD);}
+        else {rays(576,299,GOLD,time);sparks(576,319,GOLD,96,.91);splash(Lang.get("screen.comeback_526"),576,449,83,GOLD);}
     }
 
     static final int[] TINT={0x278dff,0x25ed79,0xff3439};
@@ -601,13 +601,13 @@ final class Show extends Art {
         for(int side:new int[]{-1,1})for(int j=0;j<30;j++)
             box(-w+40+(w-40)*2*j/30,side*112-3,(w-40)*2/30+1,7,tierColor(level,j/30.));
         if(level==4){
-            prismType("再始動",-123,0,107);prismType("×4",174,0,162);
+            prismType(Lang.get("screen.respin_527"),-123,0,107);prismType("×4",174,0,162);
         }else{
-            splash("再始動",-91,0,63+level*7,col);splash("×"+level,129,0,95+level*12,col);
+            splash(Lang.get("screen.respin_527"),-91,0,63+level*7,col);splash("×"+level,129,0,95+level*12,col);
         }
         g.setTransform(old);
         gem(576,170,30+level*4,col);shine(564,149,14,WHITE);
-        if(level==4){plate(409,447,334,60,GOLD,INK);text("大当り確定！",576,476,31,GOLD);}
+        if(level==4){plate(409,447,334,60,GOLD,INK);text(Lang.get("screen.win_guaranteed"),576,476,31,GOLD);}
         else for(int j=0;j<level;j++)gem(576+50*j-25*(level-1),465,19,col);
     }
     void blackout(){
@@ -677,7 +677,7 @@ final class Show extends Art {
             int y=300+(int)(pulse*26);
             tool(576+side*483,y,3.45,side*(-.63+.24*pulse),hue(side*.21));
         }
-        splash("大 当 り",576,446,95+(int)(hit*32+beat*5),GOLD);
+        splash(Lang.get("screen.jackpot"),576,446,95+(int)(hit*32+beat*5),GOLD);
         for(int side:new int[]{-1,1})shine(576+side*262,444,21+(int)(beat*20),WHITE);
     }
     // Pixel-art companion in ordinary play. The portrait only appears in the journal.
@@ -735,17 +735,17 @@ final class Show extends Art {
         poly(accent,458,84,477,84,452,150,433,150);
         label("ROUND",498,117,26,accent,false);
         label(rd+" / "+maxR,624,116,41,WHITE,false);
-        label("右打ち",901,115,35,GOLD,false);
+        label(Lang.get("board.aim_right"),901,115,35,GOLD,false);
         for(int k=0;k<3;k++){
             int a=1025+25*k;poly(sin(time*10-k)>0?GOLD:WHITE,a,100,a+12,100,a+25,116,a+12,132,a,132,a+12,116);
         }
         veil(455,213,663,207,0x031027,209);
         box(455,213,7,207,accent);
-        label(page==0||page==8?"仲間図鑑":"ミナの探検手帳",485,242,22,accent,false);
-        label(STORY[page],482,297,55,WHITE,false);
-        String note=m.journal.episode==1&&rd==2?"ピッケと二人、干潮の浜へ地図を探しに。":m.journal.episode==1&&rd==3?"地図の箱で、最初の一石を見つけた！":NOTE[page];
+        label(page==0||page==8?Lang.get("screen.friends"):Lang.get("screen.mina_s_field_notes"),485,242,22,accent,false);
+        label(Lang.local(STORY[page]),482,297,55,WHITE,false);
+        String note=m.journal.episode==1&&rd==2?Lang.get("screen.we_search_the_beach_at"):m.journal.episode==1&&rd==3?Lang.get("screen.the_first_stone_was_in"):Lang.local(NOTE[page]);
         label(note,485,352,24,WHITE,false);
-        label(QUOTE[page],485,391,27,GOLD,false);
+        label(Lang.local(QUOTE[page]),485,391,27,GOLD,false);
         g.setTransform(tr);
         plate(47,445,1058,81,accent,0x09172b);
         for(int i=0;i<10;i++){
@@ -753,9 +753,9 @@ final class Show extends Art {
             if(lit)glow(84+i*47,486,28,accent);
             gem(84+i*47,485,18,lit?MINT:0x2e425f);
         }
-        text("入賞 "+(m.paidCount%10)+" / 10",640,484,29,WHITE);
+        text(Lang.get("story.hits")+(m.paidCount%10)+" / 10",640,484,29,WHITE);
         box(743,460,2,48,0x4d6f82);
-        text("払出 ＋"+m.bonusPaid+" 玉",917,484,34,GOLD);
+        text(Lang.get("story.paid")+m.bonusPaid+Lang.get("story.balls"),917,484,34,GOLD);
         if(age<.23)veil(0,66,W,474,accent,(int)(75*(1-age/.23)));
         g.setClip(clip);
     }
@@ -807,9 +807,9 @@ final class Show extends Art {
             jewelBorder(col);
         }
         int y=tier==2?389:326;
-        marquee(CALL[tier]+"！",y,tier==2?83:tier==1?109:123,col);
+        marquee(Lang.local(CALL[tier])+"！",y,tier==2?83:tier==1?109:123,col);
         plate(258,451,636,59,col,INK);
-        text(tier==2?(m.paidCount==30?"10R  ＋  星脈RUSH   /   4Rから再開":"10R  ＋  星脈RUSH"):tier==1?"3R  ＋  星脈RUSH":"3R  ボーナス",576,479,31,WHITE);
+        text(tier==2?(m.paidCount==30?Lang.get("screen.10r_rush_resume_at_round"):Lang.get("screen.10r_rush")):tier==1?Lang.get("screen.3r_rush"):Lang.get("screen.3r_bonus"),576,479,31,WHITE);
     }
     void arrow(){
         fade(0,66,W,474,0x101737,0x260f19);jewelBorder(GOLD);
@@ -827,18 +827,18 @@ final class Show extends Art {
             int x=823+49*j;
             poly(sin(time*15-j*1.3)>0?WHITE:GOLD,x,261,x+22,261,x+57,300,x+22,339,x,339,x+35,300);
         }
-        splash("右打ちしてね！",474,299,79,WHITE);g.setTransform(tr);
-        text(m.paidCount==30?"ROUND   04    /    10":"大入賞口を狙え！",576,150,40,GOLD);
-        plate(178,445,796,62,GOLD,INK);text("自動で右打ちします   /   操作は不要です",576,475,32,WHITE);
+        splash(Lang.get("screen.auto_aim_right_563"),474,299,79,WHITE);g.setTransform(tr);
+        text(m.paidCount==30?"ROUND   04    /    10":Lang.get("screen.target_the_bonus_gate"),576,150,40,GOLD);
+        plate(178,445,796,62,GOLD,INK);text(Lang.get("screen.aim_right_automatically_no_input"),576,475,32,WHITE);
     }
     void duel(){
         int col=new int[]{MINT,0xff7749,0xd4a0ff}[m.enemy];
         switch(m.phase){
             case DUEL->{
                 picture(1,m.enemy);jewelBorder(col);
-                plate(55,96,402,63,GOLD,INK);text("10R 昇格チャレンジ",256,126,34,GOLD);
-                marquee("VS  "+ENEMY[m.enemy],411,80,col);
-                text("勝利で残り７ラウンドを獲得！",576,493,29,WHITE);
+                plate(55,96,402,63,GOLD,INK);text(Lang.get("screen.10r_challenge"),256,126,34,GOLD);
+                marquee("VS  "+Lang.local(ENEMY[m.enemy]),411,80,col);
+                text(Lang.get("screen.win_7_extra_rounds"),576,493,29,WHITE);
             }
             case SWING->{
                 picture(0,1);jewelBorder(GOLD);
@@ -847,17 +847,17 @@ final class Show extends Art {
                     int x=(int)(1410*d)-100-i*28;
                     if(x>0&&x<W+150)line(x,126,x-163,461,3,i%2==0?GOLD:WHITE);
                 }
-                marquee("渾身の一撃！",444,75,GOLD);
+                marquee(Lang.get("screen.give_it_your_all"),444,75,GOLD);
             }
             case CHANCE->{
                 picture(0,1);veil(0,66,W,474,INK,118);jewelBorder(RED);
-                splash("撃破で10R！",576,151,61,GOLD);
+                splash(Lang.get("screen.win_for_10r"),576,151,61,GOLD);
                 int y=296+(int)(sin(time*13)*6);
                 glow(576,y,203,RED);plate(361,y-58,430,149,GOLD,0x751320);
                 plate(361,y-71,430,141,WHITE,0xdf1524);
                 splash("PUSH",576,y,91,WHITE);
                 plate(340,403,472,21,WHITE,INK);box(345,408,(int)(462*(1-p)),11,GOLD);
-                text("クリック  /  SPACE    時間切れで自動発動",576,476,29,WHITE);
+                text(Lang.get("screen.click_space_auto_at_zero"),576,476,29,WHITE);
             }
             case IMPACT->{
                 picture(1,m.enemy);int x=(int)(1230*ease(p*3));
@@ -867,14 +867,14 @@ final class Show extends Art {
             }
             case PROMOTE->{
                 picture(0,2);jewelBorder(0);
-                marquee("勝利！  10R昇格",403,88,GOLD);
-                plate(253,462,646,52,GOLD,INK);text("＋７ラウンド   /   星脈RUSH 確定！",576,487,28,WHITE);
+                marquee(Lang.get("screen.win_10_rounds"),403,88,GOLD);
+                plate(253,462,646,52,GOLD,INK);text(Lang.get("screen.7_rounds_rush_secured"),576,487,28,WHITE);
             }
             case DEFEAT->{
                 picture(1,m.enemy);veil(0,66,W,474,0x081424,139);jewelBorder(GRAY);
-                marquee("撃破ならず…",283,88,GRAY);
+                marquee(Lang.get("screen.defeat"),283,88,GRAY);
                 plate(195,402,762,79,m.big?GOLD:BLUE,INK);
-                text(m.big?"3R終了  ＋450玉   /   星脈RUSH 突入！":"3R終了  ＋450玉   /   通常へ戻ります",576,440,34,m.big?GOLD:WHITE);
+                text(m.big?Lang.get("screen.3r_450_balls_rush_starts"):Lang.get("screen.3r_450_balls_back_to"),576,440,34,m.big?GOLD:WHITE);
             }
             default->{}
         }
@@ -885,7 +885,7 @@ final class Show extends Art {
         int r=t.route(),n=t.digit(),color=m.custom.color(t),a=color==5?Color.HSBtoRGB((float)time%1,.72f,1f):ORBS[color];
         int[] d={n,n,n};
         switch(m.phase){
-            case SHIFT->{reels(m.digits,0,1);gate(min(1,min(p,1-p)*3.4));if(p>.26&&p<.74)splash(STAGES[t.stage()],576,302,82,GOLD);}
+            case SHIFT->{reels(m.digits,0,1);gate(min(1,min(p,1-p)*3.4));if(p>.26&&p<.74)splash(Lang.local(STAGES[t.stage()]),576,302,82,GOLD);}
             case PRE->{
                 if(m.custom.quiet){
                     double travel=(1-p)*4.4;
@@ -903,14 +903,14 @@ final class Show extends Art {
                     case 5->{glow(576,252,214,GOLD);tool(576,272,5.4,2*p-1,GOLD);}
                     case 6->{for(int i=0;i<11;i++){int x=i*113;for(int j=0;j<8;j++){int dx=(int)(sin(j*13+i)*56);line(x,66+j*59,x+dx,125+j*59,10,Color.HSBtoRGB((i*.08f+(float)p)%1,.7f,1));x+=dx;}}}
                 }
-                splash(CUES[t.cue()],576,414,59,t.cue()>=4?GOLD:a);
+                splash(Lang.local(CUES[t.cue()]),576,414,59,t.cue()>=4?GOLD:a);
             }
             case SPIN->{
                 if(t.rush())rays(576,298,GOLD,time*3);
                 spin(n);
-                if(color>=1){gem(86,132,32,a);text(COLORS[color],86,183,15,WHITE);}if(!t.rush())badge(m.repeat+1);}
+                if(color>=1){gem(86,132,32,a);text(Lang.local(COLORS[color]),86,183,15,WHITE);}if(!t.rush())badge(m.repeat+1);}
             case REPEAT->restart(m.repeat+1,d);
-            case REACH->{reach(n);splash("リーチ！",576,130,55,GOLD);if(r>=0&&p>.67)sparks(576,306,a,55,1.3);}
+            case REACH->{reach(n);splash(Lang.get("screen.reach"),576,130,55,GOLD);if(r>=0&&p>.67)sparks(576,306,a,55,1.3);}
             case PAUSE->{
                 double hold=p;p=1;reach(n);p=hold;
                 veil(0,68,W,472,INK,(int)(203*smooth(p*2)));
@@ -926,7 +926,7 @@ final class Show extends Art {
                 double saved=p;p=1;reach(n);p=saved;
                 veil(0,66,W,480,INK,158);rays(576,302,a,time);
                 dropFilm(false);
-                if(m.age>Drop.impact(BRANCH))splash(r>=8?"深層突入":"発 展",576,439,72,GOLD);
+                if(m.age>Drop.impact(BRANCH))splash(r>=8?Lang.get("screen.into_the_depths"):Lang.get("screen.level_up"),576,439,72,GOLD);
             }
             case TITLE,ACTION,CUT,PUSH,DECIDE->{
                 world.draw(g,MAP[r],time);veil(0,66,W,475,INK,100);
@@ -936,11 +936,11 @@ final class Show extends Art {
                 if(m.phase==DECIDE)decision=smooth((p-.065)/.47);else decision=0;
                 win=t.hit()&&!t.revive();
                 episode(r,q,col);
-                if(m.phase==TITLE){veil(0,66,W,475,INK,130);splash(TITLES[r],576,282,65+(int)(ease(p)*15),col);
-                    if(m.mina.line<14){plate(319,436,514,54,col,INK);text(QUEST[r],576,460,23,WHITE);}
+                if(m.phase==TITLE){veil(0,66,W,475,INK,130);splash(Lang.local(TITLES[r]),576,282,65+(int)(ease(p)*15),col);
+                    if(m.mina.line<14){plate(319,436,514,54,col,INK);text(Lang.local(QUEST[r]),576,460,23,WHITE);}
                     text(r>=12?"R U S H":r>=8?"S P  ×  S P":r>=4?"S P   R E A C H":"C H A L L E N G E",576,389,23,WHITE);}
                 else if(m.phase==ACTION){
-                    plate(343,83,466,57,col,INK);text(QUEST[r],576,110,22,WHITE);
+                    plate(343,83,466,57,col,INK);text(Lang.local(QUEST[r]),576,110,22,WHITE);
                     plate(405,486,342,40,0x527293,INK);
                     for(int j=0;j<3;j++)box(426+101*j,501,94,10,0x314058);
                     for(int j=0;j<3;j++)box(426+101*j,501,(int)(94*sat(p*3-j)),10,col);
@@ -948,13 +948,13 @@ final class Show extends Art {
                 }else if(m.phase==CUT){
                     AffineTransform old=g.getTransform();g.translate((int)(W*(1-ease(p*4))-W*smooth((p-.8)*5)),0);poly(INK,0,218,1152,100,1152,379,0,508);poly(col,0,229,1152,111,1152,368,0,497);
                     poly(0x172440,0,242,1152,124,1152,355,0,484);
-                    bot((int)(221+50*p),462,7.1,time,true);splash(r>=8?"限界突破！":"いけるぞ！",713,289,78,col);g.setTransform(old);
+                    bot((int)(221+50*p),462,7.1,time,true);splash(r>=8?Lang.get("screen.break_through"):Lang.get("screen.you_can_do_it"),713,289,78,col);g.setTransform(old);
                 }else if(m.phase==PUSH){
                     veil(0,66,W,475,INK,109);glow(576,321,208,GOLD);
                     int y=m.pressed?287:270+(int)((1-ease(p*5))*115)+(int)(sin(time*12)*5);
                     plate(401,290,350,107,WHITE,0x762029);plate(401,y,350,103,GOLD,0xd9202e);
-                    splash(m.pressed?"一 撃 !":"PUSH",576,y+50,62,WHITE);
-                    box(410,423,(int)(332*(1-p)),8,GOLD);text(m.pressed?"発動！":"SPACE  /  クリック   •   時間切れで自動発動",576,465,21,WHITE);
+                    splash(m.pressed?Lang.get("screen.strike"):"PUSH",576,y+50,62,WHITE);
+                    box(410,423,(int)(332*(1-p)),8,GOLD);text(m.pressed?Lang.get("screen.go"):Lang.get("screen.space_click_auto_at_zero"),576,465,21,WHITE);
                 }else{
                     resolve(r,t.hit()&&!t.revive(),col);
                 }
@@ -979,9 +979,9 @@ final class Show extends Art {
                 if(Journal.seventh(m)){chapters.gate(this);break;}
                 jackpot(m.earlySeven()&&m.age>=2150?new int[]{7,7,7}:d);
                 if(r>=0&&!t.revive()&&!m.compare&&m.age<1660){
-                    plate(399,87,354,51,GOLD,INK);text(SUCCESS[r],576,112,26,WHITE);
+                    plate(399,87,354,51,GOLD,INK);text(Lang.local(SUCCESS[r]),576,112,26,WHITE);
                 }
-                if(m.earlySeven()&&m.age>=2150)splash("７ 昇 格",576,128,55,GOLD);
+                if(m.earlySeven()&&m.age>=2150)splash(Lang.get("screen.upgrade_to_7_587"),576,128,55,GOLD);
             }
             case ANNOUNCE->callout();
             case AIM->arrow();
@@ -990,12 +990,12 @@ final class Show extends Art {
             case BONUS->{
                 if(m.chain==10){chapters.ending(this);break;}
                 veil(0,66,W,475,INK,142);rays(576,303,MINT,time);
-                splash(m.bonusPaid==1500?"超鉱脈 BONUS":"鉱脈 BONUS",576,175,72,GOLD);
-                splash("+"+m.bonusPaid+" 玉",576,325,89,WHITE);
-                text("払出完了",576,455,34,GOLD);
+                splash(m.bonusPaid==1500?Lang.get("screen.super_bonus"):Lang.get("screen.vein_bonus"),576,175,72,GOLD);
+                splash("+"+m.bonusPaid+Lang.get("story.balls"),576,325,89,WHITE);
+                text(Lang.get("screen.payout_complete"),576,455,34,GOLD);
             }
-            case ENTER->{world.draw(g,6,time);rays(576,306,GOLD,time);sparks(576,300,RED,120,1);splash(t.rush()?"RUSH 継続":"星脈 RUSH",576,282,109,GOLD);splash("ST  12 回",576,403,49,WHITE);}
-            case EXIT->{world.draw(g,6,time);veil(0,66,W,475,INK,154);splash("RUSH 終了",576,257,76,MINT);splash(m.chain+" 連",576,377,65,GOLD);}
+            case ENTER->{world.draw(g,6,time);rays(576,306,GOLD,time);sparks(576,300,RED,120,1);splash(t.rush()?Lang.get("screen.rush_continues"):Lang.get("screen.star_vein_rush"),576,282,109,GOLD);splash(Lang.get("screen.st_12_spins"),576,403,49,WHITE);}
+            case EXIT->{world.draw(g,6,time);veil(0,66,W,475,INK,154);splash(Lang.get("screen.rush_over"),576,257,76,MINT);splash(Lang.units(m.chain,"unit.win","trade.wins"),576,377,65,GOLD);}
             default->{}
         }
     }
@@ -1017,7 +1017,7 @@ final class Show extends Art {
         int[] targets={705,722,791,719,796,607,838,883,580,756,669,576,728,576,505};
         int tx=targets[r],ty=r==3?397:302;
         if(p<.30){
-            plate(372,82,408,52,GOLD,INK);text(TITLES[r]+" ！",576,106,24,GOLD);
+            plate(372,82,408,52,GOLD,INK);text(Lang.local(TITLES[r])+" ！",576,106,24,GOLD);
             if(p>.17)shine(tx,ty,(int)(sin((p-.17)/.13*PI)*50),WHITE);
             return;
         }
@@ -1029,12 +1029,12 @@ final class Show extends Art {
             int y=82-(int)(85*(1-u));
             plate(320,y,512,68,tone,won?0x482108:0x102039);
             mark(375,y+34,won,tone);
-            text(won?"成 功":"失 敗",476,y+33,29,tone);box(550,y+14,2,40,tone);
-            text(won?SUCCESS[r]:FAIL[r],688,y+33,23,WHITE);
+            text(won?Lang.get("screen.success"):Lang.get("screen.miss"),476,y+33,29,tone);box(550,y+14,2,40,tone);
+            text(won?Lang.local(SUCCESS[r]):Lang.local(FAIL[r]),688,y+33,23,WHITE);
             for(int j:new int[]{1,-1})symbol(t.digit(),576+j*455,159,.34,time);
             if(p>.57&&r!=3){
                 plate(340,471,472,50,tone,INK);
-                text(won?"成功！  図柄揃いへ":"失敗  •  中央の図柄に注目",576,495,21,WHITE);
+                text(won?Lang.get("screen.success_matching_reels"):Lang.get("screen.miss_watch_the_center"),576,495,21,WHITE);
             }
         }
     }

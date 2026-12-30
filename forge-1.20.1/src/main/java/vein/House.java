@@ -36,7 +36,7 @@ public final class House {
         try{
             var config=Rules.load(path);unit=config.unit();
             wallet=new Wallet(config.chips());currency=wallet.c.name;
-        }catch(Exception ex){System.err.println("[Deep Vein] config/deepvein.ini 決済停止: "+ex);}
+        }catch(Exception ex){System.err.println("[Deep Vein] Payments disabled. Check config/deepvein.ini / 決済停止: "+ex);}
         Exchange.load(path);
     }
     @SubscribeEvent public static void commands(net.minecraftforge.event.RegisterCommandsEvent e){
@@ -74,7 +74,7 @@ public final class House {
             for(Tables.Record r:new ArrayList<>(loaded))if(!r.isRemoved())r.roll();
         if(!seats.isEmpty())for(Seat s:new ArrayList<>(seats.values()))s.tick();
     }
-    static void tell(ServerPlayer p,String s){p.displayClientMessage(Component.literal("鉱脈覚醒  ｜  "+s),true);}
+    static void tell(ServerPlayer p,String s){p.displayClientMessage(Messages.render("鉱脈覚醒  ｜  "+s),true);}
     static boolean near(ServerPlayer p,Tables.Record r){
         var b=r.getBlockPos();
         return !r.isRemoved()&&p.isAlive()&&!p.isSpectator()&&p.serverLevel()==r.getLevel()
@@ -276,7 +276,7 @@ public final class House {
             m.update(50);age++;
             if(Chips.flags.achievements()&&Chips.flags.rewards()&&!m.journal.failed&&m.journal.record>before)
                 for(int i=0;i<3;i++)if(before<Prizes.GOAL[i]&&m.journal.record>=Prizes.GOAL[i]&&(Exchange.mask(player)&(1<<i))==0)
-                    player.sendSystemMessage(Component.literal("§6◆ "+Prizes.GOAL[i]+"連達成！ §b"+Prizes.NAME[i]+" §fを景品交換所で受け取れます"));
+                    player.sendSystemMessage(Messages.render("§6◆ "+Prizes.GOAL[i]+"連達成！ §b"+Prizes.NAME[i]+" §fを景品交換所で受け取れます"));
             if(edges.power(m.hall.signal))table.power(edges.powered);
             if(edges.ten(m.hall.current))celebrate(table);
             table.sync(); // Only changed values on mounted counters are sent.
@@ -336,7 +336,7 @@ public final class House {
             if(returned>0||m.ledger.invested>0)Wallet.receipt(player,receipt);
             if(!player.hasDisconnected()){
                 player.inventoryMenu.broadcastChanges();
-                player.sendSystemMessage(Component.literal("鉱脈覚醒 ｜ "+receipt+(left>0?"  空きを作って /deepveinclaim":"")));
+                player.sendSystemMessage(Messages.render("鉱脈覚醒 ｜ "+receipt+(left>0?"  空きを作って /deepveinclaim":"")));
             }
             int[] a=new int[RelayState.SIZE];a[0]=RelayState.STOP;
             if(!player.hasDisconnected())send(player,new Frame(CLOSE,id,pos.asLong(),face,"",a));

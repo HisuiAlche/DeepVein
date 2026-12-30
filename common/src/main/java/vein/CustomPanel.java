@@ -26,8 +26,8 @@ final class CustomPanel extends Art {
         plate(X,15,420,1050,0x378783,0x081727);
         fade(X+5,21,410,106,0x194456,0x0a1829);
         gem(1292,64,23,MINT);
-        label("演出カスタム",1329,62,31,WHITE,false);
-        label("個人設定   /   次の入賞から反映",1273,107,19,MINT,false);
+        label(Lang.get("cues.cue_settings"),1329,62,31,WHITE,false);
+        label(Lang.get("cues.personal_applies_from_the_next"),1273,107,19,MINT,false);
         d.button(1569,37,73,52,"×",GRAY);
         for(int i=0;i<6;i++){
             int y=134+i*116,col=TINT[i];boolean on=c.on(1<<i),over=d.over(1260,y,390,106);
@@ -36,20 +36,20 @@ final class CustomPanel extends Art {
             box(1263,y+2,5,102,on?col:0x294258);
             int x=1280;
             label(""+(i+1),x,y+30,18,on?col:GRAY,false);
-            label(NAME[i],x+24,y+29,i==1||i==4?21:24,WHITE,false);
+            label(Lang.local(NAME[i]),x+24,y+29,i==1||i==4?21:24,WHITE,false);
             int sx=demo?1468:1545;
             plate(sx,y+10,88,39,on?col:0x37516e,on?blend(col,INK,.71):0x0b1626);
-            text(!on?"OFF":i!=2?"ON":c.on(BELL)?"音あり":"光のみ",sx+44,y+29,19,on?col:GRAY);
+            text(!on?"OFF":i!=2?"ON":c.on(BELL)?Lang.get("cues.sound_on"):Lang.get("cues.light_only"),sx+44,y+29,19,on?col:GRAY);
             if(demo){
                 plate(1568,y+8,71,44,0x5385a4,d.over(1568,y,82,106)?0x416982:0x1d384f);
-                text("試演",1603,y+30,19,BLUE);
+                text(Lang.get("cues.demo"),1603,y+30,19,BLUE);
             }
-            label(TIP[i],x,y+75,20,on?WHITE:GRAY,false);
+            label(Lang.local(TIP[i]),x,y+75,20,on?WHITE:GRAY,false);
         }
-        label(demo?"試演は記録・払出なし":"台の確率・掛金は変わりません",1270,865,21,GOLD,false);
-        label(c.failed?"保存できません。今回のみ有効":"1〜6  切替    0  全OFF    C  閉じる",1270,907,20,c.failed?RED:GRAY,false);
-        d.button(1262,948,187,79,"全OFF",GRAY);
-        d.button(1465,948,183,79,"閉じる",MINT);
+        label(demo?Lang.get("cues.demo_no_records_or_payout"):Lang.get("cues.odds_and_cost_stay_the"),1270,865,21,GOLD,false);
+        label(c.failed?Lang.get("cues.save_failed_session_only"):Lang.get("cues.1_6_toggle_0_all"),1270,907,20,c.failed?RED:GRAY,false);
+        d.button(1262,948,187,79,Lang.get("cues.all_off"),GRAY);
+        d.button(1465,948,183,79,Lang.get("cues.close"),MINT);
     }
     static void star(Art a,int x,int y,boolean lit,double time){
         a.poly(INK,x-23,y,x,y-23,x+23,y,x,y+23);
@@ -74,7 +74,7 @@ final class CustomPanel extends Art {
             }
             if(!m.pushable()&&m.mina.line<14&&!m.paying()&&p<.90){
                 a.plate(419,456,314,58,red,0x5c0b22);
-                a.gem(451,484,19,red);a.text("紅脈  /  先バレ",594,483,28,WHITE);
+                a.gem(451,484,19,red);a.text(Lang.get("cues.red_vein_early_flash"),594,483,28,WHITE);
             }
         }
         if(c.whisper||c.prism){
@@ -96,8 +96,8 @@ final class CustomPanel extends Art {
                 int x=6-(int)(62*(1-f));
                 a.glow(273,mid,173,tint);
                 g.drawImage(Show.Portrait.MINA,x,mid-191,607,809,null);
-                a.label("ミナ   /   ふたりの秘密",615,mid-55,24,tint,false);
-                a.text("……当たった？",805,mid+18,49,WHITE);
+                a.label(Lang.get("cues.mina_our_secret"),615,mid-55,24,tint,false);
+                a.text(Lang.get("cues.did_we_win"),805,mid+18,49,WHITE);
                 a.gem(1029,mid-56,15,tint);
             }else{
                 for(int i=0;i<7;i++){
@@ -106,7 +106,7 @@ final class CustomPanel extends Art {
                     int col=Color.HSBtoRGB(i/7f,.73f,1);
                     if(u>0){a.glow(x,y,77,col);a.gem(x,y,(int)(46*u),col);a.shine(x-12,y-12,13,WHITE);}
                 }
-                a.splash("虹 脈 覚 醒",576,mid,62,GOLD);
+                a.splash(Lang.get("cues.rainbow_vein"),576,mid,62,GOLD);
             }
             g.setClip(clip);
             a.box(0,mid-half,W,3,tint);a.box(0,mid+half-3,W,3,tint);

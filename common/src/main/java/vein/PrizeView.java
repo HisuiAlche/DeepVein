@@ -89,10 +89,10 @@ final class PrizeView extends Art {
         glow(cx,310,135,ready?GOLD:BLUE);
         g.drawImage(ART[i],cx-100,207,200,200,null);
         if(locked)veil(cx-100,207,200,200,INK,110);
-        plate(x+15,207,89,44,col,0x0a1827);text(GOAL[i]+"連",x+59,229,23,col);
-        text(NAME[i],cx,436,29,WHITE);
+        plate(x+15,207,89,44,col,0x0a1827);text(GOAL[i]+Lang.get("album.wins"),x+59,229,23,col);
+        text(Lang.local(NAME[i]),cx,436,29,WHITE);
         plate(x+18,464,394,43,ready?GOLD:0x34556d,ready?0x593918:0x102b38);
-        text(code==DISABLED?"特典休止中":locked?"あと "+(GOAL[i]-state.best())+" 連で解放":ready?"初回無料   ・   受け取る":"受取済み   ✓",cx,485,23,col);
+        text(code==DISABLED?Lang.get("trade.paused"):locked?Lang.get("trade.need")+Lang.units(GOAL[i]-state.best(),"trade.more_win","trade.more_wins"):ready?Lang.get("trade.free_claim"):Lang.get("trade.claimed"),cx,485,23,col);
     }
     BufferedImage render(){return renderAt((System.nanoTime()-success)*1e-9);}
     BufferedImage renderAt(double t){
@@ -103,35 +103,35 @@ final class PrizeView extends Art {
         box(0,0,WIDTH,HEIGHT,INK);plate(4,4,1432,872,0xbf9b50,0x081626);
         fade(9,9,1422,105,0x16374c,0x0a1c30);
         for(int i=0;i<7;i++)poly(0x214760,440+i*46,11,464+i*46,11,410+i*46,113,386+i*46,113);
-        gem(79,61,35,MINT);label("星脈景品交換所",135,60,39,GOLD,false);
-        if(trial){plate(493,34,230,52,BLUE,0x12334a);text("試演専用",608,60,27,WHITE);}
-        fit(state.currency(),905,60,25,314,GRAY,true);
+        gem(79,61,35,MINT);label(Lang.get("trade.star_vein_exchange"),135,60,Lang.ja()?39:32,GOLD,false);
+        if(trial){plate(493,34,230,52,BLUE,0x12334a);text(Lang.get("trade.demo"),608,60,27,WHITE);}
+        fit(trial?Lang.local(state.currency()):Lang.currency(state.currency()),905,60,25,314,GRAY,true);
         plate(1084,28,303,65,0x368d94,0x071727);
-        fit((state.multi()?"使用可能  ":"所持   ")+state.cost(state.balance()),1235,60,31,277,MINT,true);
+        fit((state.multi()?Lang.get("trade.available"):Lang.get("trade.total"))+Lang.cost(state,state.balance()),1235,60,31,277,MINT,true);
         box(9,115,1422,3,0x297e82);
-        label("連チャン実績",51,155,32,WHITE,false);
-        label("各景品を一度だけ受け取れます",306,157,23,GRAY,false);
-        fit("自己最高   "+state.best()+" 連",1219,154,28,333,GOLD,true);
+        label(Lang.get("trade.win_streaks"),51,155,32,WHITE,false);
+        label(Lang.get("trade.claim_each_prize_once"),306,157,23,GRAY,false);
+        fit(Lang.get("trade.best")+Lang.units(state.best(),"unit.win","trade.wins"),1219,154,28,333,GOLD,true);
         for(int i=0;i<3;i++)card(i);
-        label(state.multi()?"通常換算で交換":"トークン交換",51,571,32,WHITE,false);
-        label(state.multi()?"価格は通常チップ換算（両替OFFは通常のみ）":"景品を選んで支払額を確認",306,573,23,GRAY,false);
+        label(state.multi()?Lang.get("trade.chip_trade"):Lang.get("trade.trade_tokens"),51,571,32,WHITE,false);
+        label(state.multi()?Lang.get("trade.base_chips_only_if_change"):Lang.get("trade.choose_a_prize_to_see"),306,573,23,GRAY,false);
         if(pages()>1){
             for(int x:new int[]{1116,1303}){plate(x,545,84,56,BLUE,0x123550);text(x==1116?"◀":"▶",x+42,573,27,MINT);}
             text((page+1)+" / "+pages(),1252,572,24,WHITE);
         }
-        if(state.offers().isEmpty())text("通常交換は休止中です",720,678,27,GRAY);
+        if(state.offers().isEmpty())text(Lang.get("trade.trades_paused"),720,678,27,GRAY);
         for(int j=0;j<3;j++){
             int id=3+3*page+j,x=50+455*j;if(id>=state.size())break;
             var item=state.item(id);boolean ok=state.check(id)==OK;
             plate(x,616,430,137,ok?0x438a96:0x2b4557,0x0c2134);
             if(trial)gem(x+49,663,20,ok?MINT:GRAY);
-            fit(item.id()+"  × "+item.count(),x+88,659,29,322,WHITE,false);
-            label(state.cost(item.price()),x+88,711,27,ok?GOLD:RED,false);
-            fit(ok?"交換へ  ▶":"残高不足",x+339,710,21,134,ok?MINT:GRAY,true);
+            fit((trial?Lang.local(item.id()):item.id())+"  × "+item.count(),x+88,659,29,322,WHITE,false);
+            label(Lang.cost(state,item.price()),x+88,711,27,ok?GOLD:RED,false);
+            fit(ok?Lang.get("trade.trade"):Lang.get("play.low_balance"),x+339,710,21,134,ok?MINT:GRAY,true);
         }
         box(52,775,1334,2,0x244052);
-        label(trial?"試演用の残高です。所持品や実績は変わりません":"選択  1 ～ 6    /    確定  Enter    /    戻る  Esc",54,816,24,GRAY,false);
-        plate(1190,787,198,63,0x45718e,0x163653);text("Esc   閉じる",1289,818,24,WHITE);
+        label(trial?Lang.get("trade.demo_balance_only_no_inventory"):Lang.get("trade.select_1_6_confirm_enter"),54,816,24,GRAY,false);
+        plate(1190,787,198,63,0x45718e,0x163653);text(Lang.get("meter.esc_close"),1289,818,24,WHITE);
         if(index>=0)overlay(t);
         g.dispose();return frame;
     }
@@ -140,7 +140,7 @@ final class PrizeView extends Art {
         var item=state.item(index);
         veil(0,0,1440,880,0x010713,211);
         plate(290,173,860,518,win?GOLD:0x5696ae,0x09192c);
-        String title=waiting?"確認中…":result==0?(gift?"初回特典の受け取り":"交換の確認"):win?(trial?"試演成功":"交換完了"):STATUS[result];
+        String title=waiting?Lang.get("trade.checking"):result==0?(gift?Lang.get("trade.claim_reward"):Lang.get("trade.confirm_trade")):win?(trial?Lang.get("trade.demo_complete"):Lang.get("trade.trade_complete")):Lang.local(STATUS[result]);
         text(title,720,232,39,win?GOLD:result>1?RED:WHITE);
         glow(720,350,122,win?GOLD:MINT);
         if(win&&t<1.15){
@@ -153,16 +153,16 @@ final class PrizeView extends Art {
         }
         if(gift)g.drawImage(ART[index],644,271,152,152,null);else if(trial)gem(720,345,55,MINT);
         if(win){bot(955,417,2.4,t,true);if(t<1.15)glow(961,330,46,GOLD);}
-        fit((gift?NAME[index]:item.id())+"   × "+item.count(),720,460,33,790,WHITE,true);
-        String note=gift?"初回特典   ・   支払い  0 枚":win?"支払い  "+state.cost(item.price())+"    /    残り  "+state.cost(state.balance()):
-            "支払い  "+state.cost(item.price())+"    /    使用可能  "+state.cost(state.balance());
+        fit((gift?Lang.local(NAME[index]):(trial?Lang.local(item.id()):item.id()))+"   × "+item.count(),720,460,33,790,WHITE,true);
+        String note=gift?Lang.get("trade.first_claim_free"):win?Lang.get("trade.cost")+Lang.cost(state,item.price())+Lang.get("trade.left")+Lang.cost(state,state.balance()):
+            Lang.get("trade.cost")+Lang.cost(state,item.price())+Lang.get("trade.available_382")+Lang.cost(state,state.balance());
         fit(note,720,509,28,759,GOLD,true);
         if(result==0){
-            plate(368,553,318,82,GRAY,0x183246);text("戻る",527,594,30,WHITE);
-            plate(711,553,362,82,GOLD,0x624118);text(waiting?"処理中":gift?"受け取る":"交換する",892,594,30,GOLD);
+            plate(368,553,318,82,GRAY,0x183246);text(Lang.get("trade.back"),527,594,30,WHITE);
+            plate(711,553,362,82,GOLD,0x624118);text(waiting?Lang.get("trade.pending"):gift?Lang.get("trade.claim"):Lang.get("trade.trade_386"),892,594,30,GOLD);
         }else{
-            plate(511,553,418,82,MINT,0x124949);text("一覧へ戻る",720,594,28,MINT);
+            plate(511,553,418,82,MINT,0x124949);text(Lang.get("trade.back_to_list"),720,594,28,MINT);
         }
-        if(trial)text("試演用   /   実際の交換は行いません",720,662,20,BLUE);
+        if(trial)text(Lang.get("trade.demo_only_no_actual_trade"),720,662,20,BLUE);
     }
 }

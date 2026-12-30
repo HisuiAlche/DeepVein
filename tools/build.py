@@ -37,7 +37,7 @@ def build(a,work):
     if a.test:
         tests=work/'tests'
         compile_java(tests,(root/'tests').glob('*.java'),'-cp',desktop)
-        for name in 'SeatNotice CounterGap ChipTest PrizeTest DayTest HallTest CustomTest CustomRates KroonTest WatchBench Pacing Seven VoiceSafety VoiceRoutes Spoken AudioTest SoundCheck Flow Economy Promotion Guide Controls Bench WingTest Verify Audit Continuity DigitCheck'.split():
+        for name in 'LanguageTest SeatNotice CounterGap ChipTest PrizeTest DayTest HallTest CustomTest CustomRates KroonTest WatchBench Pacing Seven VoiceSafety VoiceRoutes Spoken AudioTest SoundCheck Flow Economy Promotion Guide Controls Bench WingTest Verify Audit Continuity DigitCheck'.split():
             result=subprocess.run(['java','-Xmx550m','-Djava.awt.headless=true','-cp',os.pathsep.join(map(str,[tests,desktop])),'vein.'+name],cwd=out,check=True,stdout=subprocess.PIPE)
             print(result.stdout.decode(errors='replace').replace('\r\n','\n'),end='')
             if name in ('Continuity','Economy'):

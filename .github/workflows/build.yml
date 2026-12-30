@@ -68,6 +68,7 @@ jobs:
           cache-read-only: ${{ github.event_name == 'pull_request' }}
       - name: Test and package
         run: |
+          python3 tools/languages.py
           python3 tools/resources.py "$TARGET" --tracked
           mkdir -p package
           case "$TARGET" in

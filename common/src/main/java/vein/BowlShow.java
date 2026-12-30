@@ -136,14 +136,14 @@ final class BowlShow extends Art{
             }
             if(m.phase!=DUEL||m.age>2560){
                 plate(370,75,593,51,GOLD,0x102846);
-                text("鉱脈クルーン    ／    V 入賞で 10R",666,100,29,GOLD);
+                text(Lang.get("bowl.v_bowl_land_in_v"),666,100,29,GOLD);
             }
             if(m.phase==CHANCE){
                 plate(45,301,216,86,GOLD,0xbf1225);splash("PUSH",156,342,52,WHITE);
                 box(48,394,210,9,INK);box(48,394,(int)(210*(1-p)),9,GOLD);
-                text("時間切れで自動放出",155,424,19,WHITE);
-            }else if(m.phase==DUEL)splash("原石を放て！",164,365,34,GOLD);
-            else text("Vに入れ！",148,151,32,GOLD);
+                text(Lang.get("bowl.auto_release_at_zero"),155,424,19,WHITE);
+            }else if(m.phase==DUEL)splash(Lang.get("bowl.drop_the_gem"),164,365,34,GOLD);
+            else text(Lang.get("bowl.go_for_v"),148,151,32,GOLD);
             return;
         }
         if(success){
@@ -155,17 +155,17 @@ final class BowlShow extends Art{
             glow(CX,CY,276,GOLD);ui.sparks(CX,CY,WHITE,60,2);
             bot(135,425-(int)(45*abs(sin(t*9))),4.3,t,true);
             if(p>.13){
-                splash("V 入賞！",CX,180,66,GOLD);splash("＋7R",CX,306,119,WHITE);
-                plate(375,403,572,64,GOLD,INK);text("10R 昇格  ／  4Rから再開",CX,434,35,GOLD);
+                splash(Lang.get("bowl.v_hit"),CX,180,66,GOLD);splash("＋7R",CX,306,119,WHITE);
+                plate(375,403,572,64,GOLD,INK);text(Lang.get("bowl.10_rounds_resume_at_round"),CX,434,35,GOLD);
             }
         }else{
             int h=Kroon.nearest(b.x,b.y);
             rail(x(Kroon.X[h]),y(Kroon.Y[h],.026),68,34,5,WHITE);
             veil(0,66,W,474,INK,96);
             bot(143,417,3.6,t,false);
-            splash("V 入賞ならず",CX,221,65,GRAY);
+            splash(Lang.get("bowl.missed_v"),CX,221,65,GRAY);
             plate(303,380,720,80,m.big?GOLD:BLUE,INK);
-            text(m.big?"450玉 獲得   ／   星脈RUSH 突入！":"450玉 獲得   ／   通常へ戻ります",CX,420,36,m.big?GOLD:WHITE);
+            text(m.big?Lang.get("bowl.450_balls_rush_starts"):Lang.get("bowl.450_balls_back_to_base"),CX,420,36,m.big?GOLD:WHITE);
         }
     }
 }

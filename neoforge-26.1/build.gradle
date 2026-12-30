@@ -8,6 +8,7 @@ base { archivesName = 'DeepVein-NeoForge-26.1.2' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 sourceSets.main {
+    java.srcDir('../minecraft/src/main/java')
     java.srcDir('../common/src/main/java')
     resources.srcDirs += ['../common/src/main/resources','../src/main/resources']
 }

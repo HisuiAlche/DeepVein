@@ -107,8 +107,8 @@ final class Chapters extends Art {
             var saved=g.getComposite();
             double lift=Show.smooth((t-3.13)/.58);
             g.setComposite(AlphaComposite.SrcOver.derive((float)(Show.smooth((t-1.64)/.28)*(1-lift))));
-            splash("秘湯発見",585,438-(int)(14*lift),72,GOLD);
-            text("七つの鉱石が揃った！",576,504,24,WHITE);
+            splash(Lang.get("story.hidden_spring"),585,438-(int)(14*lift),72,GOLD);
+            text(Lang.get("story.all_seven_stones"),576,504,24,WHITE);
             g.setComposite(saved);
         }
     }
@@ -177,28 +177,28 @@ final class Chapters extends Art {
         veil(0,66,W,475,INK,136);plate(43,82,535,358,c,INK);
         art(ui,e,rd,t);
         plate(590,82,519,358,c,0x08172c);
-        label(m.chain+" 連目",615,119,26,c,false);label("ROUND   "+rd+" / 10",746,119,24,WHITE,false);
-        text("右打ち »",1033,119,24,GOLD);box(610,148,479,2,0x345472);
-        fit(NAME[e],849,200,43,474,c);
+        label(m.chain+Lang.get("story.in_a_row"),615,119,26,c,false);label("ROUND   "+rd+" / 10",746,119,24,WHITE,false);
+        text(Lang.get("story.aim_right"),1033,119,24,GOLD);box(610,148,479,2,0x345472);
+        fit(Lang.local(NAME[e]),849,200,43,474,c);
         for(int k=0;k<10;k++)box(666+k*37,241,29,5,k<rd?c:0x29425e);
-        fit(LINES[e][rd-1],849,297,30,477,WHITE);
+        fit(Lang.local(LINES[e][rd-1]),849,297,30,477,WHITE);
         int n=m.journal.cue(rd);
         if(n>=0){
-            String s=Mina.SUB[n];
-            text(n==58||n==53?"ピッケ":"ミナ",850,352,20,c);
+            String s=Lang.voice(n);
+            text(n==58||n==53?Lang.get("story.pikke"):Lang.get("story.mina"),850,352,20,c);
             fit("「"+s+"」",849,391,26,488,GOLD);
         }else{
             for(int k=-2;k<=2;k++)gem(850+k*41,374,11-abs(k)*2,k==0?GOLD:c);
-            text(e==5?"♪  星灯りの輪舞曲":e==10?"星脈の旅  ／  終章":"星脈の旅  ／  探検手帳",850,411,17,GRAY);
+            text(e==5?Lang.get("story.starlight_waltz"):e==10?Lang.get("story.starlight_trail_finale"):Lang.get("story.starlight_trail_field_notes"),850,411,17,GRAY);
         }
         plate(43,452,1066,74,c,0x07162b);
         for(int i=0;i<10;i++){boolean on=i<m.paidCount%10;int x=84+i*46;if(on)glow(x,489,28,c);gem(x,489,17,on?MINT:0x2b445f);}
-        text("入賞 "+(m.paidCount%10)+" / 10",630,489,28,WHITE);text("払出 ＋"+m.bonusPaid+" 玉",920,489,33,GOLD);
+        text(Lang.get("story.hits")+(m.paidCount%10)+" / 10",630,489,28,WHITE);text(Lang.get("story.paid")+m.bonusPaid+Lang.get("story.balls"),920,489,33,GOLD);
     }
     void ending(Show ui){
         g=ui.g;cg(3,24,66,1104,475);veil(0,66,W,475,INK,86);
         for(int k=0;k<10;k++)shine(133+98*k,134+(int)(16*sin(k+ui.time*6)),13,GOLD);
-        splash("星脈の旅　完結",576,255,77,GOLD);text("10 連達成　／　ただいま、星の街",576,352,33,WHITE);
-        plate(274,410,604,73,GOLD,INK);text("＋1,500 玉   ・   星脈 RUSH 継続",576,446,28,GOLD);
+        splash(Lang.get("story.journey_s_end"),576,255,77,GOLD);text(Lang.get("story.10_wins_home_to_starlight"),576,352,33,WHITE);
+        plate(274,410,604,73,GOLD,INK);text(Lang.get("story.1_500_balls_rush_continues"),576,446,28,GOLD);
     }
 }

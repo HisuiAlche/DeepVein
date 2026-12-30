@@ -150,7 +150,7 @@ final class Cabinet extends Art {
         poly(0x11132a,-195,-33,-146,-53,146,-53,195,-33,181,28,118,51,-118,51,-181,28);
         for(int i=0;i<15;i++)box(-126+i*17,-50,13,4,jackpot?rainbow(time+i*.06):col);
         glow(0,0,104,col);
-        splash("鉱脈覚醒",0,-7,69,0xffc346);
+        splash(Lang.get("board.deep_vein"),0,-7,69,0xffc346);
         text("D E E P    V E I N",0,38,16,blend(col,WHITE,.4));
         for(int i=-3;i<=3;i++){
             int slot=i==0?6:i<0?3+i:6-i;
@@ -182,14 +182,14 @@ final class Cabinet extends Art {
         line(x,y,x+(int)(cos(a)*73),y+(int)(sin(a)*73),10,WHITE);
         int col=m.pushable()?0xf52336:0xe78c18;
         g.setPaint(new GradientPaint(x,y-60,c(blend(col,WHITE,.36)),x,y+65,c(blend(col,INK,.48))));g.fillOval(x-62,y-62,124,124);
-        text(m.collecting()||m.phase==AIM?"右打ち":m.pushable()?"PUSH":m.paying()?"待機":m.auto?"停止":"発射",x,y-8,31,WHITE);
-        text(m.paying()&&!m.pushable()?"自 動":m.pushable()?"クリック":b.power+"%",x,y+25,19,WHITE);
+        text(m.collecting()||m.phase==AIM?Lang.get("board.aim_right"):m.pushable()?"PUSH":m.paying()?Lang.get("board.ready"):m.auto?Lang.get("board.stop"):Lang.get("board.fire"),x,y-8,31,WHITE);
+        text(m.paying()&&!m.pushable()?Lang.get("board.auto"):m.pushable()?Lang.get("board.click"):b.power+"%",x,y+25,19,WHITE);
     }
     void startPocket(Playfield b,Machine m){
         int mid=Playfield.CENTER,top=Playfield.HINGE_Y,half=Playfield.PIVOT;
         bevel(mid-half-3,top,2*half+6,Playfield.FOOT-top+3,b.gate>0?WHITE:BRASS);
         box(mid-half+6,top,2*half-12,10,INK);
-        text(m.sealed()?"閉鎖":"始動",mid,top+25,16,m.sealed()?GRAY:b.gate>0?WHITE:GOLD);
+        text(m.sealed()?Lang.get("board.shut"):Lang.get("board.start"),mid,top+25,16,m.sealed()?GRAY:b.gate>0?WHITE:GOLD);
         for(int side=-1;side<=1;side+=2){
             int x=Playfield.hinge(side),len=Playfield.ARM,r=Playfield.HALF_WIDTH;
             var save=g.getTransform();
@@ -246,10 +246,10 @@ final class Cabinet extends Art {
         if(open){
             box(mouth,526,width,18,0x030811);
             box(mouth,526,width,3,0xff642f);
-            text("大入賞口",1094,558,21,b.prizeGlow>0?WHITE:GOLD);
+            text(Lang.get("board.bonus_gate"),1094,558,21,b.prizeGlow>0?WHITE:GOLD);
         }else{
             for(int j=0;j<4;j++)box(mouth,532+j*9,width,5,0x22334a);
-            text(m.collecting()?"次ラウンド":"大入賞口",1094,548,20,m.collecting()?GOLD:GRAY);
+            text(m.collecting()?Lang.get("board.next_round"):Lang.get("board.bonus_gate"),1094,548,20,m.collecting()?GOLD:GRAY);
         }
         if(b.prizeGlow>0){
             shine(1021,535,15,WHITE);splash("+15",1094,488,30,GOLD);
@@ -361,11 +361,11 @@ final class Cabinet extends Art {
         }
         crown(103+(int)(travel*280),col,travel,win,hot,m);
         boolean right=m.collecting()||m.phase==BONUS;
-        text(right?"大入賞 "+m.paidCount:"発射 "+b.shots,436,913,20,WHITE);
-        text(right?"こぼし "+m.missed:"始動口 "+b.entries,843,913,20,TEAL);
+        text(right?Lang.get("board.hits")+m.paidCount:Lang.get("board.fired")+b.shots,436,913,20,WHITE);
+        text(right?Lang.get("board.missed")+m.missed:Lang.get("board.starts")+b.entries,843,913,20,TEAL);
 
-        bevel(64,848,256,92,0x61819a);text("液晶拡大   [ F ]",192,877,23,WHITE);
-        text("強度は右で調整",192,911,19,BLUE);
+        bevel(64,848,256,92,0x61819a);text(Lang.get("board.zoom_f"),192,877,23,WHITE);
+        text(Lang.get("board.power_on_right"),192,911,19,BLUE);
         handle(m,b);
         CustomPanel.star(this,1192,152,m.custom.lit,time);
         g.drawImage(screen,64,962,1216,1066,0,608,W,712,null);
@@ -377,7 +377,7 @@ final class Cabinet extends Art {
         if(focus(root)){
             veil(0,0,CW,CH,INK,213);bevel(52,168,1176,744,BRASS);g.drawImage(screen,64,180,null);
             if(root.menu==0&&travel>0)crown(88+(int)(travel*366),col,travel,win,hot,m);
-            text(root.menu!=0?"Esc    戻る":"F    盤面に戻る",640,958,26,WHITE);
+            text(root.menu!=0?Lang.get("board.esc_back"):Lang.get("board.f_board"),640,958,26,WHITE);
         }
         g.dispose();return frame;
     }

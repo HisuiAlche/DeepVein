@@ -30,11 +30,11 @@ final class Chips {
     }
     static int positive(String k,String v)throws IOException{
         try{int n=Integer.parseInt(v);if(n>0)return n;}catch(NumberFormatException ignored){}
-        throw new IOException(k+" は1～2147483647の整数で指定してください: "+v);
+        throw new IOException(k+" must be an integer from 1 to 2147483647:  /  は1～2147483647の整数で指定してください: "+v);
     }
     static boolean flag(Map<String,String> m,String k,boolean fallback)throws IOException{
         String v=m.get(k);if(v==null)return fallback;
-        if(!v.equalsIgnoreCase("true")&&!v.equalsIgnoreCase("false"))throw new IOException(k+" は true / false を指定してください");
+        if(!v.equalsIgnoreCase("true")&&!v.equalsIgnoreCase("false"))throw new IOException(k+" must be true or false /  は true / false を指定してください");
         return Boolean.parseBoolean(v);
     }
     static boolean id(String id){return id!=null&&id.length()<=256&&id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+");}
@@ -51,49 +51,49 @@ final class Chips {
             if(s.startsWith("[")&&s.endsWith("]")){
                 section=s;
                 if(!s.equals("[currency]")&&known.stream().noneMatch(k->k.startsWith(s)))
-                    System.err.println("[Deep Vein] 未知の設定セクション "+s);
+                    System.err.println("[Deep Vein] Unknown section  / [Deep Vein] 未知の設定セクション "+s);
                 continue;
             }
             String[] parts=s.split("=",2);String k=section+parts[0].trim();
             if(!known.contains(k)&&!section.equals("[currency]")){
-                System.err.println("[Deep Vein] 未知の設定 "+k);continue;
+                System.err.println("[Deep Vein] Unknown setting  / [Deep Vein] 未知の設定 "+k);continue;
             }
             if(section.equals("[exchange]"))continue;
-            if(parts.length!=2||parts[1].isBlank())throw new IOException(k+" の値がありません");
-            if(kv.putIfAbsent(k,parts[1].trim())!=null)throw new IOException(k+" が重複しています");
+            if(parts.length!=2||parts[1].isBlank())throw new IOException(k+" needs a value /  の値がありません");
+            if(kv.putIfAbsent(k,parts[1].trim())!=null)throw new IOException(k+" is duplicated /  が重複しています");
         }
         flags=new Features(flag(kv,"[features]prize_exchange",true),
             flag(kv,"[features]achievements",true),flag(kv,"[features]achievement_rewards",true));
         boolean auto=flag(kv,"[economy]auto_exchange",true);
         String mode=kv.getOrDefault("[economy]currency_mode","single"),token=kv.get("[economy]token");
         if(mode.equals("single")){
-            if(!id(token))throw new IOException("[economy]token が未指定または不正");
+            if(!id(token))throw new IOException("[economy]token missing or invalid / [economy]token が未指定または不正");
             return single(token);
         }
-        if(!mode.equals("denomination"))throw new IOException("[economy]currency_mode は single または denomination");
+        if(!mode.equals("denomination"))throw new IOException("[economy]currency_mode must be single or denomination / [economy]currency_mode は single または denomination");
         var map=new TreeMap<Integer,String>();
         for(var e:kv.entrySet())if(e.getKey().startsWith("[currency]")){
             int v=positive(e.getKey(),e.getKey().substring(10));String id=e.getValue();
-            if(!id(id)||map.containsKey(v)||map.containsValue(id))throw new IOException(e.getKey()+" IDまたは額面が不正・重複: "+id);
+            if(!id(id)||map.containsKey(v)||map.containsValue(id))throw new IOException(e.getKey()+" invalid or duplicate ID/value:  /  IDまたは額面が不正・重複: "+id);
             map.put(v,id);
         }
-        if(!map.containsKey(1))throw new IOException("[currency]1 は必須です");
+        if(!map.containsKey(1))throw new IOException("[currency]1 required / [currency]1 は必須です");
         int prev=1;
         for(int v:map.keySet()){
-            if(v%prev!=0)throw new IOException("[currency]"+v+" は "+prev+" の整数倍にしてください");
+            if(v%prev!=0)throw new IOException("[currency]"+v+" must be a multiple of "+prev+" / "+prev+" の整数倍にしてください");
             prev=v;
         }
         var list=new ArrayList<Integer>();
         for(String s:kv.getOrDefault("[bet]allowed","1").split(",",-1)){
             int v=positive("[bet]allowed",s.trim());
-            if(!map.containsKey(v)||list.contains(v))throw new IOException("[bet]allowed 未登録または重複: "+v);
+            if(!map.containsKey(v)||list.contains(v))throw new IOException("[bet]allowed invalid or duplicate:  / [bet]allowed 未登録または重複: "+v);
             list.add(v);
         }
         int[] allowed=list.stream().mapToInt(i->i).toArray();
         int first=positive("[bet]default",kv.getOrDefault("[bet]default",list.get(0).toString()));
-        if(!list.contains(first))throw new IOException("[bet]default が allowed にありません");
+        if(!list.contains(first))throw new IOException("[bet]default missing from allowed / [bet]default が allowed にありません");
         String label=kv.getOrDefault("[economy]currency_name","チップ");
-        if(label.length()>64)throw new IOException("[economy]currency_name は64文字以内");
+        if(label.length()>64)throw new IOException("[economy]currency_name exceeds 64 characters / [economy]currency_name は64文字以内");
         return new Chips(true,auto,label,map,allowed,first);
     }
 

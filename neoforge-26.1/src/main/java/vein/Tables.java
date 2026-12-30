@@ -133,8 +133,8 @@ final class Tables {
             if(c.identity.equals(savedCurrency)&&c.index(savedBet)>=0){rate=c.index(savedBet);return;}
             int target=c.migrate(savedCurrency,savedBet,rate);
             if(!savedCurrency.isEmpty()||c.multi&&fromDisk){
-                System.err.println("[Deep Vein] "+worldPosition+" 旧掛け金 "+(savedCurrency.isEmpty()?Rules.BETS[rate]:savedBet)
-                  +" → "+target+" (通貨変更または許可外のため最小額へ移行)");
+                System.err.println("[Deep Vein] "+worldPosition+" Old stake / 旧掛け金 "+(savedCurrency.isEmpty()?Rules.BETS[rate]:savedBet)
+                  +" → "+target+" (currency or stake changed, using minimum / 通貨変更または許可外のため最小額へ移行)");
                 migrated=true;
             }
             applyBet(c,target);setChanged();

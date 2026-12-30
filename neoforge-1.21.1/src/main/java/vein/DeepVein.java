@@ -83,7 +83,7 @@ final class Console {
             if(world==null||world!=mc.level||mc.player==null)return;
             if(c.result()==Prizes.INVALID){
                 if(mc.screen instanceof ShopScreen)mc.setScreen(null);
-                mc.player.displayClientMessage(Component.literal(Prizes.STATUS[Prizes.INVALID]),true);return;
+                mc.player.displayClientMessage(Component.literal(Lang.local(Prizes.STATUS[Prizes.INVALID])),true);return;
             }
             if(c.index()==-1){
                 if(mc.screen==null)mc.setScreen(new ShopScreen(c));
@@ -152,6 +152,16 @@ final class Console {
         }
     }
     void tick(Minecraft mc){
+        if(Lang.select(mc.getLanguageManager().getSelected())){
+            dirty=true;
+            if(mc.screen instanceof Report report)report.painted=-1;
+            if(mc.screen instanceof ShopScreen shop)shop.view.dirty=true;
+            if(mc.screen instanceof Manager manager)manager.labels();
+        }
+        if(!Lang.ja()&&!guests.isEmpty())for(int i=1;i<=4;i++){
+            Surface surface=translated[i];
+            if(surface.texture==null||surface.texture.getPixels()==null)surface.upload(Card.caption(i));
+        }
         long now=System.nanoTime();
         if(world!=mc.level){
             local.clear(mc);guests.clear();waves.clear();Sfx.stop();heard=Long.MIN_VALUE;
@@ -186,6 +196,7 @@ final class Console {
         float volume=RelayState.volume(best)*mc.options.getSoundSourceVolume(SoundSource.MASTER)*mc.options.getSoundSourceVolume(SoundSource.BLOCKS);
         Sfx.nearby(volume*audio.ambient(),e.sounds);
     }
+    private static final Surface[] translated={null,new Surface(),new Surface(),new Surface(),new Surface()};
     private static final class Surface{
         DynamicTexture texture;ResourceLocation id;
         void clear(Minecraft mc){
@@ -216,7 +227,7 @@ final class Console {
             double d=e.point.distanceToSqr(eye);
             if(d<best&&visible(e.point,eye,e.facing)){nearest=e;best=d;}
         }
-        if(nearest!=null)draw(ctx,nearest.point.subtract(eye),nearest.facing,CARDS[nearest.state]);
+        if(nearest!=null)draw(ctx,nearest.point.subtract(eye),nearest.facing,(Lang.ja()||translated[nearest.state].id==null?CARDS[nearest.state]:translated[nearest.state].id));
     }
     boolean visible(Vec3 center,Vec3 eye,Direction facing){
         Vec3 delta=center.subtract(eye);
@@ -262,8 +273,8 @@ final class Console {
             var face=r.getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
             pose.pushPose();pose.translate(.5,2.3125,.5);pose.mulPose(Axis.YP.rotationDegrees(-face.toYRot()));
             pose.translate(0,0,.364);pose.scale(.008f,-.008f,.008f);
-            String a="大当り "+Math.min(99999,r.visibleWins),b="連 "+Math.min(9999,r.visibleChain);
-            String gap=Hall.display(r.visibleGap)+" 回転";
+            String a=Lang.get("title.wins")+Math.min(99999,r.visibleWins),b=Lang.get("title.run")+Math.min(9999,r.visibleChain);
+            String gap=Lang.spins(Hall.display(r.visibleGap));
             pose.pushPose();pose.translate(-30,0,0);
             float scale=Math.min(.92f,46f/Math.max(1,font.width(a)));
             pose.scale(scale,scale,1);
@@ -283,7 +294,7 @@ final class Console {
         final Surface surface=new Surface();final BusinessDays.Pages report;
         final MeterView meter=new MeterView();int painted=-1;
         int x,y,w,h;
-        Report(BusinessDays.Pages value){super(Component.literal("鉱脈覚醒  /  データカウンター"));report=value;}
+        Report(BusinessDays.Pages value){super(Component.literal(Lang.get("cabinet.deep_vein_counter")));report=value;}
         @Override public boolean isPauseScreen(){return false;}
         @Override public void render(GuiGraphics ctx,int mx,int my,float delta){
             if(surface.id==null||painted!=meter.page){
@@ -313,19 +324,19 @@ final class Console {
         boolean confirm,reset,multi,migrated;String date;
         String token;
         net.minecraft.client.gui.components.Button settingButton,rateButton,removeButton,resetButton;
-        Manager(Relay.Frame f){super(Component.literal("鉱脈覚醒   /   台の管理"));id=f.id();update(f);}
+        Manager(Relay.Frame f){super(Component.literal(Lang.get("cabinet.deep_vein_manage_cabinet")));id=f.id();update(f);}
         @Override public boolean isPauseScreen(){return false;}
         void update(Relay.Frame f){
             multi=f.state()[98]==1;migrated=f.state()[99]==1;unit=f.state()[87];stake=f.state()[72];setting=f.state()[74];token=f.token();confirm=reset=false;date=java.time.LocalDate.ofEpochDay(f.state()[75]).toString();
             if(settingButton!=null)labels();
         }
         void labels(){
-            settingButton.setMessage(Component.literal("設定  "+setting+"    ｜    通常時  1 / "+Rules.ODDS[setting-1]+"     ▶"));
+            settingButton.setMessage(Component.literal(Lang.get("cabinet.level")+setting+Lang.get("cabinet.base_1")+Rules.ODDS[setting-1]+"     ▶"));
             rateButton.active=stake>0;
-            rateButton.setMessage(Component.literal(stake==0?"通貨設定を確認してください":
-                (migrated?"§6移行後  ":"掛け金  ")+(multi?"×"+stake+"チップ1枚":stake+" 枚")+" / 回転   ▶"));
-            resetButton.setMessage(Component.literal(reset?"§c再度押して当日分を消去（累計は保持）":"§b当日分をリセット   "+date));
-            removeButton.setMessage(Component.literal(confirm?"§cもう一度押して撤去を確定":"§6台を撤去"));
+            rateButton.setMessage(Component.literal(stake==0?Lang.get("cabinet.check_currency_settings"):
+                (migrated?Lang.get("cabinet.6migrated"):Lang.get("cabinet.cost"))+(multi?"×"+stake+Lang.get("currency.chip_x1"):Lang.tokens(stake))+Lang.get("cabinet.spin")));
+            resetButton.setMessage(Component.literal(reset?Lang.get("cabinet.cpress_again_to_clear_today"):Lang.get("cabinet.breset_today")+date));
+            removeButton.setMessage(Component.literal(confirm?Lang.get("cabinet.cpress_again_to_confirm_removal"):Lang.get("cabinet.6remove_cabinet")));
         }
         net.minecraft.client.gui.components.Button button(int x,int y,int w,Runnable action){
             return addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.empty(),b->action.run()).bounds(x,y,w,20).build());
@@ -339,7 +350,7 @@ final class Console {
                 else{confirm=false;reset=true;labels();}
             });
             removeButton=button(x,y+142,152,()->{if(confirm)input(id,Relay.REMOVE);else{reset=false;confirm=true;labels();}});
-            button(x+157,y+142,75,this::onClose).setMessage(Component.literal("閉じる"));
+            button(x+157,y+142,75,this::onClose).setMessage(Component.literal(Lang.get("cues.close")));
             labels();
         }
         @Override public void render(GuiGraphics g,int mx,int my,float t){
@@ -347,8 +358,8 @@ final class Console {
             g.fill(x-126,y-2,x+126,y+176,0xff37637b);g.fill(x-125,y,x+125,y+175,0xfc0a1422);
             g.fill(x-125,y,x+125,y+2,0xff63f5dc);
             g.drawCenteredString(font,title,x,y+10,0xffffd971);
-            g.drawCenteredString(font,font.plainSubstrByWidth(token,226),x,y+26,0xff6fffd6);
-            g.drawCenteredString(font,unit+" 玉 / 回転    3R  ×"+450/unit+"    10R  ×"+1500/unit,x,y+96,0xffbfd2ed);
+            g.drawCenteredString(font,font.plainSubstrByWidth(Lang.currency(token),226),x,y+26,0xff6fffd6);
+            g.drawCenteredString(font,unit+Lang.get("cabinet.balls_spin_3r")+450/unit+"    10R  ×"+1500/unit,x,y+96,0xffbfd2ed);
             super.render(g,mx,my,t);
         }
         @Override public void removed(){if(Minecraft.getInstance().getConnection()!=null)input(id,Relay.LEAVE);}
@@ -367,7 +378,7 @@ final class Console {
             return new Prizes.State(s.best(),s.claimed(),s.balance(),s.multi()?s.currency():itemName(s.currency()),items,s.enabled(),s.multi(),s.rewards());
         }
         ShopScreen(Relay.Catalog c){
-            super(Component.literal("星脈景品交換所"));data=c;nonce=c.nonce();
+            super(Component.literal(Lang.get("trade.star_vein_exchange")));data=c;nonce=c.nonce();
             view=new PrizeView(local(c.state()),false,this::onClose);
             view.submit=i->net.neoforged.neoforge.network.PacketDistributor.sendToServer(new Relay.Order(nonce,i));
             view.ring=()->{
@@ -429,7 +440,7 @@ final class Console {
     private final class Panel extends Screen {
         private Fit fit=Fit.screen(320,240);
         private final Set<Integer> down=new HashSet<>();
-        Panel(){super(Component.literal("鉱脈覚醒"));show.finish=this::onClose;}
+        Panel(){super(Component.literal(Lang.get("board.deep_vein")));show.finish=this::onClose;}
         @Override public boolean isPauseScreen(){return false;}
         @Override public void renderBackground(GuiGraphics context,int x,int y,float delta){}
         @Override public void render(GuiGraphics ctx,int mx,int my,float delta){

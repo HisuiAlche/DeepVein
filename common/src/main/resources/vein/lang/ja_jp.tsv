@@ -1,0 +1,769 @@
+album.festival_dress	星祭りの晴れ着
+album.starlight_waltz	♪ 星灯りの輪舞曲
+album.click_to_return	クリックで戻る
+album.stop_b	曲を止める   B
+album.listen_b	曲を聴く   B
+album.click_to_return_5	\s\s\s／\s\s\sクリックで戻る
+album.scenes_d	‹ 演出図鑑  D
+album.starlight_collection	星脈コレクション
+album.wins	連
+album.zoom_enter	画像を拡大   Enter
+album.wins_to_unlock	連で解放
+album.outfit_music_starlight_waltz	衣装と楽曲  ♪ 星灯りの輪舞曲
+album.voices	ボイス\s
+album.clips	\s種
+album.artwork	\s\s\s／\s\s\s記念イラスト
+album.chain	本番の大当たりを\s
+album.wins_in_live_play	\s回つなげよう
+album.listen_p	声を聴く\s\sP\s\s\s
+album.stop_b_18	曲を止める  B
+album.play_b	曲を聴く  B
+album.demos_do_not_unlock_rewards	試演では解放されません
+album.preview_no_records_or_payouts	すぐに試演   ／   記録・払出なし
+album.festival_f	♪ 星祭り  F
+album.7_wins_y	7連成功  Y
+album.end_at_6_h	6連で終了  H
+album.10_wins_k	10連到達  K
+album.direct_v_z	直行V  Z
+album.rim_to_v_q	縁からV  Q
+album.miss_to_st_w	惜敗→ST  W
+album.miss_to_base_e	失敗→通常  E
+album.save_failed_check_folder_access	保存できません。保存先をご確認ください
+album.bottom_row_v_bowl_esc	下段は鉱脈クルーン   ／   Esc で閉じる
+bowl.deep_vein	鉱脈、覚醒。
+bowl.v_bowl_land_in_v	鉱脈クルーン    ／    V 入賞で 10R
+bowl.auto_release_at_zero	時間切れで自動放出
+bowl.drop_the_gem	原石を放て！
+bowl.go_for_v	Vに入れ！
+bowl.v_hit	V 入賞！
+bowl.10_rounds_resume_at_round	10R 昇格  ／  4Rから再開
+bowl.missed_v	V 入賞ならず
+bowl.450_balls_rush_starts	450玉 獲得   ／   星脈RUSH 突入！
+bowl.450_balls_back_to_base	450玉 獲得   ／   通常へ戻ります
+bowl.japan_time	日本時間
+board.deep_vein	鉱脈覚醒
+board.aim_right	右打ち
+board.ready	待機
+board.stop	停止
+board.fire	発射
+board.auto	自 動
+board.click	クリック
+board.shut	閉鎖
+board.start	始動
+board.bonus_gate	大入賞口
+board.next_round	次ラウンド
+board.hits	大入賞\s
+board.fired	発射\s
+board.missed	こぼし\s
+board.starts	始動口\s
+board.zoom_f	液晶拡大   [ F ]
+board.power_on_right	強度は右で調整
+board.esc_back	Esc    戻る
+board.f_board	F    盤面に戻る
+story.the_first_stone	はじまりの一石
+story.singing_stones	石の歌を聴く
+story.lunch_trouble	お昼の大事件
+story.a_lost_light	迷子の灯り
+story.beyond_the_steam	湯気の向こう
+story.starfall_springs	星降る秘湯
+story.a_sunken_map_i	湯底の星図・前編
+story.a_sunken_map_ii	湯底の星図・後編
+story.home_to_starlight	ただいま、星の街
+story.a_day_off	相棒の休日
+story.tiny_postman	小さな郵便屋
+story.phantom_star	まぼろしの一粒
+chapter.2	水晶をそっと叩く。|澄んだ音は、空洞のしるし。|二度鳴ったら？|向こうに水があるんだ。|ピッケが耳を澄ます。|カチッ。少し遅れて、もう一度。|奥に何かある！|でも、この岩は硬すぎる。|割るより、響かせてみよう。|二つ目の石が歌いだした。
+chapter.3	お昼にしよう、ピッケ！|ピッケが選んだのは……|それ、青い水晶だよ！|形はそっくりだけどね。|今度はミナがひと口。|がりっ。……あれ？|こっちも水晶！？|ピッケの目が笑ってる。|本物は、ふたつに分けよう。|三角の石も仲間入り。
+chapter.4	昔、この坑道で迷ったの。|ランプの油が切れて。|真っ暗で、泣きそうだった。|その時、小さな光がひとつ。|カチッ、カチッ。|私の歩幅で止まってくれた。|出口に着いて振り向いたら、|ランプの主も迷子だった。|だから、一緒に帰ったんだ。|あの灯りは今も隣に。
+chapter.5	今夜は鉱山の星祭り！|扇に描いた小さな鉱山。|あの山と、同じ形でしょ？|ひとつ、ふたつ、川に星。|この音、覚えてる？|石が歌った、あのリズム。|橋でピッケが足を揺らす。|扇の上に、金色の大輪！|ねえ、花火はあっちだよ？|五つ目は、祭りの灯。
+chapter.6	岩の向こうで水の音。|ピッケ、ここだけ暖かいよ。|六つの石がぴたりとはまる。|真ん中だけが空っぽだ。|岩の隙間から、ふわり。|あっ、ゴーグルが真っ白！|曇ったところに、指先で……|星をひとつ、描いてみた。|あれ？ 岩にも同じ印。|あと一つで、扉が開く。
+chapter.7	ここ、二人だけの秘密ね。|天井から星のしずく。|その一粒が波紋を描く。|お湯に浮かぶ小さな灯り。|ピッケも少し休もうね。|手ぬぐい、似合ってるよ。|あの日の足音を思い出す。|ねえ、顔が見えなくなってる！|ゴーグルがまた真っ白。|指で描いた星だけ、残った。
+chapter.8	湯気が晴れた、その下に。|底の石に刻まれた七つの点。|ひとつずつ、指で結ぶ。|まるで夜空の星座みたい。|でも、上下が逆さまだ。|ピッケが首をかしげる。|水面に映ったゴーグル。|あの星が、ぴたりと重なる。|星図に細い道が浮かんだ。|続く先は、暗い坑道。
+chapter.9	星図を裏返してみよう。|見覚えのある曲がり角。|これは私が迷った道だ。|印は迷子を導く灯り。|星の線は帰り道だった。|あの日、立ち止まった場所。|ピッケが小さな灯りを置く。|今度は私が道しるべになる。|七つの光が一斉に走る。|遠くで町の鐘が鳴った。
+chapter.10	七つの石を夜空にかざす。|一軒、また一軒。|消えていた窓に灯りが戻る。|あの日の坑道の向こう側。|ふたりの町が、ここにある。|おかえり、鉱山ガイド。|おかえり、小さな灯り。|探していた宝物は、|一緒に帰れる場所だった。|また、ふたりで。
+chapter.11	今日はピッケが案内役。|行き先は、いつもの丘。|お弁当も持ってきた。|今日は四角いおにぎり！|これなら間違えないよね。|ピッケがそっと箱を開く。|中身は、四角い鉱石。|そっちが本物なの？|ミナは笑って腰を下ろした。|二人の休日は長い。
+chapter.12	風車の下に小さな手紙。|宛先は、星を灯した二人へ。|差出人の名前がない。|封を開くと、青い石。|そっと叩いて耳を澄ます。|カチッ、カチッ。|向こうに水があるんだ！|地図の端に新しい印。|今度は海の向こうまで。|手紙の返事は、旅のあと。
+chapter.13	夜空から、星がひとつ。|誰も見たことのない色。|ピッケがそっと拾い上げる。|小さな声が聞こえた。|……今、しゃべった！？|星の中に、小さな町。|窓の中から誰かが手を振る。|あれ、私たちだ！|二人はそっと手を振り返す。|幻の星は空へ帰った。
+story.hidden_spring	秘湯発見
+story.all_seven_stones	七つの鉱石が揃った！
+story.in_a_row	\s連目
+story.aim_right	右打ち »
+story.pikke	ピッケ
+story.mina	ミナ
+story.starlight_waltz	♪  星灯りの輪舞曲
+story.starlight_trail_finale	星脈の旅  ／  終章
+story.starlight_trail_field_notes	星脈の旅  ／  探検手帳
+story.hits	入賞\s
+story.paid	払出 ＋
+story.balls	\s玉
+story.journey_s_end	星脈の旅　完結
+story.10_wins_home_to_starlight	10 連達成　／　ただいま、星の街
+story.1_500_balls_rush_continues	＋1,500 玉   ・   星脈 RUSH 継続
+currency.must_be_an_integer_from	\sは1～2147483647の整数で指定してください:\s
+currency.must_be_true_or_false	\sは\strue\s/\sfalse\sを指定してください
+currency.deep_vein_unknown_section	[Deep\sVein]\s未知の設定セクション\s
+currency.deep_vein_unknown_setting	[Deep\sVein]\s未知の設定\s
+currency.needs_a_value	\sの値がありません
+currency.is_duplicated	\sが重複しています
+currency.economy_token_missing_or_invalid	[economy]token が未指定または不正
+currency.economy_currency_mode_must_be	[economy]currency_mode は single または denomination
+currency.invalid_or_duplicate_id_value	\sIDまたは額面が不正・重複:\s
+currency.currency_1_required	[currency]1 は必須です
+currency.must_be	\sは\s
+currency.times_a_whole_number	\sの整数倍にしてください
+currency.bet_allowed_invalid_or_duplicate	[bet]allowed\s未登録または重複:\s
+currency.bet_default_missing_from_allowed	[bet]default が allowed にありません
+currency.chips	チップ
+currency.economy_currency_name_exceeds_64	[economy]currency_name は64文字以内
+currency.chip_x1	チップ1枚
+currency.units	枚
+cues.early_flash	先バレ
+cues.rare_cues	先読みチャンス
+cues.win_lamp	一発告知
+cues.mina_s_hint	ミナ告知
+cues.more_rares	プレミアアップ
+cues.minimal	シンプル
+cues.red_flash_and_sound_on	入賞時に紅い光と専用音
+cues.fewer_colored_queued_gems	色付き保留を厳選
+cues.top_right_star_signals_a	右上の星が光れば大当り
+cues.mina_whispers_a_hint	ミナがそっと耳打ち
+cues.more_twists_and_rainbows	違和感と虹のカットが増加
+cues.skip_minor_hints	弱い予告を抑えて図柄に集中
+cues.red_flash_and_double_tone	紅い光と二連音
+cues.look_for_a_gold_gem	金色の保留に注目
+cues.watch_the_top_right_star	右上の星に注目
+cues.whisper_during_reach	リーチで耳打ち
+cues.rainbow_ore_appears	虹色の鉱石が出現
+cues.no_minor_cues	弱い予告を省略
+cues.cue_settings	演出カスタム
+cues.personal_applies_from_the_next	個人設定   /   次の入賞から反映
+cues.sound_on	音あり
+cues.light_only	光のみ
+cues.demo	試演
+cues.demo_no_records_or_payout	試演は記録・払出なし
+cues.odds_and_cost_stay_the	台の確率・掛金は変わりません
+cues.save_failed_session_only	保存できません。今回のみ有効
+cues.1_6_toggle_0_all	1〜6  切替    0  全OFF    C  閉じる
+cues.all_off	全OFF
+cues.close	閉じる
+cues.red_vein_early_flash	紅脈  /  先バレ
+cues.mina_our_secret	ミナ   /   ふたりの秘密
+cues.did_we_win	……当たった？
+cues.rainbow_vein	虹 脈 覚 醒
+play.practice_tokens	試遊用トークン
+play.how_to_play	遊技前のご案内
+play.click_fire_to_start_or	持ち玉の数と画面上の玉は連動していません。
+play.each_spin_costs	抽選の開始時に\s
+play.balls_when_the_draw_begins	\s玉を使用します。
+play.firing_is_free_click_push	止め打ちは不要ですので、ご安心ください。
+play.voice	ボイス
+play.effects	効果音
+play.sound	音量設定
+play.test	試聴
+play.mute	消音
+play.check_your_audio_output	音声出力を確認してください
+play.all_sound_muted	すべての音を消音中
+play.ball_sounds_use_the_effects	玉の音は効果音に含まれます
+play.save_failed_session_only	保存できないため今回のみ有効
+play.drag_to_adjust_auto_save	ドラッグで調整  /  自動保存
+play.unmute	消音解除
+play.mute_all	全消音
+play.reset	初期値
+play.close_esc	閉じる   [ Esc ]
+play.stats_i	データ  I
+play.practice	無料試遊
+play.session	遊技データ
+play.cues_c	カスタム  C
+play.practice_level	試遊\s\s/\s\s設定\s
+play.prizes_p	景品  P
+play.balls	持ち玉
+play.now	現在\s
+play.spins	\s回転
+play.paid	今回の払出 ＋
+play.balls_credited	\s玉を加算済み
+play.free_firing_pay_on_entry	発射無料  /  始動受付時に引き落とし
+play.net_balls	差玉
+play.total	所持合計
+play.tokens	所持トークン
+play.available	使用可能
+play.spent	累計投入
+play.balls_189	持ち玉\s
+play.room_for_change_needed	釣りの空き不足
+play.wrong_denomination	指定額面不足
+play.low_balance	残高不足
+play.gate	始動口
+play.next_spin	次の始動
+play.closed	閉鎖中
+play.1_spin	1\s回転\s\s\s
+play.balls_197	\s玉\s＝\s
+play.practice_return	試遊の精算額
+play.cash_out	精算で戻る枚数
+play.min	最低\s
+play.base	通常\s
+play.equiv	\s相当
+play.converted	玉の交換\s
+play.refund	\s枚\s＋\s返金\s
+play.tokens_205	\s枚
+play.also	残り\s
+play.balls_207	\s玉も交換対象
+play.upgrade_added_after_result	昇格分は決着後に表示
+play.active_win_added_separately	進行中の当たりは別途加算
+play.queued	保留\s
+play.refunded_at_exit	\s回分は精算時に返却
+play.no_queued_spins	未消化の保留なし
+play.power	発射強度
+play.auto_right	右打ち中
+play.low_drag_high	弱      ←  ドラッグ  →      強
+play.exit_practice	試遊を終了
+play.cash_out_217	精算して終了
+play.end_practice	試遊の精算
+play.cash_out_and_leave	精算の確認
+play.practice_only_your_inventory_will	試遊用のため、実際のアイテムは増減しません
+play.equivalent	\s相当\s\s\s/\s\s\s
+play.inventory_full_free_space_and	満杯時の未受取分は /deepveinclaim
+play.reserved	\s玉\s＋\s保留の玉\s
+play.unpaid	\s玉\s＋\s未払\s
+play.refund_225	\s＋\s保留の返金\s
+play.queued_base	未消化\s\s通常\s
+play.st	\s回\s\s\s/\s\s\sST\s
+play.spins_228	\s回\s\s\s\s\s\s
+play.spent_229	投入\s
+play.net	\s\s\s\s/\s\s\s\s収支\s
+play.shows_3_rounds_any_upgrade	表示は3R分まで。途中精算でも昇格当選分は加算します
+play.a_win_on_the_current	進行中の回転が当たりなら、その分も加算します
+play.remaining_bonus_rounds_are_included	残りのラウンド分も含めて精算します
+play.unused_st_spins_expire_when	終了すると残りの ST は引き継がれません
+play.resume	遊技に戻る
+play.confirm_exit	精算を確定
+play.esc_to_return	Esc で戻る
+play.esc_to_return_auto_cash	Esc で戻る    /    60秒後に自動精算
+spin.windmill_fields	風車の草原
+spin.sunset_harbor	夕暮れの港
+spin.crystal_cave	水晶洞窟
+spin.lava_mine	溶岩鉱山
+spin.moonlit_ruins	月影の遺跡
+spin.sky_citadel	天空の城塞
+spin.star_corridor	星脈回廊
+spin.break_the_rock	原石を砕け
+spin.catch_the_loot	宝を釣り上げろ
+spin.craft_a_sword	剣をクラフトせよ
+spin.minecart_leap	トロッコ大跳躍
+spin.sealed_canal	水路の封印
+spin.blazing_forge	灼熱の鍛冶場
+spin.mine_escape	廃坑からの脱出
+spin.storm_tower	雷塔の攻防
+spin.star_keys	星の鍵を揃えろ
+spin.sky_siege	空中要塞を撃て
+spin.abyss_guard	深淵の番人
+spin.star_core	星核覚醒
+spin.star_slash	一閃・星斬り
+spin.flash_strike	閃光の一撃
+spin.last_stand	最終防衛線
+spin.one_last_hit_to_open	最後の一撃で鉱脈を開け！
+spin.strike_when_the_rod_bends	竿がしなった瞬間を狙え！
+spin.craft_the_sword_of_light	素材を揃えて光の剣を作れ！
+spin.jump_the_broken_tracks	崩れた線路を飛び越えろ！
+spin.open_all_three_gates	３つの水門を開放せよ！
+spin.forge_a_starsteel_blade	星鉄の剣を鍛え上げろ！
+spin.outrun_the_lava	溶岩が迫る！ 出口まで走れ！
+spin.dodge_the_bolts_and_power	落雷を避けて避雷針を起動！
+spin.unlock_the_vault_with_three	３つの鍵で宝物庫を開け！
+spin.blast_the_island_s_core	魔導砲で浮遊島の中枢を貫け！
+spin.break_the_core_in_its	巨兵の胸のコアを破壊せよ！
+spin.unite_the_veins	すべての鉱脈をひとつに！
+spin.pierce_the_dark	闇を切り裂け！
+spin.aim_at_the_heart_of	光の中心に照準を合わせろ！
+spin.shield_the_star_vein	最後の盾で星脈を守れ！
+spin.lantern	ランタン予告
+spin.tremor	地層振動
+spin.meteors	流星群
+spin.vein_flash	鉱脈フラッシュ
+spin.gold_pick	黄金のツルハシ
+spin.rainbow_rift	虹色の亀裂
+spin.coal	石炭
+spin.iron	鉄
+spin.emerald	エメラルド
+spin.ruby	紅玉
+spin.gold	金
+spin.prism	虹晶
+spin.chips_x	チップ\s
+spin.fire_to_start_queue_spins	発射で始動  •  変動中も保留を追加できます
+spin.win	大当り  +
+spin.balls	玉\s\s\s
+spin.star_vein_rush	星脈RUSH
+spin.base_mode	通常へ
+spin.demo_over_back_to_play	試演終了  •  本編に戻りました
+spin.reach	ノーマルリーチ\s\s/\s\s
+spin.miss	ハズレ
+spin.rush_over	星脈RUSH\s終了\s\s•\s\s
+meter.counter	データカウンター
+meter.sample	サンプル
+meter.jackpot	大当り中
+meter.snapshot	取得時の記録
+meter.switch	\s切替
+meter.today	当日
+meter.yesterday	前日
+meter.2_days_ago	前々日
+meter.lifetime	生涯累計
+meter.all_time	全期間
+meter.closing_count	終了時の回転
+meter.count	現在回転
+meter.spins	総回転
+meter.base_spins	通常回転
+meter.first_wins	初当たり
+meter.wins	総当たり
+meter.streak	現在の連数
+meter.best_run	最高連数
+meter.rush_wins	RUSH当たり
+meter.marks_a_minimum_from_older	＋ は旧記録から確認できる最小回転数
+meter.spins_since_the_last_win	営業終了時点の当たり後の回転数
+meter.spins_since_last_win_or	前回の大当り・当日リセットからの回転数（ST含む）
+meter.no_history	履歴なし
+meter.last	直近\s
+meter.no_records_for_this_day	この営業日の記録はありません
+meter.records_begin_with_the_first	最初の変動が始まると記録されます
+meter.history	←\s\s→\s\s\s履歴切替\s\s\s\s\s\s/\s\s\s\s\s\s
+meter.includes_records_before_today_s	当日リセット前の記録も含みます
+meter.payouts_count_on_the_day	変動開始日の差玉に払出を含めます
+meter.g_live_stats	G  本編の記録
+meter.g_sample	G  サンプル
+meter.esc_close	Esc   閉じる
+mina.classic_reach	いつものリーチ
+mina.silent_tunnel	返事のない坑道
+mina.a_laugh_at_the_start	始動の笑い声
+mina.a_whisper	耳元のひとこと
+mina.too_soon	先に祝っちゃった！
+mina.pikke_speaks	ピッケの第一声
+mina.lost_reach	消えたリーチ
+mina.chance	チャンス発展
+mina.hot_chance	激アツ発展
+trade.mina_poster	ミナのポスター
+trade.pikke_plush	ピッケのぬいぐるみ
+trade.mini_cabinet	鉱脈覚醒ミニチュア
+trade.collected	受け取りました
+trade.longer_streak_required	連チャン記録が足りません
+trade.already_collected	受け取り済みです
+trade.insufficient_funds	残高が足りません
+trade.free_inventory_space	持ち物に空きを作ってください
+trade.service_paused	受け付けを休止中です
+trade.reopen_the_exchange	交換所を開き直してください
+trade.base_chips	\s単位
+trade.vein_tokens	鉱脈トークン
+trade.gold_ingot	金インゴット
+trade.diamond	ダイヤモンド
+trade.paused	特典休止中
+trade.need	あと\s
+trade.more_wins	\s連で解放
+trade.free_claim	初回無料   ・   受け取る
+trade.claimed	受取済み   ✓
+trade.star_vein_exchange	星脈景品交換所
+trade.demo	試演専用
+trade.available	使用可能\s\s
+trade.total	所持\s\s\s
+trade.win_streaks	連チャン実績
+trade.claim_each_prize_once	各景品を一度だけ受け取れます
+trade.best	自己最高\s\s\s
+trade.wins	\s連
+trade.chip_trade	通常換算で交換
+trade.trade_tokens	トークン交換
+trade.base_chips_only_if_change	価格は通常チップ換算（両替OFFは通常のみ）
+trade.choose_a_prize_to_see	景品を選んで支払額を確認
+trade.trades_paused	通常交換は休止中です
+trade.trade	交換へ  ▶
+trade.demo_balance_only_no_inventory	試演用の残高です。所持品や実績は変わりません
+trade.select_1_6_confirm_enter	選択  1 ～ 6    /    確定  Enter    /    戻る  Esc
+trade.checking	確認中…
+trade.claim_reward	初回特典の受け取り
+trade.confirm_trade	交換の確認
+trade.demo_complete	試演成功
+trade.trade_complete	交換完了
+trade.first_claim_free	初回特典   ・   支払い  0 枚
+trade.cost	支払い\s\s
+trade.left	\s\s\s\s/\s\s\s\s残り\s\s
+trade.available_382	\s\s\s\s/\s\s\s\s使用可能\s\s
+trade.back	戻る
+trade.pending	処理中
+trade.claim	受け取る
+trade.trade_386	交換する
+trade.back_to_list	一覧へ戻る
+trade.demo_only_no_actual_trade	試演用   /   実際の交換は行いません
+screen.click_to_fire	クリックで発射
+screen.win	大当り  ＋
+screen.missing_defaults	初期設定がありません
+screen.classic_reach	ノーマルリーチ
+screen.sp_miss	SP ハズレ
+screen.comeback_win	復活大当り
+screen.rainbow_gem	虹保留・プレミア
+screen.upgrade_to_7	７図柄へ昇格
+screen.last_stand_loss	最終防衛線・敗北
+screen.last_stand_rally	最終防衛線・逆転
+screen.demo	試 演
+screen.base	通 常
+screen.spins	回転
+screen.wins	大当り
+screen.paid	総払出
+screen.queue	保留
+screen.base_queue	通常保留\s
+screen.demo_esc_to_resume	演出試演中   /   Esc で本編に復帰
+screen.spinning	変動中
+screen.stage_change	ステージチェンジ
+screen.respin	再始動 ×
+screen.respin_sequence	疑似連続予告
+screen.reach	リーチ！
+screen.crest_drop	役物作動！
+screen.comeback	復活！
+screen.win_counting_rounds	大当り！  ラウンド判定中
+screen.reels_stopped	図柄停止  •  …？
+screen.rainbow_4_guaranteed_win	虹の疑似連 ×4   /   大当り確定！
+screen.respin_417	再始動  ×
+screen.final_strike	勝負の一撃！
+screen.center_reel_stopping	中央図柄が停止します
+screen.center_reel_slowing_down	中央図柄が減速中
+screen.watch_the_middle	中央図柄に異変…
+screen.demo_over_returning_to_play	試演終了   /   本編に戻ります
+screen.win_423	大当り！\s\s
+screen.match	\s図柄揃い
+screen.respin_watch_the_center	再始動！  中央の図柄に注目
+screen.button_triggered	ボタン作動！
+screen.push_for_the_result	ボタンで決着！
+screen.cut_in	\s\s\s/\s\s\sカットイン
+screen.both_sides_show	左右が\s
+screen.watch_the_middle_430	\sで揃った！\s\s\s中央に注目
+screen.rush_over_back_to_base	星脈RUSH 終了   /   通常モードへ
+screen.star_vein_rush_12_st	星脈RUSH   /   ST 12回
+screen.gem_changed_watch_the_queue	保留変化！  次の鉱石に注目
+screen.aim_right_automatic_no_input	自動右打ち   /   ハンドル操作は不要です
+screen.10_rounds_play_resumes_at	10R昇格！  4Rから自動で再開します
+screen.3_rounds_rush_starts	3R終了  /  星脈RUSHへ
+screen.3_rounds_back_to_base	3R終了  /  通常へ
+screen.push_for_the_result_438	PUSHで決着！
+screen.3_rounds_done_chance_for	3R終了  /  10R昇格チャレンジ
+screen.land_in_v_for_7	3R終了   ／   原石がVに入れば＋7R
+screen.push_to_drop_auto_drop	PUSHで放出   ／   時間切れで自動放出
+screen.450_balls_secured_go_for	450玉 獲得済み   ／   金のVを狙え！
+screen.one_more_stone_beyond_the	あと１石   ／   湯気の向こうへ
+screen.auto_aim_right_15_balls	右打ち中   /   右の大入賞口で ＋15 玉
+screen.payout	払出完了   ＋
+screen.upgraded_to_7	７図柄へ昇格！
+screen.click_to_fire_or_stop	クリックで発射・停止   /   中央を狙おう
+screen.paid_448	今回の払出   ＋
+screen.exact_chip_value_required	指定額面のチップが不足しています
+screen.low_balance_restock_currency	残高不足   /   通貨を補充してください
+screen.demo_esc_to_return	試演中  /  Esc で戻る
+screen.wins_left	\s連\s\s\s残り\s
+screen.spins_453	\s回
+screen.flash_on	先バレ ON
+screen.demo_455	試演中
+screen.stop	停 止
+screen.fire	発 射
+screen.ready	入賞待機
+screen.queue_459	保留追加
+screen.scenes	演出図鑑
+screen.level	台設定
+screen.end_demo	試演終了
+screen.firing	発射中
+screen.stopped	停止中
+screen.no_audio	音声 ×
+screen.muted	消音中
+screen.sound	音量
+screen.free	空 席
+screen.busy	遊技中
+screen.spins_470	回
+screen.have	所持\s
+screen.x1	\s1枚
+screen.cost	掛金\s
+screen.1_spin	1 回転
+screen.watch	観戦
+screen.tokens	トークン
+screen.low	不足
+screen.next_spin	次の入賞
+screen.auto_right	右打ち  AUTO
+screen.auto_aim_right	自動で右打ち
+screen.upgrade	昇格判定
+screen.album_g	星祭り・図鑑 G
+screen.preview	通常試演
+screen.see_win	成功を見る
+screen.see_loss	失敗を見る
+screen.voices_n	声と違和感  N
+screen.change_scenery_while_idle_in	通常時の待機中に背景を変更できます
+screen.sound_cues_silent_tunnel	聴き比べ　／　返事のない坑道
+screen.try_1_first_watch_when	まず 1 で、右の図柄が止まる瞬間を覚えよう。
+screen.now_try_2_follow_pikke	次は 2 。ピッケのランプが照らした先に注目！
+screen.2_7_only_appear_on	2 ～ 7 は当選限定。8 と 9 はハズレもあります。
+screen.number_keys_preview_c_tabs	数字キーで試演   /   C でタブ切替   /   Esc で戻る
+screen.special	特別
+screen.low_sp	弱SP
+screen.cue_settings_c	演出カスタム  C
+screen.all_sounds	全音声\s\s
+screen.compare_outcomes_follow_the_same	決着比較   /   同じ５図柄で、リーチから停止までを再生
+screen.demo_only_star_core_always	比較用の演出です。通常の抽選では星核覚醒は成功確定です。
+screen.c_tabs_arrows_select_enter	C でタブ切替    /    矢印で選択    /    Enter で再生    /    Esc で戻る
+screen.rainbow_4_blackout_r	虹×4 ＋ プチュン  [ R ]
+screen.3r_auto_aim_t	3R ＋ 右打ち  [ T ]
+screen.upgrade_win_u	昇格成功  [ U ]
+screen.miss_to_base_i	昇格失敗・通常へ  [ I ]
+screen.miss_to_rush_o	昇格失敗・RUSHへ  [ O ]
+screen.big_bonus_b	ビッグボーナス  [ B ]
+screen.audio_l_voice	音量設定\s\s\s[\sL\s]\s\s\s\s\s\s\s\sボイス\s\s
+screen.effects	%\s\s\s\s\s\s効果音\s\s
+screen.practice_settings	試遊設定
+screen.preview_mina_s_voice	ミナの声を試聴
+screen.p_next_line	P\s\s次の声\s\s\s\s
+screen.base_1	通常 1/
+screen._512	\s・\s
+screen.spins_513	回\s\s\s\s\s\s/\s\s\s\s\s\s
+screen.number_keys_also_select_a	数字キーでも設定を選択できます
+screen.stop_firing_in_base_mode	通常時に発射を止め、盤面と保留が空になると変更できます
+screen.click_to_fire_or_stop_516	発射・停止はクリック。右のバーをドラッグして調整。最大４保留。
+screen.triple_7_starts_rush_each	７揃いはRUSH突入。RUSH中の大当りで残り回数が12に戻ります。
+screen.push_is_optional_it_never	PUSHは演出用です。押さなくても結果は変わりません。
+screen.esc_back_d_scenes_a	Esc で戻る    /    D 演出図鑑    /    A 自動    /    X 速度    /    M 消音
+screen.match_520	中央に\s\s
+screen.in_the_center_to_win	\s\sが止まれば大当り
+screen.target	狙い\s\s
+screen.stop_523	\s\s\s\s\s/\s\s\s\s\s停止\s\s
+screen.reels_stop	図柄停止
+screen.respin_525	再始動！
+screen.comeback_526	復 活 ！
+screen.respin_527	再始動
+screen.win_guaranteed	大当り確定！
+screen.jackpot	大 当 り
+screen.mina_mine_guide	鉱山ガイド  ミナ
+screen.pikke_my_pal	相棒のピッケ
+screen.the_last_vein	最後の鉱脈
+screen.i_m_mina_your_mine	私、鉱山ガイドのミナっていうんだ。
+screen.the_entrance_is_under_that	あの風車の下に、入り口があるよ！
+screen.yes_a_treasure_map	やった、宝の地図だ！
+screen.hear_those_crystals_sing	ねえ、聞こえる？ 水晶の音。
+screen.watch_your_step	足元、気をつけてね。
+screen.moonlight_opens_the_door	月の光で、扉が開くんだ！
+screen.wow_a_castle_above_the	うわあ、雲の上にお城がある！
+screen.let_s_gather_the_star	星のかけら、一緒に集めよっ！
+screen.meet_my_partner_pikke	この子はピッケ、私の相棒だよ！
+screen.one_more_push_let_s	あと少し、最後まで一緒に掘ろう！
+screen.she_loves_glowing_ore_and	光る鉱石が大好き。夢は星の鉱脈を見つけること。
+screen.the_blades_cast_a_shadow	羽根の影が指す先に、古い坑道の入口がある。
+screen.at_low_tide_the_tracks	干潮の一時間だけ、海底へ続く線路が現れる。
+screen.seven_crystals_sing_and_a	七色の結晶が鳴り合うと、隠れた道が光る。
+screen.the_lava_cart_still_has	溶岩を渡るトロッコは、ブレーキが壊れたまま。
+screen.line_up_the_carved_crescent	石柱に彫られた三日月を満月に重ねてみよう。
+screen.star_stones_deep_below_power	雲の上にそびえる城。その動力は地下の星の石。
+screen.starlight_links_the_seven_ores	七つの鉱石をつなぐ、星の光でできた回廊。
+screen.this_little_mining_robot_once	迷子のミナを助けた、小さな採掘ロボット。
+screen.together_to_the_very_last	最後のひと掘りまで、ふたりの冒険は続く。
+screen.friends	仲間図鑑
+screen.mina_s_field_notes	ミナの探検手帳
+screen.we_search_the_beach_at	ピッケと二人、干潮の浜へ地図を探しに。
+screen.the_first_stone_was_in	地図の箱で、最初の一石を見つけた！
+screen.mine_wraith	坑道の亡者
+screen.crimson_boar	紅蓮の猪武者
+screen.amethyst_dragon	紫晶竜
+screen.bonus	ボーナス
+screen.big_bonus	ビッグボーナス
+screen.super_big_bonus	スーパービッグボーナス
+screen.auto_aim_right_563	右打ちしてね！
+screen.10r_rush_resume_at_round	10R  ＋  星脈RUSH   /   4Rから再開
+screen.10r_rush	10R  ＋  星脈RUSH
+screen.3r_rush	3R  ＋  星脈RUSH
+screen.3r_bonus	3R  ボーナス
+screen.target_the_bonus_gate	大入賞口を狙え！
+screen.aim_right_automatically_no_input	自動で右打ちします   /   操作は不要です
+screen.10r_challenge	10R 昇格チャレンジ
+screen.win_7_extra_rounds	勝利で残り７ラウンドを獲得！
+screen.give_it_your_all	渾身の一撃！
+screen.win_for_10r	撃破で10R！
+screen.click_space_auto_at_zero	クリック  /  SPACE    時間切れで自動発動
+screen.win_10_rounds	勝利！  10R昇格
+screen.7_rounds_rush_secured	＋７ラウンド   /   星脈RUSH 確定！
+screen.defeat	撃破ならず…
+screen.3r_450_balls_rush_starts	3R終了  ＋450玉   /   星脈RUSH 突入！
+screen.3r_450_balls_back_to	3R終了  ＋450玉   /   通常へ戻ります
+screen.into_the_depths	深層突入
+screen.level_up	発 展
+screen.break_through	限界突破！
+screen.you_can_do_it	いけるぞ！
+screen.strike	一 撃 !
+screen.go	発動！
+screen.space_click_auto_at_zero	SPACE  /  クリック   •   時間切れで自動発動
+screen.upgrade_to_7_587	７ 昇 格
+screen.super_bonus	超鉱脈 BONUS
+screen.vein_bonus	鉱脈 BONUS
+screen.payout_complete	払出完了
+screen.rush_continues	RUSH 継続
+screen.star_vein_rush	星脈 RUSH
+screen.st_12_spins	ST  12 回
+screen.rush_over	RUSH 終了
+screen.vein_found	鉱脈発見
+screen.big_catch	大物！
+screen.done	完成！
+screen.landed	着地成功
+screen.open	開 放
+screen.forged	鍛造成功
+screen.safe	生 還
+screen.online	起動成功
+screen.unlocked	解 錠
+screen.defeated	撃 破
+screen.core_broken	コア破壊
+screen.awaken	覚 醒
+screen.clean_cut	一刀両断
+screen.direct_hit	直 撃
+screen.defended	防衛成功
+screen.solid_rock	岩盤に阻まれた
+screen.line_snapped	糸が切れた
+screen.materials_broke	素材が砕けた
+screen.jump_fell_short	対岸に届かず
+screen.gate_closed	最後の水門が閉じた
+screen.blade_broke	刀身が折れた
+screen.exit_blocked	出口をふさがれた
+screen.rod_broken	避雷針が壊れた
+screen.key_snapped	最後の鍵が折れた
+screen.shot_blocked	砲撃を防がれた
+screen.sword_deflected	剣を弾かれた
+screen.core_scattered	星核が散った
+screen.slash_blocked	斬撃を防がれた
+screen.off_target	照準が外れた
+screen.shield_shattered	盾が砕けた
+screen.success	成 功
+screen.miss	失 敗
+screen.success_matching_reels	成功！  図柄揃いへ
+screen.miss_watch_the_center	失敗  •  中央の図柄に注目
+title.deep_vein_v	鉱脈覚醒 / Deep Vein   v
+title.wins	大当り\s
+title.run	連\s
+cabinet.deep_vein_counter	鉱脈覚醒  /  データカウンター
+cabinet.deep_vein_manage_cabinet	鉱脈覚醒   /   台の管理
+cabinet.level	設定\s\s
+cabinet.base_1	\s\s\s\s｜\s\s\s\s通常時\s\s1\s/\s
+cabinet.check_currency_settings	通貨設定を確認してください
+cabinet.6migrated	§6移行後\s\s
+cabinet.cost	掛け金\s\s
+cabinet.spin	\s/\s回転\s\s\s▶
+cabinet.cpress_again_to_clear_today	§c再度押して当日分を消去（累計は保持）
+cabinet.breset_today	§b当日分をリセット\s\s\s
+cabinet.cpress_again_to_confirm_removal	§cもう一度押して撤去を確定
+cabinet.6remove_cabinet	§6台を撤去
+cabinet.balls_spin_3r	\s玉\s/\s回転\s\s\s\s3R\s\s×
+cabinet.exchange	\s｜\s景品交換\s
+cabinet.cost_646	\s\s支払\s
+cabinet.ini_error	INI エラー
+cabinet.deep_vein_payments_disabled_check	[Deep\sVein]\sconfig/deepvein.ini\s決済停止:\s
+cabinet.deep_vein	鉱脈覚醒\s\s｜\s\s
+cabinet.star_vein_rush_10_wins	✦ 星脈RUSH  10連達成！  ✦
+cabinet.seat_taken_wait_for_the	ほかのプレイヤーが遊技中です
+cabinet.only_the_cabinet_owner_can	この台を管理できるのは設置者だけです
+cabinet.check_deepvein_ini_on_the	サーバーの deepvein.ini を確認してください
+cabinet.check_permissions_and_settings_then	設定の変更または権限を確認し、開き直してください
+cabinet.invalid_currency_settings	通貨設定が無効です
+cabinet.day_or_records_changed_nothing	営業日または記録が変わりました。リセットは行っていません
+cabinet.today_reset_earlier_days_and	当日分をリセットしました。前日・前々日と生涯累計は維持されます
+cabinet.cabinet_retrieved	台を回収しました
+cabinet.free_inventory_space_for_change	お釣りの空きが足りません
+cabinet.exact_denomination_required	指定額面が不足しています
+cabinet.wins_claim_b	連達成！ §b
+cabinet.fat_the_exchange	\s§fを景品交換所で受け取れます
+cabinet.cash_out	\s｜\s精算換算\s
+cabinet.base	（通常\s
+cabinet.equivalent	\s相当）
+cabinet.spent	\s\s投入\s
+cabinet.net	\s\s収支\s
+cabinet.received_incl_prior_claims	\s\s今回受取（前回分含む）\s
+cabinet.pending	\s\s未受取\s
+cabinet.deep_vein_670	鉱脈覚醒\s｜\s
+cabinet.free_space_and_use_deepveinclaim	\s\s空きを作って\s/deepveinclaim
+cabinet.old_cost	\s旧掛け金\s
+cabinet.currency_or_stake_changed_using	\s(通貨変更または許可外のため最小額へ移行)
+cabinet.check_owner_setting_key_and	設置者・設定変更キー・空席を確認してください
+cabinet.clear_one_block_above_and	上の1マスを空けてから再度お試しください
+cabinet.upgraded_to_a_two_block	2段筐体に更新しました
+cabinet.placed_right_click_to_play	設置完了  ｜  右クリックで遊技  ・  設定変更キーで管理
+cabinet.invalid_duplicate_unstackable_or_reserved	\s未登録・重複・スタック不可・予約済み:\s
+cabinet.deep_vein_transactions	鉱脈覚醒\s｜\s取引履歴\s
+cabinet.newest_first_original_amounts	件（新しい順・金額は取引時点）
+cabinet.cash_out_before_claiming	精算後に受け取れます
+cabinet.claimed	\s｜\s未受取から受取\s
+cabinet.left	\s／\s残り\s
+cabinet.received	\s\s受取\s
+cabinet.pending_685	\s／\s未受取\s
+cabinet.other_currency_pending_restore_original	\s\s別通貨の未受取あり（元の通貨設定で受取）
+voice.0	私、鉱山ガイドのミナっていうんだ。
+voice.1	あの風車の下に、入り口があるよ！
+voice.2	やった、宝の地図だ！
+voice.3	ねえ、聞こえる？ 水晶の音。
+voice.4	足元、気をつけてね。
+voice.5	月の光で、扉が開くんだ！
+voice.6	うわあ、雲の上にお城がある！
+voice.7	星のかけら、一緒に集めよっ！
+voice.8	この子はピッケ、私の相棒だよ！
+voice.9	あと少し、最後まで一緒に掘ろう！
+voice.10	ボーナス！
+voice.11	ビッグボーナス！
+voice.12	スーパービッグボーナス！
+voice.13	右打ちしてね！
+voice.14	リーチ！
+voice.15	リーチ！
+voice.16	リーチ！
+voice.17	リーチっ！
+voice.18	チャンスだよ！
+voice.19	チャンス！
+voice.20	いけるよ！
+voice.21	これ、すっごいのが来るかも！
+voice.22	激アツだよ！
+voice.23	うわっ、金の鉱脈だ！
+voice.24	まだまだぁ！
+voice.25	もういっかい！
+voice.26	もっと掘ろう！
+voice.27	まだ終わらないよ！
+voice.28	あれ？ この色って……！
+voice.29	赤く光った！
+voice.30	すごい鉱脈、見つけちゃった！
+voice.31	まぶしいっ！
+voice.32	奥に何かいるよ。
+voice.33	ピッケ、照らして！
+voice.34	この先だよ！
+voice.35	今だよ、押して！
+voice.36	押して！
+voice.37	せーのっ！
+voice.38	諦めるのはまだ早いよ！
+voice.39	私が、もう一回！
+voice.40	ここからが本番だよ！
+voice.41	星脈ラッシュ！
+voice.42	お願い、もう一回！
+voice.43	あと三回！
+voice.44	この一撃に、全部懸ける！
+voice.45	最後だよ！
+voice.46	この一球で、運命が決まるよ！
+voice.47	一緒に勝とう！
+voice.48	まだ掘れるよ！
+voice.49	やった！ 昇格！
+voice.50	ふふっ！
+voice.51	……当たった？
+voice.52	おめでとう！
+voice.53	アタリ、発見！
+voice.54	……聞こえた？
+voice.55	うん、聞こえた！
+voice.56	耳をすまして。石が歌ってる。
+voice.57	ピッケ、それ、おにぎりじゃないよ！
+voice.58	コレ、オイシイ？
+voice.59	あの日、私を見つけてくれたんだ。
+voice.60	どうかな？　星祭りの晴れ着だよ！
+voice.61	あと一つ、足りないみたい……
+voice.62	ね、ここに星を描いちゃおう！
+voice.63	……今日くらい、採掘はお休みにしよっか。
+voice.64	あははっ、ピッケ、前、見えてる？
+voice.65	待って。お湯の底に、星が見えるよ。
+voice.66	星脈って、みんなの帰り道だったんだ。
+voice.67	おかえり、ピッケ。ただいま、私たちの町！
+voice.68	次はどこまで、掘りに行こうか？
+unit.token	\s枚
+unit.ball	\s玉
+unit.spin	\s回転
+unit.win	\s連
+unit.chip	\s単位
+price.single	%s 枚
+price.multi	×%sチップ %s 枚
+card.play	遊技中
+card.reach	リーチ
+card.win	大当り
+card.rush	星脈RUSH
+screen.spin	回
+trade.more_win	\s連で解放
