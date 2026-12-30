@@ -53,3 +53,7 @@ git status --short
 Actions の Build から Run workflow で main と対象を選択します。all では全環境を検証します。成果物を展開し、SHA256SUMS の各値を sha256sum -c または PowerShell の Get-FileHash で照合します。手動実行ではリリースを作りません。
 
 将来、作者がバージョンを決定して全試験を確認した時点で、検証済みコミットに vX.Y.Z 形式のタグを付け、そのタグだけを push します。全対象が成功するとドラフトを作成します。既存タグの付け直しや既存リリースの上書きは行いません。作者が対応版、更新時の注意、設定の変更点、既知の問題、導入先、ファイル名、チェックサムを確認し、必要な修正を終えてから公開を判断します。
+
+## Translation
+
+Run `python tools/languages.py` before refreshing the manifest. For a new locale, copy `common/src/main/resources/vein/lang/en_us.tsv` and `src/main/resources/assets/deepvein/lang/en_us.json`. Keep keys, format arguments and the ten story beats per chapter. Use `\s` for spaces at the edges. Map each voice ID to the existing timed line. Do not edit timing or audio. Add the locale to Lang, Desktop selection and the language checker. Check both long and short labels in the client and regenerate resource hashes. English is the fallback.

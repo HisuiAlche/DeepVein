@@ -8,6 +8,8 @@
 
 Follow Mina, a mine guide, and her companion Pikke into Star Vein RUSH in this pachinko mod for Minecraft Java Edition. Press **J** to try it for free, then place cabinets in your world to build your own hall.
 
+For in-game entertainment only. No real-money wagering or cash redemption is intended.
+
 ## Download and install
 
 The first public release is in preparation. Once available, choose the JAR matching **both** your Minecraft version and loader under **Assets** on [GitHub Releases](https://github.com/HisuiAlche/DeepVein/releases). The source ZIP cannot be loaded as a mod.
@@ -41,7 +43,7 @@ Toggle the launcher at the bottom right and adjust the power slider. When the ou
 
 ![The live playfield with firing power and balance on the right](docs/images/play.jpg)
 
-A three-round bonus can grow into ten rounds. Follow the ball around the draw bowl to see where it lands. You can revisit individual sequences in the practice guide.
+A three-round bonus can grow into ten rounds. In the V bowl, click **PUSH** or wait for the countdown. Landing in V adds seven rounds. Follow the ball around the draw bowl to see where it lands. You can revisit individual sequences in the practice guide.
 
 ![The ball approaches a V pocket in the draw bowl during a practice replay](docs/images/bowl.jpg)
 
@@ -83,15 +85,21 @@ Press **Esc** to review your return and confirm settlement. A spin costs 75 ball
 
 **Desktop practice** runs separately on Java 17. Extract the entire ZIP and open `Play.cmd` on Windows or run `java -jar <included JAR name>` elsewhere. Practice leaves your Minecraft inventory untouched. Keep the Desktop JAR out of `mods`.
 
+### Language and updates
+
+Choose Japanese in Minecraft for Japanese text. Other languages use English. Each spectator sees cabinet status in their own language. Mina speaks Japanese with translated subtitles. Desktop starts in the system language when supported. The **日本語** and **English** buttons at the top save your choice.
+
+Before updating a beta, cash out all players and collect pending items. Back up the world and configuration together. Stop the game and server and replace the old JAR with one new file for the same game and loader on both sides. Extract Desktop into a new folder. Moving worlds between Minecraft versions is untested.
+
 ## Test coverage and limitations
 
-- The game interface and voices are primarily in Japanese. Footage was captured on Forge 1.20.1. Replays do not represent the frequency of winning in normal play.
-- Three clients connected locally on each target. Two active cabinets, spectating and settlement were tested on Forge 1.20.1. Equivalent gameplay on NeoForge and large groups over the internet remain unverified.
+- Some logos and the recorded interface contain Japanese. Footage was captured on Forge 1.20.1. Replays do not represent the frequency of winning in normal play.
+- Three clients connected locally on each target. Spectators see a status card and the counter. Individual rounds, controls and the player’s full screen are private. Large public servers are untested.
 - During capture, two clients timed out when all three launched together on one PC. Staggering startup worked. [Playtest notes](docs/PLAYTEST.md)
 
 ## Issues and contributions
 
-When [reporting a bug](https://github.com/HisuiAlche/DeepVein/issues), include the mod, Minecraft and loader versions, play environment, reproduction steps, expected and actual results. Remove private information from logs. Forks are welcome. Pull requests generally cover bug fixes. Discuss features in an issue first.
+When [reporting a bug](https://github.com/HisuiAlche/DeepVein/issues), include the mod, Minecraft and loader versions, play environment, reproduction steps, expected and actual results. Remove private information from logs. Forks are welcome. As a rule, we accept pull requests for bug fixes only. Discuss features in an issue first.
 
 [Contributing](CONTRIBUTING.md) · [Build and tests](docs/BUILD.md)
 

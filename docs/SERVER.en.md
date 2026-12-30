@@ -53,3 +53,7 @@ default=1
 Include denomination 1. Use distinct item IDs and make each higher denomination a multiple of the previous one. Auto exchange gives change. With it disabled, play requires the exact denomination and regular offers use units of one.
 
 Before switching currency, settle every cabinet, resolve pending claims, stop the server and back up the configuration and world together. Missing currency registrations suspend payments. Check the logs and restore the original currency configuration to recover claims in another currency. A changed currency scheme or a disallowed saved stake resets a cabinet to the minimum stake.
+
+## Language and maintenance
+
+Each client selects its own language. Keep option names, values and item IDs unchanged. Choose a currency name your players can read. For access errors, check the seat, owner, settings key in the main hand and clearance above the cabinet. If payments stop, correct the option identified in the startup log and restart. Collect pending balances under the original currency settings. Back up the world and configuration together before updating or changing currency.
