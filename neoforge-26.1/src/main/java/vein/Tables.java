@@ -94,6 +94,11 @@ final class Tables {
         @Override public void handleUpdateTag(net.minecraft.world.level.storage.ValueInput n){
             visibleWins=n.getIntOr("Hits",0);visibleChain=n.getIntOr("Chain",0);visibleGap=n.getIntOr("Gap",0);
         }
+        @Override public void onDataPacket(net.minecraft.network.Connection connection,
+                                           net.minecraft.world.level.storage.ValueInput input){
+            // Live packets contain only the public display, just like the initial chunk tag.
+            handleUpdateTag(input);
+        }
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
         @Override public void onLoad(){
             super.onLoad();

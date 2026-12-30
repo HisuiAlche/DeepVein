@@ -24,7 +24,16 @@ public class HallGame {
         r.power(true);
         t.assertTrue(l.getBlockState(lamp).getValue(BlockStateProperties.LIT),"redstone lamp");
         t.assertTrue(l.getBestNeighborSignal(lamp.above())==15,"top output");
-        r.hall.dirty=r::saveHistory;r.hall.begin(false,75);r.hall.hit(false,1);r.hall.credit(450);r.sync();
+        var client=new Tables.Record(b,s);
+        client.handleUpdateTag(GameSuite.read(t,r.getUpdateTag(l.registryAccess())));
+        t.assertTrue(client.visibleGap==0&&client.visibleWins==0,"initial display");
+        r.hall.dirty=r::saveHistory;r.hall.begin(false,75);r.sync();
+        client.onDataPacket(null,GameSuite.read(t,r.getUpdateTag(l.registryAccess())));
+        t.assertTrue(client.visibleGap==1&&client.visibleWins==0,"live spin update");
+        r.hall.hit(false,1);r.hall.credit(450);r.sync();
+        client.onDataPacket(null,GameSuite.read(t,r.getUpdateTag(l.registryAccess())));
+        t.assertTrue(client.visibleGap==0&&client.visibleWins==1&&client.visibleChain==1,"live win update");
+        t.assertTrue(client.hall.spins==0&&client.owner==null,"only public counter values");
         var copy=new Tables.Record(b,s);copy.loadWithComponents(GameSuite.read(t,r.saveWithoutMetadata(t.getLevel().registryAccess())));
         t.assertTrue(!copy.output&&copy.hall.net==375&&copy.hall.current==0&&copy.hall.best==1,"persist");
         r.power(false);
