@@ -75,6 +75,9 @@ def verify(target, jar=None, tracked=False):
                 raise SystemExit(f'Corrupt or duplicate entry in {jar}')
             if any(p.endswith(('Game.class','GameSuite.class','SmokeClient.class')) for p in z.namelist()):
                 raise SystemExit('Test code found in production JAR')
+            if any(p.startswith(('vein/Capture.', 'vein/Capture$', 'docs/images/', 'tools/press/'))
+                   or p.lower().endswith(('.mp4', '.mov', '.webm', '.gif')) for p in z.namelist()):
+                raise SystemExit('Capture tools or promotional media found in production JAR')
             if target == 'desktop':
                 data = z.read('META-INF/MANIFEST.MF')
                 if ('Implementation-Version: ' + release).encode() not in data.splitlines():

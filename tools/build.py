@@ -1,6 +1,7 @@
 """Desktop build. Use ForgeGradle for the full Forge release."""
 from pathlib import Path
 from resources import verify, version
+from package_readme import render
 import argparse, subprocess, tempfile, os
 from zipfile import ZipFile, ZIP_DEFLATED
 root=Path(__file__).resolve().parents[1]
@@ -53,8 +54,7 @@ def build(a,work):
             for name in ['LICENSE','THIRD_PARTY.md','CHANGELOG.md']:
                 z.write(root/name,name)
             for name in ['README.md','README.en.md']:
-                text=(root/name).read_text(encoding='utf8')
-                z.writestr(name,text.replace('\n',f'\nDeep Vein {v}\n',1))
+                z.writestr(name,render(name))
             z.writestr('VERSION.txt',v+'\n')
             z.write(root/'docs/BUILD.md','docs/BUILD.md')
 if __name__=='__main__':

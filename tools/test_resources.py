@@ -41,6 +41,16 @@ class RequiredResources(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, 'Changed resource'):
             resources.verify('desktop')
 
+    def test_press_files_are_excluded(self):
+        self.path.write_bytes(b'original')
+        jar = self.root / 'press.jar'
+        for entry in ('vein/Capture.class', 'docs/images/play.jpg', 'trailer.mp4'):
+            with self.subTest(entry=entry):
+                with ZipFile(jar, 'w') as z:
+                    z.writestr(entry, b'capture')
+                with self.assertRaisesRegex(SystemExit, 'Capture tools'):
+                    resources.verify('desktop', jar)
+
     def test_omitted_from_archive(self):
         self.path.write_bytes(b'original')
         jar = self.root / 'missing.jar'
