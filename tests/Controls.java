@@ -7,6 +7,21 @@ import javax.imageio.ImageIO;
 public class Controls {
     static void ok(boolean b,String s){if(!b)throw new AssertionError(s);}
     static void click(Dashboard d,Machine m,int x,int y){d.down(m,x,y);d.up(m,x,y);}
+    static void seatedControls(){
+        var m=new Machine(1);m.mount();
+        var sent=new ArrayList<Integer>();
+        m.remote=sent::add;
+        var d=new Dashboard();
+        for(char key:"JDGSIPYHK".toCharArray()){
+            d.key(m,key);
+            ok(!m.freePlay&&m.menu==0&&m.view==null&&d.meter==null&&d.shop==null,"practice shortcut "+key);
+        }
+        click(d,m,1380,65);click(d,m,1575,112);
+        ok(d.meter==null&&d.shop==null&&sent.isEmpty(),"practice controls on a server seat");
+        d.key(m,'C');ok(m.custom.open,"seat custom settings");d.key(m,27);
+        d.key(m,'L');ok(m.audio.open,"seat audio settings");d.key(m,27);
+        d.key(m,32);ok(sent.equals(List.of(32)),"seat forwards fire to server");
+    }
     static void mouse() throws Exception{
         Dashboard d=new Dashboard(); Machine m=new Machine(931);m.mount();m.practice(100);
         click(d,m,1060,1010);ok(m.auto&&m.board.shots==1,"toggle start");
@@ -91,5 +106,5 @@ public class Controls {
             }
         }
     }
-    public static void main(String[] args)throws Exception{mouse();accounting();sound();}
+    public static void main(String[] args)throws Exception{seatedControls();mouse();accounting();sound();}
 }

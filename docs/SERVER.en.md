@@ -1,5 +1,9 @@
 # Deep Vein operator guide
 
+## Before opening a hall
+
+From 0.1.0-beta.2, players right-click a placed cabinet with an empty hand to sit down. There is no J-key practice mode or configuration switch to enable it. Control access to the hall and to cabinet items until opening day. Update clients too. Updating the server alone cannot remove local practice from older clients. The free Desktop demo runs without Minecraft.
+
 ## Accounting
 
 The balls flying across the board are independent of the balance. Launching is free. The machine reserves the cost of a queued draw and commits it when that draw starts. Unstarted draws are refunded when the player leaves. There is no need to stop firing between spins.

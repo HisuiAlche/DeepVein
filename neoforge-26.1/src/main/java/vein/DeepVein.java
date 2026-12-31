@@ -3,7 +3,6 @@ package vein;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -16,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraft.client.input.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.blockentity.*;
@@ -44,10 +42,6 @@ public final class DeepVein {
         @SubscribeEvent public static void renders(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event){
             event.registerBlockEntityRenderer(Tables.DATA.get(),ctx->new Console.LED());
         }
-        @SubscribeEvent public static void keys(RegisterKeyMappingsEvent event){
-            event.register(Events.instance.open);
-
-        }
     }
     @EventBusSubscriber(modid="deepvein",value=Dist.CLIENT)
     public static final class Events {
@@ -59,14 +53,11 @@ public final class DeepVein {
 }
 
 final class Console {
-    final KeyMapping open=new KeyMapping("key.deepvein.open",GLFW.GLFW_KEY_J,KeyMapping.Category.register(Identifier.fromNamespaceAndPath("deepvein","controls")));
-
-
     private final SoundLevels audio=SoundLevels.load(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("deepvein-audio.properties"));
     private Machine machine;
     private Dashboard show;
     private ClientLevel world;
-    private long last,paint,nextPing,seat;
+    private long nextPing,seat;
     private boolean dirty;
     private String currency="";
     private final Map<Long,Guest> guests=new HashMap<>();
@@ -170,7 +161,7 @@ final class Console {
         long now=System.nanoTime();
         if(world!=mc.level){
             local.clear(mc);guests.clear();waves.clear();Sfx.stop();heard=Long.MIN_VALUE;
-            world=mc.level;machine=null;show=null;paint=nextPing=seat=0;
+            world=mc.level;machine=null;show=null;nextPing=seat=0;
         }
         if(mc.level==null||mc.player==null)return;
         if(!waves.isEmpty())waves.removeIf(w->{
@@ -182,11 +173,6 @@ final class Console {
         guests.entrySet().removeIf(e->now-e.getValue().time>2_000_000_000L);
         if(!playing)listen(mc,now);
         else for(Guest e:guests.values())e.sounds.clear();
-        if(mc.screen==null&&open.consumeClick()){
-            Sfx.stop();heard=Long.MIN_VALUE;seat=0;
-            machine=new Machine(System.nanoTime());machine.mount();machine.client(mc.player.getUUID());machine.audio=audio;audio.close();machine.allowAudio=true;
-            machine.practice(100);show=new Dashboard();last=now;dirty=true;mc.setScreen(new Panel());
-        }
     }
     private void listen(Minecraft mc,long now){
         double best=14;long owner=Long.MIN_VALUE;
@@ -462,10 +448,8 @@ final class Console {
             if(!Minecraft.getInstance().isWindowActive()&&machine.auto){machine.release();dirty=true;}
             fit=Fit.screen(width,height);
             show.hover(fit.localX(mx),fit.localY(my));
-            long now=System.nanoTime();
-            if(dirty||seat==0&&now-paint>=33_000_000L){
-                if(seat==0&&show.shop==null)machine.update(Math.min(150,(now-last)/1e6));
-                machine.ambience();last=paint=now;dirty=false;
+            if(dirty){
+                machine.ambience();dirty=false;
                 local.upload(show.render(machine));
             }
             ctx.fill(0,0,width,height,0xff040910);
@@ -484,7 +468,7 @@ final class Console {
             }return false;
         }
         @Override public boolean mouseScrolled(double x,double y,double horizontal,double delta){
-            if(machine!=null&&fit.inside(x,y)&&machine.menu==0){if(show.notice==null&&show.slider<0&&show.shop==null)machine.command(delta>0?39:37);dirty=true;return true;}return false;
+            if(machine!=null&&fit.inside(x,y)&&machine.menu==0){if(show.notice==null&&show.slider<0)machine.command(delta>0?39:37);dirty=true;return true;}return false;
         }
         @Override public boolean mouseReleased(MouseButtonEvent event){
             double x=event.x(),y=event.y();int button=event.button();

@@ -197,8 +197,8 @@ forge-1.20.1 75f3bf3daa8c3b74146a23fc423266c92cb3d216bea03b6f7a98037550d2fb1b sr
 forge-1.20.1 9879a7bd2c1ef2b81e3202eef43bac5debac0ae3dd8fbd2ceeea732d45b3592d src/main/resources/assets/deepvein/blockstates/mina_poster.json assets/deepvein/blockstates/mina_poster.json
 forge-1.20.1 5e8fc642ce039870f33a8f1bae253506d5c230088abd05c43cc826a880530108 src/main/resources/assets/deepvein/blockstates/mini_machine.json assets/deepvein/blockstates/mini_machine.json
 forge-1.20.1 c30edb3940e795679baf7e9b936872c9bf296dff7c4d8c9537966995b12f49da src/main/resources/assets/deepvein/blockstates/pikke_plush.json assets/deepvein/blockstates/pikke_plush.json
-forge-1.20.1 c68dc1afca76d2bf8c1d8ed22768d8c7ba9a75551ae39a9cfb3e53f9533ded3b src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
-forge-1.20.1 dcaf08533b939adb662038c91c68d8e8d938504ae3069ce20cf5eaab286dd053 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
+forge-1.20.1 55d1749e2789584955f1a23c6bba6a06af57950e2cfcfe3e1c0bc7d1e2140da5 src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
+forge-1.20.1 71e15dfb3eac8dd88c27106c316dc88d9f0deafbe73e1509fe7000c0b0930637 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
 forge-1.20.1 4bec64ca6df6844d3b6a7803d78b3b42a8f12d25475d7b151401334f8c143d5b src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
 forge-1.20.1 8c60267fea09b4818076c61d7071199a28f0882e90ca7703d8a725aff3a25a51 src/main/resources/assets/deepvein/models/block/exchange.json assets/deepvein/models/block/exchange.json
 forge-1.20.1 b4e1ede57379a709bc297f8ad403b88e90e760f055b00d4e5d499363d0175a89 src/main/resources/assets/deepvein/models/block/machine.json assets/deepvein/models/block/machine.json
@@ -253,7 +253,7 @@ forge-1.20.1 e7334e5ed82310aa61b910a5f7fae31e2a30d6da0c77a207039b7489dba8fc0b sr
 forge-1.20.1 6b060233f61a8277ca3d3890cd52ad24309a244ff07c5d7bcd849cabc20bfe24 src/main/resources/data/deepvein/loot_tables/blocks/mina_poster.json data/deepvein/loot_tables/blocks/mina_poster.json
 forge-1.20.1 258ee4e3fa357ba56d20538e83d4689fe594511a2a03f300e2092cfd91ae7102 src/main/resources/data/deepvein/loot_tables/blocks/mini_machine.json data/deepvein/loot_tables/blocks/mini_machine.json
 forge-1.20.1 e36f1ffb62427f17d2f3ffcb1cd45e25001f9c0b2753b1b51ac616cf1ea07ebb src/main/resources/data/deepvein/loot_tables/blocks/pikke_plush.json data/deepvein/loot_tables/blocks/pikke_plush.json
-forge-1.20.1 0d9ea9464c6d3dbb043865887db8ec27476d049dfe38b5772b77307f169711dc forge-1.20.1/src/main/resources/META-INF/mods.toml META-INF/mods.toml
+forge-1.20.1 07b662533e818ce5d05917b0c1ecd3e22d835fee1377f6380cc6bac9700d9101 forge-1.20.1/src/main/resources/META-INF/mods.toml META-INF/mods.toml
 forge-1.20.1 4d72f0e219bd3ebb884002c9bf51bf0bf5a1d9e7d66d0eb7fc7b2f3236c5057e forge-1.20.1/src/main/resources/pack.mcmeta pack.mcmeta
 neoforge-1.21.1 40a760c16a350d5d3092d2fe5f9a6e254d7fb43fcd784a52cfd987f59611ab01 deepvein.example.ini vein/deepvein.example.ini
 neoforge-1.21.1 be32bc51eb299b6727c6ff0c51fcf43814ed8ddbdc402d48f0e2d42b1769de31 LICENSE META-INF/LICENSE
@@ -358,8 +358,8 @@ neoforge-1.21.1 75f3bf3daa8c3b74146a23fc423266c92cb3d216bea03b6f7a98037550d2fb1b
 neoforge-1.21.1 9879a7bd2c1ef2b81e3202eef43bac5debac0ae3dd8fbd2ceeea732d45b3592d src/main/resources/assets/deepvein/blockstates/mina_poster.json assets/deepvein/blockstates/mina_poster.json
 neoforge-1.21.1 5e8fc642ce039870f33a8f1bae253506d5c230088abd05c43cc826a880530108 src/main/resources/assets/deepvein/blockstates/mini_machine.json assets/deepvein/blockstates/mini_machine.json
 neoforge-1.21.1 c30edb3940e795679baf7e9b936872c9bf296dff7c4d8c9537966995b12f49da src/main/resources/assets/deepvein/blockstates/pikke_plush.json assets/deepvein/blockstates/pikke_plush.json
-neoforge-1.21.1 c68dc1afca76d2bf8c1d8ed22768d8c7ba9a75551ae39a9cfb3e53f9533ded3b src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
-neoforge-1.21.1 dcaf08533b939adb662038c91c68d8e8d938504ae3069ce20cf5eaab286dd053 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
+neoforge-1.21.1 55d1749e2789584955f1a23c6bba6a06af57950e2cfcfe3e1c0bc7d1e2140da5 src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
+neoforge-1.21.1 71e15dfb3eac8dd88c27106c316dc88d9f0deafbe73e1509fe7000c0b0930637 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
 neoforge-1.21.1 4bec64ca6df6844d3b6a7803d78b3b42a8f12d25475d7b151401334f8c143d5b src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
 neoforge-1.21.1 8c60267fea09b4818076c61d7071199a28f0882e90ca7703d8a725aff3a25a51 src/main/resources/assets/deepvein/models/block/exchange.json assets/deepvein/models/block/exchange.json
 neoforge-1.21.1 b4e1ede57379a709bc297f8ad403b88e90e760f055b00d4e5d499363d0175a89 src/main/resources/assets/deepvein/models/block/machine.json assets/deepvein/models/block/machine.json
@@ -414,7 +414,7 @@ neoforge-1.21.1 e7334e5ed82310aa61b910a5f7fae31e2a30d6da0c77a207039b7489dba8fc0b
 neoforge-1.21.1 6b060233f61a8277ca3d3890cd52ad24309a244ff07c5d7bcd849cabc20bfe24 src/main/resources/data/deepvein/loot_tables/blocks/mina_poster.json data/deepvein/loot_table/blocks/mina_poster.json
 neoforge-1.21.1 258ee4e3fa357ba56d20538e83d4689fe594511a2a03f300e2092cfd91ae7102 src/main/resources/data/deepvein/loot_tables/blocks/mini_machine.json data/deepvein/loot_table/blocks/mini_machine.json
 neoforge-1.21.1 e36f1ffb62427f17d2f3ffcb1cd45e25001f9c0b2753b1b51ac616cf1ea07ebb src/main/resources/data/deepvein/loot_tables/blocks/pikke_plush.json data/deepvein/loot_table/blocks/pikke_plush.json
-neoforge-1.21.1 be678d141a4cf88638b63a861b65136b5320e3a5d445541fc93a3ea519bd6bd8 neoforge-1.21.1/src/main/resources/META-INF/neoforge.mods.toml META-INF/neoforge.mods.toml
+neoforge-1.21.1 4ec841988e2ec428350a0489987c52e192fc9fa7d37a0ed106281e912183bf7a neoforge-1.21.1/src/main/resources/META-INF/neoforge.mods.toml META-INF/neoforge.mods.toml
 neoforge-1.21.1 50d0a11cfbc93b954db2ab047dab6902767388ea608f046f48739e071fe82e8d neoforge-1.21.1/src/main/resources/pack.mcmeta pack.mcmeta
 neoforge-26.1 40a760c16a350d5d3092d2fe5f9a6e254d7fb43fcd784a52cfd987f59611ab01 deepvein.example.ini vein/deepvein.example.ini
 neoforge-26.1 be32bc51eb299b6727c6ff0c51fcf43814ed8ddbdc402d48f0e2d42b1769de31 LICENSE META-INF/LICENSE
@@ -519,8 +519,8 @@ neoforge-26.1 75f3bf3daa8c3b74146a23fc423266c92cb3d216bea03b6f7a98037550d2fb1b s
 neoforge-26.1 9879a7bd2c1ef2b81e3202eef43bac5debac0ae3dd8fbd2ceeea732d45b3592d src/main/resources/assets/deepvein/blockstates/mina_poster.json assets/deepvein/blockstates/mina_poster.json
 neoforge-26.1 5e8fc642ce039870f33a8f1bae253506d5c230088abd05c43cc826a880530108 src/main/resources/assets/deepvein/blockstates/mini_machine.json assets/deepvein/blockstates/mini_machine.json
 neoforge-26.1 c30edb3940e795679baf7e9b936872c9bf296dff7c4d8c9537966995b12f49da src/main/resources/assets/deepvein/blockstates/pikke_plush.json assets/deepvein/blockstates/pikke_plush.json
-neoforge-26.1 c68dc1afca76d2bf8c1d8ed22768d8c7ba9a75551ae39a9cfb3e53f9533ded3b src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
-neoforge-26.1 dcaf08533b939adb662038c91c68d8e8d938504ae3069ce20cf5eaab286dd053 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
+neoforge-26.1 55d1749e2789584955f1a23c6bba6a06af57950e2cfcfe3e1c0bc7d1e2140da5 src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
+neoforge-26.1 71e15dfb3eac8dd88c27106c316dc88d9f0deafbe73e1509fe7000c0b0930637 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
 neoforge-26.1 4bec64ca6df6844d3b6a7803d78b3b42a8f12d25475d7b151401334f8c143d5b src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
 neoforge-26.1 8c60267fea09b4818076c61d7071199a28f0882e90ca7703d8a725aff3a25a51 src/main/resources/assets/deepvein/models/block/exchange.json assets/deepvein/models/block/exchange.json
 neoforge-26.1 b4e1ede57379a709bc297f8ad403b88e90e760f055b00d4e5d499363d0175a89 src/main/resources/assets/deepvein/models/block/machine.json assets/deepvein/models/block/machine.json
@@ -583,5 +583,5 @@ neoforge-26.1 29d9fbdcacb7058ae6f699c47f72e1111a966a96f9616a1b7d307daffb114b51 n
 neoforge-26.1 0e379232d910f48ca76257b43673df814d87a49e3be1fd87173e796f7712b497 neoforge-26.1/src/main/resources/assets/deepvein/items/pikke_plush.json assets/deepvein/items/pikke_plush.json
 neoforge-26.1 6b322118d147ff6123a2043a0375a592851a7069ae8a192c9b0ea98ebbf51dc2 neoforge-26.1/src/main/resources/assets/deepvein/items/setting_key.json assets/deepvein/items/setting_key.json
 neoforge-26.1 0329aad8f5767a5c64326202fea311118597ba3d88061076d16426ea4184245d neoforge-26.1/src/main/resources/assets/deepvein/items/token.json assets/deepvein/items/token.json
-neoforge-26.1 dab7f45d735277e7988ed4ef2bd92a3fe8555d8619d99f536a5423343ec5a898 neoforge-26.1/src/main/resources/META-INF/neoforge.mods.toml META-INF/neoforge.mods.toml
+neoforge-26.1 c1a93c10b11eca7ec486ffd5f222bd8145ef328a6c0c915a464d798b29310bbc neoforge-26.1/src/main/resources/META-INF/neoforge.mods.toml META-INF/neoforge.mods.toml
 neoforge-26.1 58260cab9b5e402d71601827ef34b0c450611b511d9c155d87ad98d3737de54c neoforge-26.1/src/main/resources/pack.mcmeta pack.mcmeta

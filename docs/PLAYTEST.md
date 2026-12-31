@@ -1,5 +1,7 @@
 # ローカル実機検証 / Local playtest
 
+以下はbeta.2より前の撮影記録です。現行のMODでは台に着席して遊びます。無料試遊はDesktop版をご利用ください。 / These recordings predate beta.2. Use a placed cabinet in Minecraft or the standalone Desktop demo for free play.
+
 対象は Deep Vein 開発版、Minecraft Java Edition 1.20.1、Forge 47.4.20、JDK 17。Windows 1台、専用サーバー1つと実クライアント3台を使用しました。撮影用のワールドと認証は既存の検証環境から分離しています。
 
 **Scope.** Three clients connected locally on all three targets. The play, settlement, private audio and spectator checks below cover Forge 1.20.1 only. These were automated inputs in actual game clients, with manual review of recorded frames and sampled audio. No public network or long-duration load test was conducted.

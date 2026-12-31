@@ -7,7 +7,7 @@ authors="HisuiAlche"
 version="${modVersion}"
 displayName="鉱脈覚醒 / Deep Vein"
 displayTest="MATCH_VERSION"
-description='''鉱山ガイドのミナと星脈RUSHに挑戦。設置型パチンコ台、データカウンター、景品交換所、無料試遊を収録。'''
+description='''鉱山ガイドのミナと星脈RUSHに挑戦。設置した台でトークンや設定通貨を使って遊び、カウンターで記録を確認したり、景品を交換したりできます。'''
 [[dependencies.deepvein]]
 modId="forge"
 mandatory=true

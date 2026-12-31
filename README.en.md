@@ -1,20 +1,20 @@
 # Deep Vein / 鉱脈覚醒
 
-[日本語](README.md) · **English** · [Videos](https://github.com/HisuiAlche/DeepVein/issues/1) · [Screenshots](docs/GALLERY.md) · [Releases](https://github.com/HisuiAlche/DeepVein/releases)
+[日本語](README.md) · **English** · [Screenshots](docs/GALLERY.md) · [Releases](https://github.com/HisuiAlche/DeepVein/releases)
 
 ![Deep Vein and a row of cabinets framed by copper and ore](docs/images/cover.jpg)
 
 **Watch the last ball land with a friend beside you.**
 
-Follow Mina, a mine guide, and her companion Pikke into Star Vein RUSH in this pachinko mod for Minecraft Java Edition. Press **J** to try it for free, then place cabinets in your world to build your own hall.
+Follow Mina, a mine guide, and her companion Pikke into Star Vein RUSH in this pachinko mod for Minecraft Java Edition. Place a cabinet, play with tokens or watch a friend reach the final reel.
 
 For in-game entertainment only. No real-money wagering or cash redemption is intended.
 
 ## Download and install
 
-[Download the first beta · 0.1.0-beta.1](https://github.com/HisuiAlche/DeepVein/releases/tag/v0.1.0-beta.1)
+[Download a published build](https://github.com/HisuiAlche/DeepVein/releases) · This guide describes **0.1.0-beta.2**.
 
-Under **Assets**, choose the JAR matching **both** your Minecraft version and loader. The source ZIP cannot be loaded as a mod. To try it without Minecraft, install Java 17, extract `DeepVein-Desktop-0.1.0-beta.1.zip` and run `Play.cmd` on Windows. Use `SHA256SUMS.txt` to verify your download.
+Under **Assets**, choose the JAR matching **both** your Minecraft version and loader. The source ZIP cannot be loaded as a mod. To try it without Minecraft, install Java 17, extract `DeepVein-Desktop-<version>.zip` and run `Play.cmd` on Windows. Use `SHA256SUMS.txt` to verify your download.
 
 | Minecraft | Loader version tested | Java |
 | --- | --- | --- |
@@ -24,16 +24,12 @@ Under **Assets**, choose the JAR matching **both** your Minecraft version and lo
 
 1. Install the matching loader, launch it once and quit the game.
 2. Put one matching JAR in that instance’s `mods` folder. Use the same build on the server and on every client. No extra currency mod is required.
-3. Look for `deepvein` in the Mods list. Enter a world and press **J**. If another mod uses that key, rebind it under Deep Vein in Controls.
+3. Check for `deepvein` in the Mods list. Carry Vein Tokens or the currency configured by the server. Right-click a placed cabinet with an empty hand to take a seat.
 
-## Watch the game
+## How to play
 
 <!-- online -->
-**[Watch the trailer (77 seconds, 720p)](https://github.com/user-attachments/assets/1ffaedb2-bc19-4ce1-b1c3-dde2f8bca74f)** · **[Watch the short cut (30 seconds, 1080p)](https://github.com/user-attachments/assets/63eab600-de6e-4539-9421-a2a7ca9f4558)**
-
-Both videos have Japanese and English captions, sound and flashing effects. You can also play them on the [video page](https://github.com/HisuiAlche/DeepVein/issues/1).
-
-The silent GIF below shows the crest drop and jackpot from the practice guide.
+This silent GIF shows the crest drop and jackpot. It contains flashing effects.
 
 ![The crest drops and the last seven lands in a short jackpot replay](docs/images/jackpot.gif)
 
@@ -45,9 +41,9 @@ Toggle the launcher at the bottom right and adjust the power slider. When the ou
 
 ![The live playfield with firing power and balance on the right](docs/images/play.jpg)
 
-A three-round bonus can grow into ten rounds. In the V bowl, click **PUSH** or wait for the countdown. Landing in V adds seven rounds. Follow the ball around the draw bowl to see where it lands. You can revisit individual sequences in the practice guide.
+A three-round bonus can grow into ten rounds. In the V bowl, click **PUSH** or wait for the countdown. Landing in V adds seven rounds. Follow the ball around the draw bowl to see where it lands.
 
-![The ball approaches a V pocket in the draw bowl during a practice replay](docs/images/bowl.jpg)
+![The ball approaches a V pocket in the draw bowl](docs/images/bowl.jpg)
 
 ### Build a hall
 
@@ -74,11 +70,8 @@ Press **Esc** to review your return and confirm settlement. A spin costs 75 ball
 
 | Control | Action |
 | --- | --- |
-| J | Open free practice from the world |
 | F | Toggle the enlarged display |
 | L / C | Audio levels / customize effects |
-| D / G | Practice replay guide / album |
-| I / P | Practice counter example / prize demo |
 | Esc | Close a menu or review settlement from the playfield |
 
 **Cabinet owners** can right-click an empty machine with the setting key in their main hand to select setting 1–6 and adjust the stake. The default currency supports stakes of 1, 2, 5 or 10 tokens. Right-click the overhead counter for daily and lifetime records.
@@ -86,6 +79,8 @@ Press **Esc** to review your return and confirm settlement. A spin costs 75 ball
 **Server operators** can shut down after the first launch, edit `config/deepvein.ini` in UTF-8 and restart. Quit the game first in single player. Before changing currencies, settle all cabinets, clear pending claims and back up the world and configuration together. [Example configuration](deepvein.example.ini) · [Operator guide](docs/SERVER.en.md)
 
 **Desktop practice** runs separately on Java 17. Extract the entire ZIP and open `Play.cmd` on Windows or run `java -jar <included JAR name>` elsewhere. Practice leaves your Minecraft inventory untouched. Keep the Desktop JAR out of `mods`.
+
+**For free play**, use the Desktop demo with its practice tokens. Press **D** for scene replays, **G** for the album, **I** for the sample counter and **P** to simulate claiming prizes. The Minecraft mod no longer offers the J-key practice mode as of beta.2.
 
 ### Language and updates
 
@@ -97,7 +92,7 @@ Before updating a beta, cash out all players and collect pending items. Back up 
 
 **[Known issue #2 · Forge 1.20.1](https://github.com/HisuiAlche/DeepVein/issues/2)** The first attempt to rejoin after a forced disconnect may time out. Try connecting to the same server again. The retry worked in our tests and we observed no balance discrepancies. The cause is still under investigation.
 
-- Some logos and the recorded interface contain Japanese. Footage was captured on Forge 1.20.1. Replays do not represent the frequency of winning in normal play.
+- Some logos and the recorded interface contain Japanese. Footage was captured on Forge 1.20.1. Selected scenes do not represent the frequency of winning in normal play.
 - Three clients connected locally on each target. Spectators see a status card and the counter. Individual rounds, controls and the player’s full screen are private. Large public servers are untested.
 - During capture, two clients timed out when all three launched together on one PC. Staggering startup worked. [Playtest notes](docs/PLAYTEST.md)
 
