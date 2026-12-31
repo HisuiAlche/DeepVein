@@ -12,7 +12,9 @@ For in-game entertainment only. No real-money wagering or cash redemption is int
 
 ## Download and install
 
-The first public release is in preparation. Once available, choose the JAR matching **both** your Minecraft version and loader under **Assets** on [GitHub Releases](https://github.com/HisuiAlche/DeepVein/releases). The source ZIP cannot be loaded as a mod.
+[Download the first beta · 0.1.0-beta.1](https://github.com/HisuiAlche/DeepVein/releases/tag/v0.1.0-beta.1)
+
+Under **Assets**, choose the JAR matching **both** your Minecraft version and loader. The source ZIP cannot be loaded as a mod. To try it without Minecraft, install Java 17, extract `DeepVein-Desktop-0.1.0-beta.1.zip` and run `Play.cmd` on Windows. Use `SHA256SUMS.txt` to verify your download.
 
 | Minecraft | Loader version tested | Java |
 | --- | --- | --- |
@@ -92,6 +94,8 @@ Choose Japanese in Minecraft for Japanese text. Other languages use English. Eac
 Before updating a beta, cash out all players and collect pending items. Back up the world and configuration together. Stop the game and server and replace the old JAR with one new file for the same game and loader on both sides. Extract Desktop into a new folder. Moving worlds between Minecraft versions is untested.
 
 ## Test coverage and limitations
+
+**[Known issue #2 · Forge 1.20.1](https://github.com/HisuiAlche/DeepVein/issues/2)** The first attempt to rejoin after a forced disconnect may time out. Try connecting to the same server again. The retry worked in our tests and we observed no balance discrepancies. The cause is still under investigation.
 
 - Some logos and the recorded interface contain Japanese. Footage was captured on Forge 1.20.1. Replays do not represent the frequency of winning in normal play.
 - Three clients connected locally on each target. Spectators see a status card and the counter. Individual rounds, controls and the player’s full screen are private. Large public servers are untested.

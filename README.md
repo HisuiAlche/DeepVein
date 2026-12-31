@@ -12,7 +12,9 @@
 
 ## ダウンロードと導入
 
-正式版は公開準備中です。公開後は [GitHub Releases](https://github.com/HisuiAlche/DeepVein/releases) の **Assets** から、お使いのMinecraftとローダーの両方に合うJARを選んでください。ソースコードのZIPはMODとして読み込めません。
+[初回ベータ 0.1.0-beta.1 をダウンロード](https://github.com/HisuiAlche/DeepVein/releases/tag/v0.1.0-beta.1)
+
+**Assets** から、お使いのMinecraftとローダーの両方に合うJARを選んでください。ソースコードのZIPはMODとして読み込めません。Minecraftなしで試す場合は、Java 17を用意し、`DeepVein-Desktop-0.1.0-beta.1.zip` を展開してWindowsで `Play.cmd` を実行します。ファイルの照合には `SHA256SUMS.txt` を使えます。
 
 | Minecraft | ローダーと確認した版 | Java |
 | --- | --- | --- |
@@ -92,6 +94,8 @@ Minecraftの言語を「日本語」にすると日本語、それ以外では�
 試験版の更新前に全員が精算して未受取を回収し、ワールドと設定を一緒にバックアップしてください。ゲームとサーバーを停止して、同じMinecraft・ローダー用の旧JARを新しい1本に交換します。Desktopは別フォルダーに展開します。異なるMinecraft版へのワールド移行は未検証です。
 
 ## 確認範囲と制限
+
+**[既知の不具合 #2 · Forge 1.20.1](https://github.com/HisuiAlche/DeepVein/issues/2)**　強制切断後の最初の再接続がタイムアウトすることがあります。同じサーバーへの接続を再試行してください。試験では再試行で復帰し、残高異常は確認されませんでした。原因は調査中です。
 
 - 映像や一部の演出ロゴには日本語が含まれます。映像はForge 1.20.1で撮影しました。図鑑で再生した演出は実際の当選頻度を示しません。
 - 3環境ともローカルで3人の同時接続を確認しました。観戦表示は状態カードとカウンターです。遊技者の画面全体や各ラウンドは共有しません。大規模公開サーバーは未検証です。
