@@ -1,6 +1,6 @@
 # ローカル実機検証 / Local playtest
 
-以下はbeta.2より前の撮影記録です。現行のMODでは台に着席して遊びます。無料試遊はDesktop版をご利用ください。 / These recordings predate beta.2. Use a placed cabinet in Minecraft or the standalone Desktop demo for free play.
+以下はbeta.2より前の撮影記録です。現行のMODでは台に着席して遊びます。台を置かずに試すにはPC単体版（PC DEMO）をご利用ください。 / These recordings predate beta.2. Use a placed cabinet in Minecraft or try the standalone PC demo without Minecraft.
 
 対象は Deep Vein 開発版、Minecraft Java Edition 1.20.1、Forge 47.4.20、JDK 17。Windows 1台、専用サーバー1つと実クライアント3台を使用しました。撮影用のワールドと認証は既存の検証環境から分離しています。
 
@@ -9,7 +9,7 @@
 ## 方法
 
 - 通常の設置台を使う試験では、照準位置に相当するブロックの使用、キー入力、画面内の精算操作をクライアント側から自動化しました。抽選と精算は専用サーバーの通常処理です。ウィンドウが非アクティブになると発射が解除されるため、試験中は必要に応じて再入力しています。人間が3画面を同時に操作した結果ではありません。
-- 大当たり・クルーン・昇格は無料試遊の演出図鑑を使いました。実機の抽選頻度、実際の当選配当、実績達成時の同期を検証したものではありません。特典の受取成功画像は無料試遊だけです。
+- 大当たり・クルーン・昇格は旧版の試遊モードの演出図鑑を使いました。実機の抽選頻度、実際の当選配当、実績達成時の同期を検証したものではありません。特典の受取成功画像は旧版の試遊モードで撮影したものです。
 - 以前の接続試験では Forge 1.20.1 / 47.4.20、NeoForge 1.21.1 / 21.1.269、NeoForge 26.1.2 / 26.1.2.130 でそれぞれ3人の同時接続と保存・再起動を確認しました。
 
 ## 遊技・同期

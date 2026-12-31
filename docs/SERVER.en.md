@@ -2,7 +2,7 @@
 
 ## Before opening a hall
 
-From 0.1.0-beta.2, players right-click a placed cabinet with an empty hand to sit down. There is no J-key practice mode or configuration switch to enable it. Control access to the hall and to cabinet items until opening day. Update clients too. Updating the server alone cannot remove local practice from older clients. The free Desktop demo runs without Minecraft.
+From 0.1.0-beta.2, players right-click a placed cabinet with an empty hand to sit down. There is no J-key practice mode or configuration switch to enable it. Control access to the hall and to cabinet items until opening day. Update clients too. Updating the server alone cannot remove local practice from older clients. The mod and the PC demo are both free. The PC demo runs without Minecraft.
 
 ## Accounting
 

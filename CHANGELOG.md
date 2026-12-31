@@ -2,9 +2,9 @@
 
 ## 0.1.0-beta.2 (Unreleased)
 
-- Minecraft版のJキー登録と無料試遊を廃止。設置された台でトークンまたは設定通貨を使用してください。正規の着席、解放記録、景品交換、設定変更キーは維持しています。
-- Desktop版は無料試遊、試遊用トークン、演出図鑑、アルバム、カウンター例、景品受取の試演を引き続き利用できます。
-- Minecraft now requires a placed cabinet. The J shortcut and free practice have been removed from the mod. Use tokens or the configured currency. Desktop practice and existing unlocks are unchanged.
+- Minecraft版のJキー登録と、台を設置せずに遊べる試遊モードを廃止。設置された台でトークンまたは設定通貨を使用してください。正規の着席、解放記録、景品交換、設定変更キーは維持しています。
+- MOD版とPC単体版（PC DEMO）はどちらも無料です。Minecraft不要のPC単体版では、試遊用トークン、演出図鑑、アルバム、カウンター例、景品受取の試演を引き続き利用できます。
+- The Minecraft mod now requires a placed cabinet. The mod no longer offers the J shortcut or practice mode. Use tokens or the configured currency. The mod and the standalone PC demo are both free. The demo still runs without Minecraft. Existing unlocks are unchanged.
 - [Forge 1.20.1 #2](https://github.com/HisuiAlche/DeepVein/issues/2) 強制切断後の再接続がタイムアウトする場合は再試行してください。 / If rejoining times out after a forced disconnect, try connecting again.
 
 ## 0.1.0-beta.1

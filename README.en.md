@@ -14,7 +14,12 @@ For in-game entertainment only. No real-money wagering or cash redemption is int
 
 [Download a published build](https://github.com/HisuiAlche/DeepVein/releases) · This guide describes **0.1.0-beta.2**.
 
-Under **Assets**, choose the JAR matching **both** your Minecraft version and loader. The source ZIP cannot be loaded as a mod. To try it without Minecraft, install Java 17, extract `DeepVein-Desktop-<version>.zip` and run `Play.cmd` on Windows. Use `SHA256SUMS.txt` to verify your download.
+**The Minecraft mod and the standalone PC demo are both free.** Choose a file under **Assets**.
+
+- **Minecraft mod** requires Minecraft Java Edition. Choose the JAR that matches both your Minecraft version and your loader.
+- **PC DEMO** runs without Minecraft. Install Java 17, extract `DeepVein-Desktop-<version>.zip` and run `Play.cmd` on Windows.
+
+The source ZIP cannot be loaded as a mod. Use `SHA256SUMS.txt` to verify your download.
 
 | Minecraft | Loader version tested | Java |
 | --- | --- | --- |
@@ -29,7 +34,7 @@ Under **Assets**, choose the JAR matching **both** your Minecraft version and lo
 ## How to play
 
 <!-- online -->
-**[Gameplay trailer (77 seconds, 720p)](https://github.com/user-attachments/assets/1e3a2ba3-4e68-47e4-95c5-d74f9823c92d)** · **[Quick look (30 seconds, 1080p)](https://github.com/user-attachments/assets/0a2aaf79-540a-4530-a87a-97d75dc67735)**
+**[Gameplay trailer (77 seconds, 720p)](https://github.com/user-attachments/assets/49c4e6d9-aa8e-45be-bf65-2a3e04282c30)** · **[Quick look (30 seconds, 1080p)](https://github.com/user-attachments/assets/efeb80d9-cc0a-49bf-b9f2-28bacd5c560f)**
 
 Both videos have sound and Japanese and English captions. You can also watch them on the [video page](https://github.com/HisuiAlche/DeepVein/issues/1). The videos and the silent GIF below contain flashing effects and show some sequences, including a jackpot.
 
@@ -80,21 +85,21 @@ Press **Esc** to review your return and confirm settlement. A spin costs 75 ball
 
 **Server operators** can shut down after the first launch, edit `config/deepvein.ini` in UTF-8 and restart. Quit the game first in single player. Before changing currencies, settle all cabinets, clear pending claims and back up the world and configuration together. [Example configuration](deepvein.example.ini) · [Operator guide](docs/SERVER.en.md)
 
-### Try Deep Vein without placing a cabinet in Minecraft
+### PC DEMO — Play without placing a cabinet in Minecraft
 
-The **Desktop demo** lets you play with practice tokens without launching Minecraft. Your Minecraft inventory stays untouched. As of beta.2, the Minecraft mod no longer offers the J-key practice mode.
+The **PC demo** lets you play with practice tokens without launching Minecraft. Your Minecraft inventory stays untouched. As of beta.2, the Minecraft mod no longer offers the J-key practice mode.
 
 > **Spoiler warning.** Scene replays and the album can reveal sequences and artwork you haven't seen yet. If you'd like to discover them in Minecraft first, save these features for later.
 
-Install Java 17 and extract the entire ZIP. Open `Play.cmd` on Windows or run `java -jar <included JAR name>` elsewhere. Keep the Desktop JAR out of `mods`.
+Install Java 17 and extract the entire ZIP. Open `Play.cmd` on Windows or run `java -jar <included JAR name>` elsewhere. Keep the PC demo JAR out of `mods`.
 
-In the Desktop demo, press **D** for scene replays, **G** for the album, **I** for the sample counter and **P** to simulate claiming prizes.
+In the PC demo, press **D** for scene replays, **G** for the album, **I** for the sample counter and **P** to simulate claiming prizes.
 
 ### Language and updates
 
-Choose Japanese in Minecraft for Japanese text. Other languages use English. Each spectator sees cabinet status in their own language. Mina speaks Japanese with translated subtitles. Desktop starts in the system language when supported. The **日本語** and **English** buttons at the top save your choice.
+Choose Japanese in Minecraft for Japanese text. Other languages use English. Each spectator sees cabinet status in their own language. Mina speaks Japanese with translated subtitles. The PC demo starts in the system language when supported. The **日本語** and **English** buttons at the top save your choice.
 
-Before updating a beta, cash out all players and collect pending items. Back up the world and configuration together. Stop the game and server and replace the old JAR with one new file for the same game and loader on both sides. Extract Desktop into a new folder. Moving worlds between Minecraft versions is untested.
+Before updating a beta, cash out all players and collect pending items. Back up the world and configuration together. Stop the game and server and replace the old JAR with one new file for the same game and loader on both sides. Extract the PC demo into a new folder. Moving worlds between Minecraft versions is untested.
 
 ## Test coverage and limitations
 

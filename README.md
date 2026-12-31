@@ -14,7 +14,12 @@
 
 [配布ファイル一覧](https://github.com/HisuiAlche/DeepVein/releases) · このページは **0.1.0-beta.2** の仕様です。
 
-**Assets** から、お使いのMinecraftとローダーの両方に合うJARを選んでください。ソースコードのZIPはMODとして読み込めません。Minecraftなしで試す場合は、Java 17を用意し、`DeepVein-Desktop-<version>.zip` を展開してWindowsで `Play.cmd` を実行します。ファイルの照合には `SHA256SUMS.txt` を使えます。
+**MOD版・PC単体版ともに無料配布中！** 配布ページの **Assets** から選んでください。
+
+- **MOD版** はMinecraft Java Editionが必要です。お使いのMinecraftとローダーの両方に合うJARを選んでください。
+- **PC単体版（PC DEMO）** はMinecraft不要です。Java 17を用意し、`DeepVein-Desktop-<version>.zip` を展開して、Windowsでは `Play.cmd` を実行します。
+
+ソースコードのZIPはMODとして読み込めません。ファイルの照合には `SHA256SUMS.txt` を使えます。
 
 | Minecraft | ローダーと確認した版 | Java |
 | --- | --- | --- |
@@ -29,7 +34,7 @@
 ## 遊び方
 
 <!-- online -->
-**[総合紹介（77秒・720p）](https://github.com/user-attachments/assets/1e3a2ba3-4e68-47e4-95c5-d74f9823c92d)** · **[ダイジェスト（30秒・1080p）](https://github.com/user-attachments/assets/0a2aaf79-540a-4530-a87a-97d75dc67735)**
+**[総合紹介（77秒・720p）](https://github.com/user-attachments/assets/49c4e6d9-aa8e-45be-bf65-2a3e04282c30)** · **[ダイジェスト（30秒・1080p）](https://github.com/user-attachments/assets/efeb80d9-cc0a-49bf-b9f2-28bacd5c560f)**
 
 どちらも日英字幕・音声付きで、[動画ページ](https://github.com/HisuiAlche/DeepVein/issues/1)でも再生できます。動画と下のGIFには点滅があり、大当たりなどの演出が一部映ります。
 
@@ -82,19 +87,19 @@
 
 ### Minecraft内に台を設置せずに試すには
 
-**Desktop試遊版** なら、Minecraftを起動せずに試遊用トークンで遊べます。Minecraftの持ち物には影響しません。Minecraft版ではbeta.2からJキーによる試遊を廃止しました。
+**PC単体版（PC DEMO）** なら、Minecraftを起動せずに試遊用トークンで遊べます。Minecraftの持ち物には影響しません。Minecraft版ではbeta.2からJキーによる試遊を廃止しました。
 
 > **ネタバレにご注意ください。** 演出図鑑やアルバムでは、まだ出会っていない演出やCGも見られます。Minecraftで初めて引き当てる楽しみを残したい方は、プレイ後に開くのがおすすめです。
 
-Java 17を用意してZIPをすべて展開し、Windowsでは `Play.cmd`、他の環境では `java -jar <同梱JAR名>` で起動します。Desktop版のJARは `mods` に入れないでください。
+Java 17を用意してZIPをすべて展開し、Windowsでは `Play.cmd`、他の環境では `java -jar <同梱JAR名>` で起動します。PC単体版のJARは `mods` に入れないでください。
 
-Desktop版では **D** で演出図鑑、**G** でアルバム、**I** でカウンター例、**P** で景品受取の試演を開けます。
+PC単体版では **D** で演出図鑑、**G** でアルバム、**I** でカウンター例、**P** で景品受取の試演を開けます。
 
 ### 言語と更新
 
-Minecraftの言語を「日本語」にすると日本語、それ以外では英語で表示します。観戦者にも各自の言語で台の状態が表示されます。ミナの声は日本語で、字幕は選択した言語です。Desktopでは初回にOSの言語を参照し、ウィンドウ上部の「日本語」「English」で変更を保存します。
+Minecraftの言語を「日本語」にすると日本語、それ以外では英語で表示します。観戦者にも各自の言語で台の状態が表示されます。ミナの声は日本語で、字幕は選択した言語です。PC単体版では初回にOSの言語を参照し、ウィンドウ上部の「日本語」「English」で変更を保存します。
 
-試験版の更新前に全員が精算して未受取を回収し、ワールドと設定を一緒にバックアップしてください。ゲームとサーバーを停止して、同じMinecraft・ローダー用の旧JARを新しい1本に交換します。Desktopは別フォルダーに展開します。異なるMinecraft版へのワールド移行は未検証です。
+試験版の更新前に全員が精算して未受取を回収し、ワールドと設定を一緒にバックアップしてください。ゲームとサーバーを停止して、同じMinecraft・ローダー用の旧JARを新しい1本に交換します。PC単体版は別フォルダーに展開します。異なるMinecraft版へのワールド移行は未検証です。
 
 ## 確認範囲と制限
 
