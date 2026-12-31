@@ -199,7 +199,7 @@ forge-1.20.1 5e8fc642ce039870f33a8f1bae253506d5c230088abd05c43cc826a880530108 sr
 forge-1.20.1 c30edb3940e795679baf7e9b936872c9bf296dff7c4d8c9537966995b12f49da src/main/resources/assets/deepvein/blockstates/pikke_plush.json assets/deepvein/blockstates/pikke_plush.json
 forge-1.20.1 c68dc1afca76d2bf8c1d8ed22768d8c7ba9a75551ae39a9cfb3e53f9533ded3b src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
 forge-1.20.1 dcaf08533b939adb662038c91c68d8e8d938504ae3069ce20cf5eaab286dd053 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
-forge-1.20.1 5c9f13373b81e5bdea9428bd246281f4bae7b34fd561701bafc3527ef3f8146e src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
+forge-1.20.1 4bec64ca6df6844d3b6a7803d78b3b42a8f12d25475d7b151401334f8c143d5b src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
 forge-1.20.1 8c60267fea09b4818076c61d7071199a28f0882e90ca7703d8a725aff3a25a51 src/main/resources/assets/deepvein/models/block/exchange.json assets/deepvein/models/block/exchange.json
 forge-1.20.1 b4e1ede57379a709bc297f8ad403b88e90e760f055b00d4e5d499363d0175a89 src/main/resources/assets/deepvein/models/block/machine.json assets/deepvein/models/block/machine.json
 forge-1.20.1 02c7aa5189092b2afae7f8e6d623cdbb13a6e4267d1ed87785c02a647f4e2579 src/main/resources/assets/deepvein/models/block/machine_head.json assets/deepvein/models/block/machine_head.json
@@ -360,7 +360,7 @@ neoforge-1.21.1 5e8fc642ce039870f33a8f1bae253506d5c230088abd05c43cc826a880530108
 neoforge-1.21.1 c30edb3940e795679baf7e9b936872c9bf296dff7c4d8c9537966995b12f49da src/main/resources/assets/deepvein/blockstates/pikke_plush.json assets/deepvein/blockstates/pikke_plush.json
 neoforge-1.21.1 c68dc1afca76d2bf8c1d8ed22768d8c7ba9a75551ae39a9cfb3e53f9533ded3b src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
 neoforge-1.21.1 dcaf08533b939adb662038c91c68d8e8d938504ae3069ce20cf5eaab286dd053 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
-neoforge-1.21.1 5c9f13373b81e5bdea9428bd246281f4bae7b34fd561701bafc3527ef3f8146e src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
+neoforge-1.21.1 4bec64ca6df6844d3b6a7803d78b3b42a8f12d25475d7b151401334f8c143d5b src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
 neoforge-1.21.1 8c60267fea09b4818076c61d7071199a28f0882e90ca7703d8a725aff3a25a51 src/main/resources/assets/deepvein/models/block/exchange.json assets/deepvein/models/block/exchange.json
 neoforge-1.21.1 b4e1ede57379a709bc297f8ad403b88e90e760f055b00d4e5d499363d0175a89 src/main/resources/assets/deepvein/models/block/machine.json assets/deepvein/models/block/machine.json
 neoforge-1.21.1 02c7aa5189092b2afae7f8e6d623cdbb13a6e4267d1ed87785c02a647f4e2579 src/main/resources/assets/deepvein/models/block/machine_head.json assets/deepvein/models/block/machine_head.json
@@ -521,7 +521,7 @@ neoforge-26.1 5e8fc642ce039870f33a8f1bae253506d5c230088abd05c43cc826a880530108 s
 neoforge-26.1 c30edb3940e795679baf7e9b936872c9bf296dff7c4d8c9537966995b12f49da src/main/resources/assets/deepvein/blockstates/pikke_plush.json assets/deepvein/blockstates/pikke_plush.json
 neoforge-26.1 c68dc1afca76d2bf8c1d8ed22768d8c7ba9a75551ae39a9cfb3e53f9533ded3b src/main/resources/assets/deepvein/lang/en_us.json assets/deepvein/lang/en_us.json
 neoforge-26.1 dcaf08533b939adb662038c91c68d8e8d938504ae3069ce20cf5eaab286dd053 src/main/resources/assets/deepvein/lang/ja_jp.json assets/deepvein/lang/ja_jp.json
-neoforge-26.1 5c9f13373b81e5bdea9428bd246281f4bae7b34fd561701bafc3527ef3f8146e src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
+neoforge-26.1 4bec64ca6df6844d3b6a7803d78b3b42a8f12d25475d7b151401334f8c143d5b src/main/resources/assets/deepvein/models/block/counter.json assets/deepvein/models/block/counter.json
 neoforge-26.1 8c60267fea09b4818076c61d7071199a28f0882e90ca7703d8a725aff3a25a51 src/main/resources/assets/deepvein/models/block/exchange.json assets/deepvein/models/block/exchange.json
 neoforge-26.1 b4e1ede57379a709bc297f8ad403b88e90e760f055b00d4e5d499363d0175a89 src/main/resources/assets/deepvein/models/block/machine.json assets/deepvein/models/block/machine.json
 neoforge-26.1 02c7aa5189092b2afae7f8e6d623cdbb13a6e4267d1ed87785c02a647f4e2579 src/main/resources/assets/deepvein/models/block/machine_head.json assets/deepvein/models/block/machine_head.json

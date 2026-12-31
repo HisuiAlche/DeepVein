@@ -275,16 +275,16 @@ final class Console {
             pose.translate(0,0,.364);pose.scale(.008f,-.008f,.008f);
             String a=Lang.get("title.wins")+Math.min(99999,r.visibleWins),b=Lang.get("title.run")+Math.min(9999,r.visibleChain);
             String gap=Lang.spins(Hall.display(r.visibleGap));
-            pose.pushPose();pose.translate(-30,0,0);
-            float scale=Math.min(.92f,46f/Math.max(1,font.width(a)));
+            pose.pushPose();pose.translate(CounterLayout.LEFT,0,0);
+            float scale=Math.min(.92f,(float)CounterLayout.STATS_WIDTH/Math.max(1,Math.max(font.width(a),font.width(b))));
             pose.scale(scale,scale,1);
             font.drawInBatch(a,-font.width(a)/2f,-10,0xffffd158,false,pose.last().pose(),buffers,
                 net.minecraft.client.gui.Font.DisplayMode.NORMAL,0,LightTexture.FULL_BRIGHT);
             font.drawInBatch(b,-font.width(b)/2f,2,0xff65ffde,false,pose.last().pose(),buffers,
                 net.minecraft.client.gui.Font.DisplayMode.NORMAL,0,LightTexture.FULL_BRIGHT);
             pose.popPose();
-            pose.translate(25,0,0);
-            scale=Math.min(1.25f,53f/Math.max(1,font.width(gap)));pose.scale(scale,scale,1);
+            pose.translate(CounterLayout.RIGHT,0,0);
+            scale=Math.min(1.25f,(float)CounterLayout.SPINS_WIDTH/Math.max(1,font.width(gap)));pose.scale(scale,scale,1);
             font.drawInBatch(gap,-font.width(gap)/2f,-4,0xff65ffde,false,pose.last().pose(),buffers,
                 net.minecraft.client.gui.Font.DisplayMode.NORMAL,0,LightTexture.FULL_BRIGHT);
             pose.popPose();

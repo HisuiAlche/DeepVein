@@ -247,6 +247,10 @@ final class Console {
     }
     static final class LED implements BlockEntityRenderer<Tables.Record,Display>{
         public Display createRenderState(){return new Display();}
+        @Override public net.minecraft.world.phys.AABB getRenderBoundingBox(Tables.Record r){
+            // The renderer belongs to the base, but the digits sit two blocks above it.
+            return new net.minecraft.world.phys.AABB(r.getBlockPos()).expandTowards(0,2,0);
+        }
         public int getViewDistance(){return 24;}
         public void extractRenderState(Tables.Record r,Display d,float part,Vec3 eye,ModelFeatureRenderer.CrumblingOverlay overlay){
             BlockEntityRenderer.super.extractRenderState(r,d,part,eye,overlay);
@@ -282,9 +286,9 @@ final class Console {
             }
             if(d.hits!=null){
                 pose.translate(0,1.3125,.364);pose.scale(.008f,-.008f,.008f);
-                text(out,pose,d.hits,-30,-10,0xffffd158,46,.92f);
-                text(out,pose,d.chain,-30,2,0xff65ffde,46,.92f);
-                text(out,pose,d.gap,25,-4,0xff65ffde,53,1.25f);
+                text(out,pose,d.hits,CounterLayout.LEFT,-10,0xffffd158,CounterLayout.STATS_WIDTH,.92f);
+                text(out,pose,d.chain,CounterLayout.LEFT,2,0xff65ffde,CounterLayout.STATS_WIDTH,.92f);
+                text(out,pose,d.gap,CounterLayout.RIGHT,-4,0xff65ffde,CounterLayout.SPINS_WIDTH,1.25f);
             }
             pose.popPose();
         }
