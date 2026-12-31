@@ -1,6 +1,6 @@
 # Deep Vein / 鉱脈覚醒
 
-[日本語](README.md) · **English** · [Screenshots](docs/GALLERY.md) · [Releases](https://github.com/HisuiAlche/DeepVein/releases)
+[日本語](README.md) · **English** · [Videos](https://github.com/HisuiAlche/DeepVein/issues/1) · [Screenshots](docs/GALLERY.md) · [Releases](https://github.com/HisuiAlche/DeepVein/releases)
 
 ![Deep Vein and a row of cabinets framed by copper and ore](docs/images/cover.jpg)
 
@@ -29,7 +29,9 @@ Under **Assets**, choose the JAR matching **both** your Minecraft version and lo
 ## How to play
 
 <!-- online -->
-This silent GIF shows the crest drop and jackpot. It contains flashing effects.
+**[Gameplay trailer (77 seconds, 720p)](https://github.com/user-attachments/assets/1e3a2ba3-4e68-47e4-95c5-d74f9823c92d)** · **[Quick look (30 seconds, 1080p)](https://github.com/user-attachments/assets/0a2aaf79-540a-4530-a87a-97d75dc67735)**
+
+Both videos have sound and Japanese and English captions. You can also watch them on the [video page](https://github.com/HisuiAlche/DeepVein/issues/1). The videos and the silent GIF below contain flashing effects and show some sequences, including a jackpot.
 
 ![The crest drops and the last seven lands in a short jackpot replay](docs/images/jackpot.gif)
 

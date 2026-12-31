@@ -1,6 +1,6 @@
 # 鉱脈覚醒 / Deep Vein
 
-**日本語** · [English](README.en.md) · [スクリーンショット](docs/GALLERY.md) · [配布先](https://github.com/HisuiAlche/DeepVein/releases)
+**日本語** · [English](README.en.md) · [紹介動画](https://github.com/HisuiAlche/DeepVein/issues/1) · [スクリーンショット](docs/GALLERY.md) · [配布先](https://github.com/HisuiAlche/DeepVein/releases)
 
 ![鉱脈覚醒のロゴと、鉱石と銅で飾ったホールの筐体](docs/images/cover.jpg)
 
@@ -29,7 +29,9 @@
 ## 遊び方
 
 <!-- online -->
-下のGIFは役物落下から大当たりまでの演出例です。点滅を含みます。
+**[総合紹介（77秒・720p）](https://github.com/user-attachments/assets/1e3a2ba3-4e68-47e4-95c5-d74f9823c92d)** · **[ダイジェスト（30秒・1080p）](https://github.com/user-attachments/assets/0a2aaf79-540a-4530-a87a-97d75dc67735)**
+
+どちらも日英字幕・音声付きで、[動画ページ](https://github.com/HisuiAlche/DeepVein/issues/1)でも再生できます。動画と下のGIFには点滅があり、大当たりなどの演出が一部映ります。
 
 ![役物が落下し、中央に最後の７が揃う演出の短いループ](docs/images/jackpot.gif)
 

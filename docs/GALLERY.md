@@ -39,5 +39,7 @@ Minecraft images come from the Forge 1.20.1 client. The selected scenes use foot
 
 ## 紹介用素材 / Promotional media
 
+- [総合紹介 / Gameplay trailer（77秒・720p）](https://github.com/user-attachments/assets/1e3a2ba3-4e68-47e4-95c5-d74f9823c92d) · [ダイジェスト / Quick look（30秒・1080p）](https://github.com/user-attachments/assets/0a2aaf79-540a-4530-a87a-97d75dc67735)
+- [動画ページ / Video page](https://github.com/HisuiAlche/DeepVein/issues/1) で両方とも再生できます。日英字幕・音声付きで、点滅と大当たりの演出を含みます。Both videos include Japanese and English captions, sound, flashing effects and jackpot footage.
 - [表紙 / Cover](images/cover.jpg) は実機の斜め写真に動画タイトルを重ねたものです。
 - [短いループ / GIF](images/jackpot.gif) は役物落下と大当たりを収めた約3.2秒の無音映像です。点滅を含みます。Contains flashing effects.
