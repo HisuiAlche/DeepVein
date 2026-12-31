@@ -78,9 +78,15 @@ Press **Esc** to review your return and confirm settlement. A spin costs 75 ball
 
 **Server operators** can shut down after the first launch, edit `config/deepvein.ini` in UTF-8 and restart. Quit the game first in single player. Before changing currencies, settle all cabinets, clear pending claims and back up the world and configuration together. [Example configuration](deepvein.example.ini) · [Operator guide](docs/SERVER.en.md)
 
-**Desktop practice** runs separately on Java 17. Extract the entire ZIP and open `Play.cmd` on Windows or run `java -jar <included JAR name>` elsewhere. Practice leaves your Minecraft inventory untouched. Keep the Desktop JAR out of `mods`.
+### Try Deep Vein without placing a cabinet in Minecraft
 
-**For free play**, use the Desktop demo with its practice tokens. Press **D** for scene replays, **G** for the album, **I** for the sample counter and **P** to simulate claiming prizes. The Minecraft mod no longer offers the J-key practice mode as of beta.2.
+The **Desktop demo** lets you play with practice tokens without launching Minecraft. Your Minecraft inventory stays untouched. As of beta.2, the Minecraft mod no longer offers the J-key practice mode.
+
+> **Spoiler warning.** Scene replays and the album can reveal sequences and artwork you haven't seen yet. If you'd like to discover them in Minecraft first, save these features for later.
+
+Install Java 17 and extract the entire ZIP. Open `Play.cmd` on Windows or run `java -jar <included JAR name>` elsewhere. Keep the Desktop JAR out of `mods`.
+
+In the Desktop demo, press **D** for scene replays, **G** for the album, **I** for the sample counter and **P** to simulate claiming prizes.
 
 ### Language and updates
 
