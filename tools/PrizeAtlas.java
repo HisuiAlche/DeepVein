@@ -18,17 +18,25 @@ public class PrizeAtlas extends Art {
     }
     void bake()throws Exception{
         start(512);
-        fade(0,0,512,512,0x07102d,0x097582);
+        // Both mina_poster models map the entire square sprite onto a 10.92 x 14.94 face.
+        // Compose in face coordinates so the model restores the portrait, lettering and gems.
+        double aspect=10.92/14.94;
+        int height=(int)Math.ceil(512/aspect),band=height-86;
+        g.scale(1,aspect);
+        fade(0,0,512,height,0x07102d,0x097582);
         for(int i=0;i<49;i++){
-            int x=(i*73+i*i*3)%512,y=(i*169)%495;
+            int x=(i*73+i*i*3)%512,y=(i*169)%band;
             glow(x,y,22,BLUE);gem(x,y,3+i%5,i%3==0?GOLD:MINT);
         }
-        glow(324,164,228,MINT);
-        for(int i=0;i<4;i++){int d=10+i*5;g.setColor(World.c(i%2==0?GOLD:INK));g.drawRect(d,d,511-2*d,511-2*d);}
-        g.drawImage(Show.Portrait.MINA,30,6,452,580,null);
-        fade(0,440,512,72,0x10263d,0x04071a);
-        box(0,439,512,4,GOLD);gem(51,476,19,MINT);gem(461,476,19,MINT);
-        text("M I N A    /    鉱 脈 覚 醒",256,475,27,GOLD);
+        glow(324,205,228,MINT);
+        for(int i=0;i<4;i++){int d=10+i*5;g.setColor(World.c(i%2==0?GOLD:INK));g.drawRect(d,d,511-2*d,height-1-2*d);}
+        var portrait=Show.Portrait.MINA;
+        int width=444;
+        int h=(int)Math.round(width*(double)portrait.getHeight()/portrait.getWidth());
+        g.drawImage(portrait,(512-width)/2,band-h,width,h,null);
+        fade(0,band,512,height-band,0x10263d,0x04071a);
+        box(0,band-1,512,4,GOLD);gem(51,band+43,19,MINT);gem(461,band+43,19,MINT);
+        text("M I N A    /    鉱 脈 覚 醒",256,band+42,27,GOLD);
         done("poster");
         start(256);fade(0,0,256,256,0x19395a,0x030918);
         glow(126,111,95,MINT);gem(128,83,53,MINT);
