@@ -101,6 +101,8 @@ final class Console {
                 mc.setScreen(new Report(data.pages()));
         };
     }
+    // machine_head's reels are centered at y=8/16, one block above the base.
+    private static final double CARD_Y=1.5, CARD_DEPTH=.384;
     void room(Relay.Room r){
         var mc=Minecraft.getInstance();
         if(world==null||mc.level!=world||mc.player==null)return;
@@ -115,7 +117,7 @@ final class Console {
         if(state>Relay.AUDIO||(!guests.containsKey(r.pos())&&guests.size()>=32))return;
         var e=guests.computeIfAbsent(r.pos(),k->new Guest());
         e.facing=Direction.from2DDataValue((r.flags()>>3)&3);
-        e.point=Vec3.atCenterOf(BlockPos.of(r.pos())).add(.384*e.facing.getStepX(),1,.384*e.facing.getStepZ());
+        e.point=Vec3.atBottomCenterOf(BlockPos.of(r.pos())).add(CARD_DEPTH*e.facing.getStepX(),CARD_Y,CARD_DEPTH*e.facing.getStepZ());
         e.state=state;e.time=System.nanoTime();
         for(int n=r.effects();n!=0&&e.sounds.size()<12;n>>>=8){
             int id=(n&255)-1;if(Sfx.audibleNearby(id))e.sounds.add(id);
@@ -274,10 +276,10 @@ final class Console {
         }
         public void submit(Display d,PoseStack pose,SubmitNodeCollector out,CameraRenderState camera){
             pose.pushPose();
-            pose.translate(.5,1,.5);
+            pose.translate(.5,0,.5);
             pose.mulPose(Axis.YP.rotationDegrees(-d.facing.toYRot()));
             if(d.card!=null){
-                pose.pushPose();pose.translate(0,0,.384);
+                pose.pushPose();pose.translate(0,CARD_Y,CARD_DEPTH);
                 out.submitCustomGeometry(pose,RenderTypes.entityCutout(d.card),(p,v)->{
                     vertex(v,p.pose(),-.28625f,.175625f,0,0);vertex(v,p.pose(),-.28625f,-.175625f,0,1);
                     vertex(v,p.pose(),.28625f,-.175625f,1,1);vertex(v,p.pose(),.28625f,.175625f,1,0);
@@ -285,7 +287,7 @@ final class Console {
                 pose.popPose();
             }
             if(d.hits!=null){
-                pose.translate(0,1.3125,.364);pose.scale(.008f,-.008f,.008f);
+                pose.translate(0,2.3125,.364);pose.scale(.008f,-.008f,.008f);
                 text(out,pose,d.hits,CounterLayout.LEFT,-10,0xffffd158,CounterLayout.STATS_WIDTH,.92f);
                 text(out,pose,d.chain,CounterLayout.LEFT,2,0xff65ffde,CounterLayout.STATS_WIDTH,.92f);
                 text(out,pose,d.gap,CounterLayout.RIGHT,-4,0xff65ffde,CounterLayout.SPINS_WIDTH,1.25f);
